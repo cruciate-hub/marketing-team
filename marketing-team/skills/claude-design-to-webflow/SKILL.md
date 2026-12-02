@@ -92,7 +92,8 @@ Brief them with `references/subagent-brief.md` (it carries the gates), and check
 - **Assets, icons and fonts:** 24, 48, 112, 115, 151, 168
 - **Accessibility and semantics:** 75, 76, 79, 108, 115
 - **Checking and verification:** 19, 21, 31, 32, 45, 57, 60, 63, 77, 87, 103, 125, 133, 141, 142, 143, 144, 145, 150, 175
-- **Publishing:** 10, 21, 163, 164, 176
+- **Publishing:** 10, 21, 163, 164, 176, 178
+- **Board process (canvas before Webflow):** 177, 179, 180, 181, 182, 183
 
 ## References
 
