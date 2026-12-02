@@ -1,5 +1,17 @@
 # Changelog
 
+## marketing-team 13.93
+
+The capabilities list catches up with the Moderation docs: Rule builder and Topic detection get a row, AI post-moderation lists all eight text categories, and the Console roles include Viewer (Stefan, 3 December 2026).
+
+**Why:** the product page option E boards were built from learn.social.plus, and the Moderation docs now describe a Rule builder and Topic detection that the October list did not have. The list's own rule is "if it is not here, do not claim it", so writers could not use either feature.
+
+**Changes:**
+- [`messaging/product-capabilities.md`](messaging/product-capabilities.md), Moderation: new rows "Rule builder" (conditions and one action, up to five conditions, Test mode, block only on pre-publish checks, strictest action wins) and "Topic detection" (plain-language topics, 50 per network, flag, hide or delete but not block).
+- Same file, "AI post-moderation": text categories now hate, sexual, violence, self-harm, harassment, illicit, scam and profanity, with the 0 to 7 severity and 0 to 100 confidence scales and their default thresholds; the row cites the AI content moderation page next to the Budget Guard page.
+- Same file, "Admin access control": adds the read-only Viewer role.
+- All four rows checked against the docs on 2026-12-03. Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.92 -> 13.93.
+
 ## marketing-team 13.92
 
 `backlink-placement-finder` goes traffic first, screens out link farms early, scores every page, and keeps partner names out of the repo (Stefan, 19 November 2026).
