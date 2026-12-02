@@ -58,10 +58,12 @@ Work in this order. Each gate must pass before the next step. If one fails, stop
 - [ ] Every avatar, customer logo, pill, icon and small text matched to the newest page that has it, no legacy styling left (Pitfall 141).
 - [ ] Look at the side-by-side images yourself, section by section, including every line and "+" marker.
 - [ ] Accessibility: the script's axe check passes (no serious or critical). Webflow's `accessibility-audit` skill is an optional extra where installed.
+- [ ] iPhone: load the page in Playwright WebKit with `devices['iPhone 13']`; no sideways scrollers that can also scroll vertically, touch swipes step once, backdrop-blur hovers checked mid-fade (Pitfalls 165-167).
 
 ### 5. Publish and record
 - [ ] Before any publish: compare the site's `lastUpdated` with `lastPublished`; name unpublished changes you didn't make.
 - [ ] Staging publish only. Production only on "publish to the real website".
+- [ ] Replacing an existing page (e.g. the homepage): move the contents onto that page, never swap pages; back it up first and compare page code, SEO, OG and schema on every page involved before saying done (Pitfalls 163, 164).
 - [ ] "Webflow won" list raised with Stefan for the board and the design system.
 - [ ] Lessons added as new pitfall numbers (plus a one-liner in the index at the end of `pitfalls.md`), in `design-system/feedback.md` where it is a design rule (or, without the repo, sent to Stefan to add).
 
@@ -79,18 +81,18 @@ Brief them with `references/subagent-brief.md` (it carries the gates), and check
 
 ## Pitfalls by topic (numbers in `references/pitfalls.md`, which never change)
 
-- **Board and design source:** 59-62, 86, 88, 124-126, 134, 135, 139, 154, 155
-- **Components, classes and variables:** 149, 140, 136, 137, 2, 6, 41, 18, 20, 22, 52, 53, 56, 64, 65, 67, 70-73, 89, 90, 97, 122, 123, 130, 131
+- **Board and design source:** 59-62, 86, 88, 124-126, 134, 135, 139, 154, 155, 173
+- **Components, classes and variables:** 170, 171, 149, 140, 136, 137, 2, 6, 41, 18, 20, 22, 52, 53, 56, 64, 65, 67, 70-73, 89, 90, 97, 122, 123, 130, 131
 - **Framed sections and frame lines:** 80-87, 91-95, 132, 133
 - **whtml, element and API quirks:** 9, 23-29, 37, 42, 46, 47, 51, 54, 66, 68, 69, 74, 76, 78, 98-101, 114, 127
-- **CSS and layout traps:** 1, 4, 5, 7, 8, 16, 17, 30, 35, 36, 55, 58, 96, 105-107, 109, 110, 113, 128, 129, 146-148, 152, 153, 156
-- **Custom code and scripts:** 3, 11-15, 33, 40, 43, 49, 50, 104, 119
+- **CSS and layout traps:** 1, 4, 5, 7, 8, 16, 17, 30, 35, 36, 55, 58, 96, 105-107, 109, 110, 113, 128, 129, 146-148, 152, 153, 156, 165, 166, 172, 174
+- **Custom code and scripts:** 3, 11-15, 33, 40, 43, 49, 50, 104, 119, 167
 - **Nav and menus:** 26, 27, 34, 38, 39, 44
-- **CMS:** 89, 99, 102, 111, 116-118, 120, 121
-- **Assets, icons and fonts:** 24, 48, 112, 115, 151
+- **CMS:** 89, 99, 102, 111, 116-118, 120, 121, 169
+- **Assets, icons and fonts:** 24, 48, 112, 115, 151, 168
 - **Accessibility and semantics:** 75, 76, 79, 108, 115
-- **Checking and verification:** 19, 21, 31, 32, 45, 57, 60, 63, 77, 87, 103, 125, 133, 141, 142, 143, 144, 145, 150
-- **Publishing:** 10, 21
+- **Checking and verification:** 19, 21, 31, 32, 45, 57, 60, 63, 77, 87, 103, 125, 133, 141, 142, 143, 144, 145, 150, 175
+- **Publishing:** 10, 21, 163, 164, 176
 
 ## References
 
