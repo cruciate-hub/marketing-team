@@ -1,5 +1,18 @@
 # Changelog
 
+## marketing-team 13.94
+
+Four Social and Chat rows of the capabilities list now match the docs: GIF comments, the Following feed, message metadata size and the Flutter receipt gaps (Stefan, 3 December 2026).
+
+**Why:** the option E boards for Social, Chat and Video were built from learn.social.plus, and four rows of the October list no longer matched the pages they cite.
+
+**Changes:**
+- [`messaging/product-capabilities.md`](messaging/product-capabilities.md), "Comments and replies": GIF comments are available in the iOS, Android and TS SDKs (a GIF attached by URL), not in the Flutter SDK or any UIKit. The "GIF uploads and sticker packs" scope row no longer says GIF comments are unavailable.
+- Same file, new row "Following feed": posts from followed users, newest first or ranked by engagement and recency, with its minimum SDK versions and no Flutter support.
+- Same file, "Message types": metadata is 20 KB per message, not 100 KB, and a message takes up to 30 mentions.
+- Same file, "Read and delivery receipts": on Flutter only marking a message read is available; the row now cites the unread-status overview, which has the platform table.
+- All rows checked against the docs on 2026-12-03. Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.93 -> 13.94.
+
 ## marketing-team 13.93
 
 The capabilities list catches up with the Moderation docs: Rule builder and Topic detection get a row, AI post-moderation lists all eight text categories, and the Console roles include Viewer (Stefan, 3 December 2026).
