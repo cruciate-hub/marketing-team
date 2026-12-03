@@ -82,10 +82,10 @@ Brief them with `references/subagent-brief.md` (it carries the gates), and check
 ## Pitfalls by topic (numbers in `references/pitfalls.md`, which never change)
 
 - **Board and design source:** 59-62, 86, 88, 124-126, 134, 135, 139, 154, 155, 173
-- **Components, classes and variables:** 170, 171, 149, 140, 136, 137, 2, 6, 41, 18, 20, 22, 52, 53, 56, 64, 65, 67, 70-73, 89, 90, 97, 122, 123, 130, 131
-- **Framed sections and frame lines:** 80-87, 91-95, 132, 133
+- **Components, classes and variables:** 170, 171, 149, 140, 136, 137, 2, 6, 41, 18, 20, 22, 52, 53, 56, 64, 65, 67, 70-73, 89, 90, 97, 122, 123, 130, 131, 185
+- **Framed sections and frame lines:** 80-87, 91-95, 132, 133, 184
 - **whtml, element and API quirks:** 9, 23-29, 37, 42, 46, 47, 51, 54, 66, 68, 69, 74, 76, 78, 98-101, 114, 127
-- **CSS and layout traps:** 1, 4, 5, 7, 8, 16, 17, 30, 35, 36, 55, 58, 96, 105-107, 109, 110, 113, 128, 129, 146-148, 152, 153, 156, 165, 166, 172, 174
+- **CSS and layout traps:** 1, 4, 5, 7, 8, 16, 17, 30, 35, 36, 55, 58, 96, 105-107, 109, 110, 113, 128, 129, 146-148, 152, 153, 156, 165, 166, 172, 174, 186
 - **Custom code and scripts:** 3, 11-15, 33, 40, 43, 49, 50, 104, 119, 167
 - **Nav and menus:** 26, 27, 34, 38, 39, 44
 - **CMS:** 89, 99, 102, 111, 116-118, 120, 121, 169

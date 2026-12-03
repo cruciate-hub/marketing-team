@@ -30,3 +30,4 @@ The page already has the tabbed customer stories (53) or a quote carousel (26) r
 ## Webflow note
 - Checked 19 Nov 2026 (component names and instance counts, read-only).
 - Webflow components "Section / Customer Stories" (12) and "CC / Customer Stories Section" (27) render the same cards. Reuse its classes as built (Webflow is king).
+- 3 Dec 2026: the section is framed everywhere now. `Section / Customer Stories` (13 instances) carries the frame, the homepage heading (`hm-head is-stack`, left-aligned) and the lead "See how leading brands use social.plus to turn engagement into growth."; the centred `container-heading` block and "Real results, from real apps" are gone. Chain, combos and the in-place copies on /industry, /chat, /social and /video: `framed/F12-customer-stories/section.md`, "Webflow note".
