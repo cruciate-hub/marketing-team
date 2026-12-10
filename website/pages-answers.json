@@ -1,11 +1,47 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-09T10:45:47.151Z",
-    "itemCount": 176,
+    "generatedAt": "2026-12-10T07:36:13.407Z",
+    "itemCount": 182,
     "collectionId": "68f643838f7abffca74efbc1",
     "method": "webflow-data-api"
   },
   "pages": [
+    {
+      "url": "https://www.social.plus/answers/why-do-activity-feeds-improve-engagement-in-an-app",
+      "metaTitle": "Why do activity feeds improve engagement in an app?",
+      "metaDescription": "Activity feeds improve engagement by surfacing fresh content and social signals that give users reasons to open, react and return. Mechanisms, data and limits.",
+      "content": "# Why do activity feeds improve engagement in an app?\n## What makes an activity feed different from static app content?\n## What does the evidence show?\n## Why do activity feeds bring users back?\n## What should you do to make a feed drive engagement?\n## How social.plus helps teams build activity feeds that drive engagement\n## FAQs\n### Is a chronological or ranked feed better for engagement?\n### What metrics show whether an activity feed is working?\n### Can an activity feed hurt the user experience?\n### Do activity feeds work in apps that are not social apps?\n## Conclusion"
+    },
+    {
+      "url": "https://www.social.plus/answers/best-practices-for-building-an-in-app-feed",
+      "metaTitle": "What are the best practices for building an in-app feed?",
+      "metaDescription": "Best practices for building an in-app feed: fast loading, clear pagination, ranking choices, core interactions, moderation and metrics that show it works.",
+      "content": "# What are the best practices for building an in-app feed?\n## What makes an in-app feed different from a social network feed?\n## How should an in-app feed load and paginate?\n## Should an in-app feed be chronological or ranked?\n## Which interactions should an in-app feed support at launch?\n## How do you keep an in-app feed safe?\n## How do you measure whether an in-app feed is working?\n## What are the common pitfalls when building an in-app feed?\n## How social.plus helps teams build an in-app feed\n## FAQs\n### Should an in-app feed use infinite scroll or a \"load more\" button?\n### How do you handle an empty feed for new users?\n### Is moderation needed before launching a feed?\n### How often should an in-app feed refresh?\n## Conclusion"
+    },
+    {
+      "url": "https://www.social.plus/answers/how-to-add-a-social-feed-to-an-app",
+      "metaTitle": "How to add a social feed to an app?",
+      "metaDescription": "How to add a social feed to an app: choose build or SDK, connect user identity, ordering, real-time updates and moderation, then measure engagement.",
+      "content": "# How to add a social feed to an app?\n## What do you need before you start?\n## Should you build the feed yourself or use an SDK?\n## What are the steps?\n## How do you keep a social feed safe?\n## What usually goes wrong?\n## How do you know it worked?\n## How social.plus helps teams add a social feed\n## FAQs\n### Should a social feed be chronological or ranked?\n### How do you make a social feed update in real time?\n### Do you need your own backend to add a social feed?\n### How should a social feed load older posts?\n## Conclusion"
+    },
+    {
+      "url": "https://www.social.plus/answers/benefits-of-in-app-communities-for-users-and-business",
+      "metaTitle": "What are the benefits of in-app communities for users and for the business?",
+      "metaDescription": "In-app communities help users connect, share and get help inside the product, and help the business lift retention, session time and owned engagement.",
+      "content": "# What are the benefits of in-app communities for users and for the business?\n## What do users get from an in-app community?\n## What does the business get from an in-app community?\n## What does the evidence show?\n## Why do these benefits happen?\n## How social.plus helps teams deliver community benefits to users and the business\n## FAQs\n### Do users have to post for an in-app community to be valuable?\n### How do you measure the benefits of an in-app community?\n### Do in-app communities work for small apps?\n### How long does it take to see benefits from an in-app community?\n## Conclusion"
+    },
+    {
+      "url": "https://www.social.plus/answers/best-community-features-for-a-mobile-app",
+      "metaTitle": "What are the best community features for a mobile app?",
+      "metaDescription": "The best community features for a mobile app: profiles, groups, feeds, chat, moderation, notifications and analytics, and when to add live video and events.",
+      "content": "# What are the best community features for a mobile app?\n## Which community features belong in the first release?\n## What does the evidence show about community features?\n## Why do these features need to work together?\n## When should you add live video and events?\n## How social.plus helps teams launch the core community features\n## FAQs\n### Should a mobile app launch with chat or an activity feed first?\n### How many community features should a first release include?\n### Do community features need moderation from launch?\n### Can community features work in apps people use only occasionally?\n## Conclusion"
+    },
+    {
+      "url": "https://www.social.plus/answers/how-to-add-communities-to-an-app",
+      "metaTitle": "How to add communities to an app?",
+      "metaDescription": "How to add communities to an app: plan the structure, connect identity, set membership, roles, content and moderation, then choose an API, SDK or UI kit.",
+      "content": "# How to add communities to an app?\n## What do you need before you add communities to an app?\n## Which approach should you use to add communities?\n## What are the steps to add communities to an app?\n## What usually goes wrong when adding communities?\n## How do you know the community is working?\n## How social.plus helps teams add communities to their apps\n## FAQs\n### Can you add communities to an existing app without rebuilding it?\n### Do you need moderation before launching a community?\n### Should app communities be public or private?\n### What is the difference between an in-app community and a social media group?\n## Conclusion"
+    },
     {
       "url": "https://www.social.plus/answers/design-activity-feed-that-scales",
       "metaTitle": "How do you design an activity feed that scales to millions of users?",
