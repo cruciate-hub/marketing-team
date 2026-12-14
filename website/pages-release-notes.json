@@ -1,11 +1,17 @@
 {
   "_meta": {
-    "generatedAt": "2026-11-26T14:37:28.249Z",
-    "itemCount": 86,
+    "generatedAt": "2026-12-14T04:50:20.313Z",
+    "itemCount": 87,
     "collectionId": "697713f21a4cfd3f4db2768b",
     "method": "webflow-data-api"
   },
   "pages": [
+    {
+      "url": "https://www.social.plus/release-note/extended-story-duration-up-to-14-days",
+      "metaTitle": "Extended Story Duration Up to 14 Days",
+      "metaDescription": "Stories can now stay live for up to 14 days instead of 7, giving members more time to discover and engage with them.",
+      "content": "# Extended Story Duration Up to 14 Days"
+    },
     {
       "url": "https://www.social.plus/release-note/complete-follower-and-following-lists-in-the-sdks",
       "metaTitle": "Complete Follower and Following Lists in the SDKs",
