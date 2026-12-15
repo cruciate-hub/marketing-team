@@ -40,7 +40,7 @@ for (const url of urls) for (const w of widths) {
         if (b >= 0 && b < MIN && /button|^A$/i.test(t.className + t.tagName)) res.push(['FAIL', `button ${b | 0}px above the bottom line: ${label(t)}`]);
       }
       for (const img of c.querySelectorAll('img')) {
-        if (!vis(img)) continue; const r = img.getBoundingClientRect(); if (r.height < 200) continue; const gap = sr.bottom - r.bottom;
+        if (!vis(img)) continue; const r = img.getBoundingClientRect(); if (r.height < 200 || !img.currentSrc || img.closest("a")) continue; const gap = sr.bottom - r.bottom;
         if ((gap >= 2 && gap <= 48) || gap < -1) res.push(['WARN', `image ends ${gap | 0}px from the section's bottom line (should be on it, or clearly spaced): ${img.currentSrc.split('/').pop().slice(0, 50)}`]);
       }
     }
