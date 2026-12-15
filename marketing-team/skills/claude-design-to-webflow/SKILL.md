@@ -56,7 +56,7 @@ Work in this order. Each gate must pass before the next step. If one fails, stop
 - [ ] Measure alignment in repeated cards: equal offsets for dividers and copy blocks in every card (Pitfall 147). Custom lists: no bullet from the global `li` style (Pitfall 148).
 - [ ] The same check on every page the built page links to (its contact and form pages); `scrollWidth === innerWidth` at 1440 and 390 (Pitfalls 143, 144).
 - [ ] Every avatar, customer logo, pill, icon and small text matched to the newest page that has it, no legacy styling left (Pitfall 141).
-- [ ] Look at the side-by-side images yourself, section by section, including every line and "+" marker.
+- [ ] Look at the side-by-side images yourself, section by section, including every line and "+" marker. Tick a per-section list of every framed detail on the board: inner rules and their "+", 1px dividers instead of gaps, radius 0 on cells, images and their wrappers, icon tile size, transparent image backgrounds (Pitfalls 187, 188, 191).
 - [ ] Accessibility: the script's axe check passes (no serious or critical). Webflow's `accessibility-audit` skill is an optional extra where installed.
 - [ ] iPhone: load the page in Playwright WebKit with `devices['iPhone 13']`; no sideways scrollers that can also scroll vertically, touch swipes step once, backdrop-blur hovers checked mid-fade (Pitfalls 165-167).
 
@@ -82,14 +82,14 @@ Brief them with `references/subagent-brief.md` (it carries the gates), and check
 ## Pitfalls by topic (numbers in `references/pitfalls.md`, which never change)
 
 - **Board and design source:** 59-62, 86, 88, 124-126, 134, 135, 139, 154, 155, 173
-- **Components, classes and variables:** 170, 171, 149, 140, 136, 137, 2, 6, 41, 18, 20, 22, 52, 53, 56, 64, 65, 67, 70-73, 89, 90, 97, 122, 123, 130, 131, 185
-- **Framed sections and frame lines:** 80-87, 91-95, 132, 133, 184
+- **Components, classes and variables:** 189, 170, 171, 149, 140, 136, 137, 2, 6, 41, 18, 20, 22, 52, 53, 56, 64, 65, 67, 70-73, 89, 90, 97, 122, 123, 130, 131, 185
+- **Framed sections and frame lines:** 80-87, 91-95, 132, 133, 184, 187, 188, 190
 - **whtml, element and API quirks:** 9, 23-29, 37, 42, 46, 47, 51, 54, 66, 68, 69, 74, 76, 78, 98-101, 114, 127
 - **CSS and layout traps:** 1, 4, 5, 7, 8, 16, 17, 30, 35, 36, 55, 58, 96, 105-107, 109, 110, 113, 128, 129, 146-148, 152, 153, 156, 165, 166, 172, 174, 186
 - **Custom code and scripts:** 3, 11-15, 33, 40, 43, 49, 50, 104, 119, 167
 - **Nav and menus:** 26, 27, 34, 38, 39, 44
 - **CMS:** 89, 99, 102, 111, 116-118, 120, 121, 169
-- **Assets, icons and fonts:** 24, 48, 112, 115, 151, 168
+- **Assets, icons and fonts:** 24, 48, 112, 115, 151, 168, 191
 - **Accessibility and semantics:** 75, 76, 79, 108, 115
 - **Checking and verification:** 19, 21, 31, 32, 45, 57, 60, 63, 77, 87, 103, 125, 133, 141, 142, 143, 144, 145, 150, 175
 - **Publishing:** 10, 21, 163, 164, 176, 178
