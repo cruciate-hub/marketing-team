@@ -1,11 +1,17 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-14T04:50:20.313Z",
-    "itemCount": 87,
+    "generatedAt": "2026-12-15T15:48:59.234Z",
+    "itemCount": 88,
     "collectionId": "697713f21a4cfd3f4db2768b",
     "method": "webflow-data-api"
   },
   "pages": [
+    {
+      "url": "https://www.social.plus/release-note/export-reports-and-explore-available-data-in-agentry",
+      "metaTitle": "Export Reports and Explore Available Data in Agentry",
+      "metaDescription": "Describe the data you need in plain language, preview it, then export it as a CSV, such as your 100 most active users in the last 30 days with their post, comment, and reaction counts.",
+      "content": "# Export Reports and Explore Available Data in Agentry"
+    },
     {
       "url": "https://www.social.plus/release-note/extended-story-duration-up-to-14-days",
       "metaTitle": "Extended Story Duration Up to 14 Days",
