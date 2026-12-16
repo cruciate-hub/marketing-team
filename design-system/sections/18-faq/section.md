@@ -20,9 +20,9 @@ There are fewer than 5 questions (put the answers in the copy) or the questions 
 
 ## Allowed variations
 - Number of items (5 to 10). Links inside answers. Radial-gradient background (default) or plain dark with a top border (`--border-top`)
-- Long lists (more than 10): the `.faq-long_wrapper` collapses the list with a fade and an "Expand" button (`--border-top` variant)
 
 ## Not allowed
+- An "Expand" button or fade that hides part of the list: every FAQ shows all its questions (Stefan, 16 Dec 2026; removed from /ai/mcp-server and /ai/agentry)
 - Two columns, icons other than the chevron, images in answers, more than one paragraph per answer (TO CHECK), all items open at once
 
 ## Accessibility and mobile
