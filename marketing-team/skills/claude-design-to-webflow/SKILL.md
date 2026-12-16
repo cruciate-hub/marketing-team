@@ -51,12 +51,16 @@ Work in this order. Each gate must pass before the next step. If one fails, stop
 - [ ] Before publishing: `query_styles` every new or edited class with `include_properties` and every breakpoint; any bare `gap`, `row-gap` or `column-gap` is a FAIL, as is a gap on a text stack. Fix, then publish (Pitfall 156).
 - [ ] Publish to staging, then confirm it landed (new class or text in the fetched page).
 - [ ] Run `node scripts/check-board.mjs` at 1440/800/390. No FAIL left unexplained; each Webflow-owned difference is a NOTE in `known` and on the "Webflow won" list.
+- [ ] Run `node scripts/framed-scan.mjs <every page of the set>` at its default 1440/1024/800/390: no text closer than 12px to a frame line, no button touching the bottom line, no large image stopping just short of the section line, no sideways scroll. A FAIL here is what Stefan otherwise finds on his phone (Pitfalls 192, 193).
+- [ ] A page in a set of sibling pages (industries, SDKs, /vs/): every fix, image and copy check goes to all of them in the same turn, and the scan runs on all of them (Pitfall 194).
+- [ ] Copy: every component prop compared with the design's text (Figma frame or board), verbatim; wording from another page of the set is a FAIL (Pitfall 195).
+- [ ] Images on a dark section that show a baked card or box (a lighter rectangle edge to edge on the phone): re-export from the design without the background, colour-to-alpha the card colour, and check on magenta (Pitfall 191).
 - [ ] Never report "done" or ask Stefan to review before this gate ran. A full-page screenshot is not the check: crop each section, compare with the board at each width, and check every grid's column count at 800 against the board's `--cells-tablet` (Pitfalls 145, 146). Webflow's `safe-publish` checks changes and metadata, not layout.
 - [ ] Measure spacing: in every container, sibling distance (`next.top - prev.bottom`) equals the board, and is put in the report as board vs staging per container (e.g. hero 12/12/24 vs 12/12/24). Where staging is wider, a gap is stacking on the margins: remove the gap, don't lower it; site text classes add their own bottom margins on top of gaps and padding (Pitfall 152). Hover the clickable cards: no image keeps a baked-in background (Pitfall 153).
 - [ ] Measure alignment in repeated cards: equal offsets for dividers and copy blocks in every card (Pitfall 147). Custom lists: no bullet from the global `li` style (Pitfall 148).
 - [ ] The same check on every page the built page links to (its contact and form pages); `scrollWidth === innerWidth` at 1440 and 390 (Pitfalls 143, 144).
 - [ ] Every avatar, customer logo, pill, icon and small text matched to the newest page that has it, no legacy styling left (Pitfall 141).
-- [ ] Look at the side-by-side images yourself, section by section, including every line and "+" marker.
+- [ ] Look at the side-by-side images yourself, section by section, including every line and "+" marker. Tick a per-section list of every framed detail on the board: inner rules and their "+", 1px dividers instead of gaps, radius 0 on cells, images and their wrappers, icon tile size, transparent image backgrounds (Pitfalls 187, 188, 191).
 - [ ] Accessibility: the script's axe check passes (no serious or critical). Webflow's `accessibility-audit` skill is an optional extra where installed.
 - [ ] iPhone: load the page in Playwright WebKit with `devices['iPhone 13']`; no sideways scrollers that can also scroll vertically, touch swipes step once, backdrop-blur hovers checked mid-fade (Pitfalls 165-167).
 
@@ -81,15 +85,15 @@ Brief them with `references/subagent-brief.md` (it carries the gates), and check
 
 ## Pitfalls by topic (numbers in `references/pitfalls.md`, which never change)
 
-- **Board and design source:** 59-62, 86, 88, 124-126, 134, 135, 139, 154, 155, 173
-- **Components, classes and variables:** 170, 171, 149, 140, 136, 137, 2, 6, 41, 18, 20, 22, 52, 53, 56, 64, 65, 67, 70-73, 89, 90, 97, 122, 123, 130, 131, 185
-- **Framed sections and frame lines:** 80-87, 91-95, 132, 133, 184
+- **Board and design source:** 59-62, 86, 88, 124-126, 134, 135, 139, 154, 155, 173, 195, 196, 198, 199
+- **Components, classes and variables:** 189, 170, 171, 149, 140, 136, 137, 2, 6, 41, 18, 20, 22, 52, 53, 56, 64, 65, 67, 70-73, 89, 90, 97, 122, 123, 130, 131, 185, 194
+- **Framed sections and frame lines:** 80-87, 91-95, 132, 133, 184, 187, 188, 190, 192, 193, 197
 - **whtml, element and API quirks:** 9, 23-29, 37, 42, 46, 47, 51, 54, 66, 68, 69, 74, 76, 78, 98-101, 114, 127
 - **CSS and layout traps:** 1, 4, 5, 7, 8, 16, 17, 30, 35, 36, 55, 58, 96, 105-107, 109, 110, 113, 128, 129, 146-148, 152, 153, 156, 165, 166, 172, 174, 186
 - **Custom code and scripts:** 3, 11-15, 33, 40, 43, 49, 50, 104, 119, 167
 - **Nav and menus:** 26, 27, 34, 38, 39, 44
 - **CMS:** 89, 99, 102, 111, 116-118, 120, 121, 169
-- **Assets, icons and fonts:** 24, 48, 112, 115, 151, 168
+- **Assets, icons and fonts:** 24, 48, 112, 115, 151, 168, 191, 198
 - **Accessibility and semantics:** 75, 76, 79, 108, 115
 - **Checking and verification:** 19, 21, 31, 32, 45, 57, 60, 63, 77, 87, 103, 125, 133, 141, 142, 143, 144, 145, 150, 175
 - **Publishing:** 10, 21, 163, 164, 176, 178
