@@ -56,7 +56,9 @@ async function measure(url, w) {
       const boxy = e => { const c = getComputedStyle(e); const fill = c.backgroundColor !== 'rgba(0, 0, 0, 0)' || c.backgroundImage !== 'none';
         const line = ['Top','Right','Bottom','Left'].some(k => parseFloat(c['border' + k + 'Width']) > 0);
         return (fill || line) && !/frame-marker|page-padding|padding_|container-|padding-global/.test(e.className) && e.getBoundingClientRect().width < sr.width * 0.98; };
-      const els = [...s.querySelectorAll('h1,h2,h3,h4,h5,h6,p,a,button,img,video,input,textarea,select,li,svg'), ...[...s.querySelectorAll('div')].filter(boxy)].filter(shown)
+      const els = [...s.querySelectorAll('h1,h2,h3,h4,h5,h6,p,a,button,img,video,input,textarea,select,li,svg'), ...[...s.querySelectorAll('div')].filter(boxy),
+        // text in a plain div (eyebrows like .superscript, labels): any element with its own non-empty text node
+        ...[...s.querySelectorAll('div,span,label')].filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))].filter(shown)
         .filter(e => { const r = e.getBoundingClientRect(); return r.bottom <= sr.bottom + 1 && r.top >= sr.top - 1; });
       if (!els.length) continue;
       const top = Math.min(...els.map(e => e.getBoundingClientRect().top)), bot = Math.max(...els.map(e => e.getBoundingClientRect().bottom));
