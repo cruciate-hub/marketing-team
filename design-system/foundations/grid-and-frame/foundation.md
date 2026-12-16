@@ -53,6 +53,7 @@ The class names are the web library's (Client-First: `section_[name]`, `padding-
 - Markers, rules and hatched bands are structure, not decoration: never coloured, never animated, never added inside a cell.
 - The art panel is the only gradient surface and sits only behind a product visual. No glow, no shadow on the visual inside it.
 - Frame lines, markers and bands are decorative (no contrast requirement, `aria-hidden` on the band); they carry no meaning.
+- Gutter (`--gutter`, the `padding-global` side padding) = live Webflow `.page-padding`: 40px, 24px under 768px, 16px under 480px. Phone gutter = live page-padding 16px (decision 16 Dec 2026; it was a 20-40px clamp, which made phone content 9px narrower than live and cards taller).
 - Mobile: the frame lines stay on the gutter edges; cells collapse to 2 columns on tablets and 1 on phones; splits stack with a line between.
 
 ## In Webflow (social.plus site)
