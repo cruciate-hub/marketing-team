@@ -9,6 +9,7 @@
 //   flush a framed grid or image that sits on the frame line (0-2px) is by design: that side is not judged
 //   FAIL  top and bottom differ by more than 2 x tol (a section breathes the same above and below)
 //   FAIL  a gap of 3-31px on a section with a heading (content almost touching the section edge)
+//   FAIL  top or bottom (when not flush) is more than 4px off the system value: 80px at >=480px, 48px at <=479px (--rule)
 //   WARN  top or bottom differs by more than tol from the page's usual value (the most common gap)
 //   WARN  with --ref: the page's usual value differs by more than tol from the reference page's
 // Exit code 1 on any FAIL. Run it on every page of the set, before and after a change, and put the table in the report.
@@ -19,6 +20,8 @@ const opt = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args.splic
 const widths = opt('--widths', '1440,800,390').split(',').map(Number);
 const TOL = Number(opt('--tol', '12'));
 const REF = opt('--ref', null);
+// The system value (Stefan, 16 Dec 2026): content sits padding_Y from the section edge, 80px from 480px up and 48px below.
+const RULE = opt('--rule', '80,48').split(',').map(Number);   // [desktop+tablet, phone <=479px]; --rule off to skip
 const urls = args.filter(a => a.startsWith('http'));
 if (!urls.length) { console.error('usage: node section-spacing.mjs <url> [url...] [--ref url] [--widths 1440,800,390] [--tol 12]'); process.exit(2); }
 
@@ -52,7 +55,7 @@ async function measure(url, w) {
       // content = text, media and controls, plus any visible box (a card with a fill or a border) narrower than the section
       const boxy = e => { const c = getComputedStyle(e); const fill = c.backgroundColor !== 'rgba(0, 0, 0, 0)' || c.backgroundImage !== 'none';
         const line = ['Top','Right','Bottom','Left'].some(k => parseFloat(c['border' + k + 'Width']) > 0);
-        return (fill || line) && !/frame-marker|c-framed|page-padding|padding_|container-/.test(e.className) && e.getBoundingClientRect().width < sr.width * 0.92; };
+        return (fill || line) && !/frame-marker|page-padding|padding_|container-|padding-global/.test(e.className) && e.getBoundingClientRect().width < sr.width * 0.98; };
       const els = [...s.querySelectorAll('h1,h2,h3,h4,h5,h6,p,a,button,img,video,input,textarea,select,li,svg'), ...[...s.querySelectorAll('div')].filter(boxy)].filter(shown)
         .filter(e => { const r = e.getBoundingClientRect(); return r.bottom <= sr.bottom + 1 && r.top >= sr.top - 1; });
       if (!els.length) continue;
@@ -72,12 +75,14 @@ if (REF) for (const w of widths) { const r = (await measure(REF, w)).slice(1); c
 for (const url of urls) for (const w of widths) {
   const rows = await measure(url, w); const body = rows.slice(1);
   const gaps = body.flatMap(x => [x.top, x.bottom]).filter(v => v > 2); const usual = gaps.length ? mode(gaps) : null;
+  const want = w <= 479 ? RULE[1] : RULE[0];
   const lines = [];
   rows.forEach((x, i) => {
     const tag = i === 0 ? ' (hero)' : '';
     const fT = x.top <= 2, fB = x.bottom <= 2, near = v => v > 2 && v < 32;
     if (x.text && (near(x.top) || near(x.bottom))) lines.push(['FAIL', `top ${x.top} / bottom ${x.bottom}px: content almost on the edge (3-31px)`, x]);
     else if (!fT && !fB && Math.abs(x.top - x.bottom) > 2 * TOL && i > 0) lines.push(['FAIL', `top ${x.top} vs bottom ${x.bottom}px: uneven`, x]);
+    else if (i > 0 && x.text && RULE.length === 2 && !isNaN(RULE[0]) && ((!fT && Math.abs(x.top - want) > 4) || (!fB && Math.abs(x.bottom - want) > 4))) lines.push(['FAIL', `top ${x.top} / bottom ${x.bottom}px: rule is ${want}px`, x]);
     else if (i > 0 && usual != null && ((!fT && Math.abs(x.top - usual) > TOL) || (!fB && Math.abs(x.bottom - usual) > TOL))) lines.push(['WARN', `top ${x.top} / bottom ${x.bottom}px vs page usual ${usual}px`, x]);
     else lines.push(['ok', `top ${x.top} / bottom ${x.bottom}px${tag}`, x]);
   });
