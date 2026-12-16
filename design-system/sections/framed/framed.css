@@ -708,7 +708,7 @@ body{margin:0;font-family:var(--font-sans);font-size:var(--text-body);line-heigh
   --section-pad-s: clamp(3rem, 2.333rem + 2.963vw, 5rem);
   --section-pad-m: clamp(4rem, 3rem + 4.444vw, 7rem);
   --section-pad-l: clamp(5rem, 3.667rem + 5.926vw, 9rem);
-  --gutter: clamp(1.25rem, 0.833rem + 1.852vw, 2.5rem);
+  --gutter: 2.5rem; /* = live .page-padding; 24px/16px steps below */
   --grid-gap: clamp(1rem, 0.667rem + 1.481vw, 2rem);
   --container-l: 80rem;
   --container-m: 64rem;
@@ -730,7 +730,10 @@ body{margin:0;font-family:var(--font-sans);font-size:var(--text-body);line-heigh
   --duration-slow: 400ms;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
-}
+}/* Phone gutter = live page-padding 16px; tablet 24px; 40px from 768px (16 Dec 2026). */
+@media screen and (max-width: 767px) { :root { --gutter: 1.5rem; } }
+@media screen and (max-width: 479px) { :root { --gutter: 1rem; } }
+
 
 :root, .theme-dark {
   --color-bg: var(--neutral-950);

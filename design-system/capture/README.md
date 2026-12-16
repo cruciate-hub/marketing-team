@@ -159,3 +159,18 @@ Tokens: 44 live variables; 44 unchanged since the last capture (2026-10-07); 0 c
 | Variable | Live value | Last capture | Note |
 |---|---|---|---|
 <!-- tokens-diff:end -->
+
+### Breadcrumb gap check (`check-breadcrumb-gap.mjs`)
+
+Checks the breadcrumb rule (see `sections/global/breadcrumb-bar/section.md`, "Spacing rule") on live or staging pages and on Claude Design boards with the same code. Per target and width it measures the gap from the nav/sub-nav bottom to the breadcrumb text (32px at 1440, 24px at 390, ±2) and the gap from the breadcrumb bar to the next section's top line (0, ±2), and prints PASS/FAIL. Exit code 1 on any FAIL.
+
+```sh
+cd design-system/capture
+node check-breadcrumb-gap.mjs https://social-plus.webflow.io/chat/features https://social-plus.webflow.io/social/sdk/ios
+node check-breadcrumb-gap.mjs /path/to/canvas-copy/project/ChatFeatures.dc.html /path/to/canvas-copy/project/UIKit.dc.html
+node check-breadcrumb-gap.mjs --list targets.txt          # one URL or board path per line, # for comments
+node check-breadcrumb-gap.mjs --widths 1440,800,390 <target>
+PW_CHANNEL=chrome node check-breadcrumb-gap.mjs <target>  # use the installed Chrome instead of Playwright's Chromium
+```
+
+A board is served from its own folder, so it has to sit next to its `support.js` (the canvas `dc-runtime.js`), its `ds/` folder and `MegaMenu.dc.html`, as in a local copy of the canvas `project/` folder (`read_file` with `paths`). Run it on every board with a breadcrumb before calling a build done, and on the staging page after a Webflow change.
