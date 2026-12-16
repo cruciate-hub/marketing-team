@@ -1,11 +1,17 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-15T15:48:59.234Z",
-    "itemCount": 88,
+    "generatedAt": "2026-12-16T16:27:50.592Z",
+    "itemCount": 89,
     "collectionId": "697713f21a4cfd3f4db2768b",
     "method": "webflow-data-api"
   },
   "pages": [
+    {
+      "url": "https://www.social.plus/release-note/audience-interests-for-topic-level-engagement-and-sentiment",
+      "metaTitle": "Audience Interests for Topic-Level Engagement and Sentiment",
+      "metaDescription": "See which topics your members care about and how they feel about them, with segments built from what members post, comment on, and react to. ",
+      "content": "# Audience Interests for Topic-Level Engagement and Sentiment"
+    },
     {
       "url": "https://www.social.plus/release-note/export-reports-and-explore-available-data-in-agentry",
       "metaTitle": "Export Reports and Explore Available Data in Agentry",
