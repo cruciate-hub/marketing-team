@@ -25,3 +25,6 @@ Variants (all four in source.html): blog with category filters (dark); glossary 
 
 ## Webflow note
 - Checked 19 Nov 2026 (read-only, `query_components`). No component. Long-form framed pages use the blog layout inside the framed chain (`blog-wrapper` > `blog-aside c-framed` + `blog-main c-framed`, Trust page; site-conventions rule 4).
+
+## Breadcrumb spacing
+When a breadcrumb sits above a framed section, follow the spacing rule in `sections/global/breadcrumb-bar/section.md`: breadcrumb directly after the nav/sub-nav, `.cs-story_breadcrumbs` pt 2rem / 1.5rem mobile, no spacer between nav and breadcrumb, the framed section starts right after it. Check with `capture/check-breadcrumb-gap.mjs`.
