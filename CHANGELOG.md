@@ -12,6 +12,17 @@ The claims check now reads headings and list items, so it catches false claims i
 - Effect on the live site: the same 10 pages fail, now with 13 sentences (11 before); on the 41 blog drafts, no new FAIL and two false FAILs in EX-B-006's draft are gone.
 - Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.51 -> 13.96.
 
+## marketing-team 13.95
+
+`link-building-vetter` drops the one-exchange-link-per-article cap (Stefan, 23 November 2026).
+
+**Why:** social.plus blog articles carry more than one exchange link in practice. The cap made the vetter reject requests and put "this article already carries its exchange link" into partner replies, which Stefan had to remove by hand.
+
+**Changes:**
+- Removed "article already carries an exchange-placed outbound link" from both BLOCK lists in `link-building-vetter`.
+- Replaced the hard cap with a note: no per-article cap, never cite an existing exchange link to a partner, keep new links out of a paragraph that already holds one, and flag articles with 3+ exchange links to Stefan in the analysis.
+- `backlink-placement-finder`: the reciprocal-side governance line no longer mentions the per-article cap.
+
 ## marketing-team 13.94
 
 Four Social and Chat rows of the capabilities list now match the docs: GIF comments, the Following feed, message metadata size and the Flutter receipt gaps (Stefan, 3 December 2026).
