@@ -1,5 +1,177 @@
 # Changelog
 
+## marketing-team 13.94
+
+Four Social and Chat rows of the capabilities list now match the docs: GIF comments, the Following feed, message metadata size and the Flutter receipt gaps (Stefan, 3 December 2026).
+
+**Why:** the option E boards for Social, Chat and Video were built from learn.social.plus, and four rows of the October list no longer matched the pages they cite.
+
+**Changes:**
+- [`messaging/product-capabilities.md`](messaging/product-capabilities.md), "Comments and replies": GIF comments are available in the iOS, Android and TS SDKs (a GIF attached by URL), not in the Flutter SDK or any UIKit. The "GIF uploads and sticker packs" scope row no longer says GIF comments are unavailable.
+- Same file, new row "Following feed": posts from followed users, newest first or ranked by engagement and recency, with its minimum SDK versions and no Flutter support.
+- Same file, "Message types": metadata is 20 KB per message, not 100 KB, and a message takes up to 30 mentions.
+- Same file, "Read and delivery receipts": on Flutter only marking a message read is available; the row now cites the unread-status overview, which has the platform table.
+- All rows checked against the docs on 2026-12-03. Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.93 -> 13.94.
+
+## marketing-team 13.93
+
+The capabilities list catches up with the Moderation docs: Rule builder and Topic detection get a row, AI post-moderation lists all eight text categories, and the Console roles include Viewer (Stefan, 3 December 2026).
+
+**Why:** the product page option E boards were built from learn.social.plus, and the Moderation docs now describe a Rule builder and Topic detection that the October list did not have. The list's own rule is "if it is not here, do not claim it", so writers could not use either feature.
+
+**Changes:**
+- [`messaging/product-capabilities.md`](messaging/product-capabilities.md), Moderation: new rows "Rule builder" (conditions and one action, up to five conditions, Test mode, block only on pre-publish checks, strictest action wins) and "Topic detection" (plain-language topics, 50 per network, flag, hide or delete but not block).
+- Same file, "AI post-moderation": text categories now hate, sexual, violence, self-harm, harassment, illicit, scam and profanity, with the 0 to 7 severity and 0 to 100 confidence scales and their default thresholds; the row cites the AI content moderation page next to the Budget Guard page.
+- Same file, "Admin access control": adds the read-only Viewer role.
+- All four rows checked against the docs on 2026-12-03. Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.92 -> 13.93.
+
+## marketing-team 13.92
+
+`backlink-placement-finder` goes traffic first, screens out link farms early, scores every page, and keeps partner names out of the repo (Stefan, 19 November 2026).
+
+**Why:** a 13-domain batch ended with three topically perfect placements on pages that rank for nothing, while the same partner's most-visited pages were never read. In social.plus's own backlink profile (100 newest followed links from DR 30+ sites, Ahrefs), links on pages with real traffic were almost all writers citing a social.plus statistic (about 2,900 visitors a month combined); exchange-style keyword anchors sat on pages with about 200 visitors a month combined, and about 85 of the 100 linking pages had 0 visitors. Research behind the scoring: Google's link-spam policy (excessive link exchanges, optimized anchors), the reasonable-surfer patent (body position, few links on the page), and Ahrefs' study that linking-page UR predicts value at least as well as traffic.
+
+**Changes:**
+- New "Traffic First" section: a placement on a page with Google visitors beats a perfectly relevant one on a 0-visitor page; looser topical fit is fine there.
+- New Step 0.0a: a private Google Sheet partner ledger (domain, sent by, verdict, offered, live, visitors) checked before any Ahrefs call; overlaps between link builders and shared reseller pools are flagged; verdicts from the last 6 months are reused.
+- New Tier 1.5 farm screen from one `top-pages` call: parasite "xyz.com review" pages, off-topic traffic magnets, traffic concentrated on a few pages, `linked_domains` > 3 × `refdomains`, DR ≥ 50 with < 100 visitors, branded-only traffic.
+- New Tier 2.5 (default): read the top ~10 most-visited editorial pages first; Tier 3 `crawled-pages` topical discovery becomes the fallback and its 0-visitor options are labelled.
+- Page score on every option: partner DR, page visitors, page UR, external links on the page (`[crowded: N links]` above 15). `[low-value]` is replaced by `[0-visitors]`; an all-0-visitor batch defaults to "not this round".
+- Stat-citation anchors become the first choice whenever a social.plus statistics post supports the paragraph.
+- Reply format: every viable option listed (Stefan keeps one), header `N. DR X / Y visitors`, no article titles, no "found N placements" line, grouped one-line outcomes for already-linking, other-exchange and no-fit domains. One pick line replaces the two recommendation lines.
+- New Step 6 monthly results check: agreed links live / followed / visitors, link builders ranked by delivered visitors, compared with stat-citation links.
+- Partner domains and contact names removed from the skill, its references, its doc and earlier changelog entries; examples use `partner-a.com` placeholders.
+- [`docs/backlink-placement-finder.md`](docs/backlink-placement-finder.md) updated. Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.91 -> 13.92.
+
+## marketing-team 13.91
+
+`claude-design-to-webflow` restructured around five gates and a board-vs-staging check script (Stefan, 19 November 2026).
+
+**Why:** the /pricing-conversational build needed 43 corrections in one session (stale board read, unverified "done", wrong framed class chains, invented styles, a hand-built logo wall instead of `Section / Logo Wall`, missing frame lines). Most were already covered by rules in the 50 KB skill, which was too long to follow. Plan: [`docs/claude-design-to-webflow-rework.md`](docs/claude-design-to-webflow-rework.md).
+
+**Changes:**
+- [`SKILL.md`](marketing-team/skills/claude-design-to-webflow/SKILL.md) (50 KB → 9 KB): six principles (Webflow is king; reuse first; measured, not eyeballed; "publish" means staging; style embeds next to what they style; raise every drift for the board and the design system), five gates (brief, map, build, check, publish and record), a report format, pitfalls grouped by topic. Description under 1024 characters; no Figma as a page-design source.
+- Moved, not dropped: rules 1-8, core principle, build gates, native vs code, breakpoints, responsive and the detailed checklist to [`references/site-conventions.md`](marketing-team/skills/claude-design-to-webflow/references/site-conventions.md); tool stack, MCP capabilities, whtml, custom code, assets and fonts, third-party embeds, 1:1 baking, token-efficient workflow, staging verification, playbook and publishing to [`references/api-and-code.md`](marketing-team/skills/claude-design-to-webflow/references/api-and-code.md); the gotcha index to the end of `pitfalls.md`. Updated in place and marked: rule 7 and the gates (state-only `<style>` embeds next to their section), the publish wording, the board parity gate (now the script), Webflow's own skills as optional extras, `agent_id`/`session_id` on every call, unpublished-changes and publish-landed checks.
+- New [`scripts/check-board.mjs`](marketing-team/skills/claude-design-to-webflow/scripts/check-board.mjs) with `selftest.mjs` and `examples/pricing.roles.json`: board vs staging at 1440/800/390 per role (size, type, spacing), frame lines per section, horizontal scroll, axe WCAG A/AA, internal links, live CSS; loads Figtree for a local board. The self-test catches a removed frame line, a wrong font size, a hidden section and a forced overflow. Guide: [`references/check-board.md`](marketing-team/skills/claude-design-to-webflow/references/check-board.md).
+- New [`references/subagent-brief.md`](marketing-team/skills/claude-design-to-webflow/references/subagent-brief.md).
+- [`pitfalls.md`](marketing-team/skills/claude-design-to-webflow/references/pitfalls.md): numbers unchanged; 86 now builds framed components with Webflow's classes and variables (`framed.css` shows the look); 23 marked partly superseded by 74; 126 corrected; new 135 (a local board falls back to Arial: the pricing headings were tuned to the wrong font); back-references point to `site-conventions.md`.
+- [`design-system/sections`](design-system/sections/): every `section.md` has a dated "Webflow note" (component names and instance counts checked read-only); the 23 framed sections no longer say "not yet in Webflow" or "write their values", and name the component or framed class chain to reuse. READMEs updated.
+- [`docs/claude-design-to-webflow.md`](docs/claude-design-to-webflow.md), `brain.md`, `README.md`, `CLAUDE.md` updated.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.90 -> 13.91. The web-dev kit goes to 1.9.0.
+
+## marketing-team 13.90
+
+Amadeus's customer-showcase-video skill comes back here, and into the organization kit as 14.21.0 (Stefan, 13 November 2026).
+
+**Why:** Amadeus uploaded the skill straight to the organization library as marketing-team 14.18.0 on 6 November 2026. It never reached GitHub, so the next kit build from GitHub (also numbered 14.18.0, 10 November) replaced his upload without it, and 14.19.0 and 14.20.0 kept it out.
+
+**Changes:**
+- New [`customer-showcase-video`](marketing-team/skills/customer-showcase-video/SKILL.md): the 9:16 or 16:9 customer showcase film (app icon into phone, two to five features with one highlight each, the social.plus x customer logo lockup, optional quote and ElevenLabs voiceover, built with the Motion artifact type). The 15 files are byte-identical to the organization's 14.18.0 of 6 November (checked by SHA-256), with one change for this public repo: the capitalisation example in `references/inputs.md` names South Sydney Rabbitohs (a published customer story) instead of a customer the site does not name.
+- Nothing else of Amadeus's 14.18.0 was missing: next to the new skill it changed only the kit description, and the two social-plus-illustration files that differ from 14.20.0 differ because of later GitHub changes.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.89 -> 13.90 (24 skills).
+
+## marketing-team 13.89
+
+Frame "+" markers sit on their line crossings, and stacked framed sections share one line (9 November 2026).
+
+**Changes:**
+- [`pitfalls.md`](marketing-team/skills/claude-design-to-webflow/references/pitfalls.md) item 94, rule 4, the gate and the checklist in [`SKILL.md`](marketing-team/skills/claude-design-to-webflow/SKILL.md). The `-1px` grid margin from item 93 collapsed through the framed container and pulled every top "+" 1px high, so `container-large.c-framed` is now `display: flow-root`. Bottom markers used `-0.34rem`; they now use `-0.28rem` like the top ones. Two framed sections stacked directly drew a 2px line; the framed section combo now has `margin-bottom: -1px`. Markers are measured against their line crossing (under 0.6px) at 1440 and 390 on every framed page.
+- [`framed.css`](design-system/sections/framed/framed.css) and the [grid and frame foundation](design-system/foundations/grid-and-frame/foundation.md): `.is-ruled-bottom + .is-ruled { margin-top: -1px }` gives stacked ruled sections one line, and the foundation records how Webflow does the same.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.88 -> 13.89.
+
+## marketing-team 13.88
+
+Framed grids carry their own top rule (5 November 2026).
+
+**Changes:**
+- Restored [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json), which the 13.87 and 13.88 bumps had emptied (a read-and-write of the same file in one expression), so the Quality gate passes again.
+- [`pitfalls.md`](marketing-team/skills/claude-design-to-webflow/references/pitfalls.md) item 93, the gotcha index and rule 4 in [`SKILL.md`](marketing-team/skills/claude-design-to-webflow/SKILL.md): `grid-4.c-framed` and `grid-3.c-framed` now have `border-top` and `margin-top: -1px`, as `.frame_cells` in `framed.css`, so a grid under a heading has its top line and a grid under a section rule does not double it. Every border of a design-system component is transcribed, not only the ones the first page needed.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.87 -> 13.88.
+
+## marketing-team 13.87
+
+Framed containers: spacing inside is padding, never margin (5 November 2026).
+
+**Changes:**
+- [`pitfalls.md`](marketing-team/skills/claude-design-to-webflow/references/pitfalls.md) item 92, the gotcha index and the checklist in [`SKILL.md`](marketing-team/skills/claude-design-to-webflow/SKILL.md): a top margin on the first child of `container-large c-framed` collapses through and opens a gap between two frames; use padding utilities and check the container's edges against the section's rules.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.86 -> 13.87.
+
+## marketing-team 13.86
+
+The three SDK pages built on Webflow staging from the canvas (5 November 2026) and the lesson recorded.
+
+**Changes:**
+- [`pitfalls.md`](marketing-team/skills/claude-design-to-webflow/references/pitfalls.md) item 88 and the gotcha index in [`SKILL.md`](marketing-team/skills/claude-design-to-webflow/SKILL.md): a redesign restyles what the page already has (the SDK split hero and `bf-slider` fed with 2x canvas renders, a framed grid of static cells with the site's icon assets, the logo wall by unlinking the old Trusted section), and wraps the content in a `main`.
+- [`pitfalls.md`](marketing-team/skills/claude-design-to-webflow/references/pitfalls.md) item 89: a section with a CMS list becomes a component by duplicating a component that already holds the list; the logo wall is now `Section / Logo Wall` on the four redesigned pages that have one.
+- [`pitfalls.md`](marketing-team/skills/claude-design-to-webflow/references/pitfalls.md) item 90 and a checklist line: never experiment on a shared component or a Collection List (an Empty State's removal deletes the list), test on a copy, snapshot in the Designer, measure the framed bottom rule on staging.
+- [`pitfalls.md`](marketing-team/skills/claude-design-to-webflow/references/pitfalls.md) item 91: a grid class created through the API sets `grid-template-rows` explicitly, or the Designer canvas draws a 75px phantom row (the logo wall's extra space); the Designer canvas can be measured through Claude in Chrome when the bridge app is closed.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.85 -> 13.86.
+
+## marketing-team 13.85
+
+Illustrations in frame cells scale with the cell (Stefan, 5 November 2026). On the Social features board at a narrow width the feature illustrations were cropped fragments in rounded boxes.
+
+**Changes:**
+- [`feedback.md`](design-system/feedback.md) item 25 and [`taste.md`](design-system/taste.md) rule 4: an illustration in a frame cell sits flat (no border, no radius) and scales with the cell via a size container and `tan(atan2(100cqw, …))`, never a fixed scale; feature grids with illustrations keep two columns on phones.
+- Canvas: the 11 feature boards fixed the same way (Social, Chat, Video, Moderation, Analytics, Stories, Monetization).
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.84 -> 13.85.
+
+## marketing-team 13.84
+
+The placeholder check is case-insensitive and covers the variants (Stefan, 5 November 2026): a search for "Runners" alone had missed eleven canvas boards with "Sunrise run club", "#trailrun" and "Trail runner".
+
+**Changes:**
+- [`feedback.md`](design-system/feedback.md) item 24, "How to check": search case-insensitively for `runner`, `run club`, `trailrun`, `long run` and `plants`.
+- [`references/content-and-locale.md`](marketing-team/skills/social-plus-illustration/references/content-and-locale.md): the same check before delivering.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.83 -> 13.84.
+
+## marketing-team 13.83
+
+Glossary article: the table of contents as the live site has it (Stefan, 3 November 2026).
+
+**Changes:**
+- [`sections/43-article-glossary/section.md`](design-system/sections/43-article-glossary/section.md): the measured TOC: sticky `nav.toc-wrapper`, the "Table of contents" header, the progress track and white indicator, the item lines and the active link.
+- [`.gitignore`](.gitignore): `.agents/` (skills installed with `npx skills add` are not part of the plugin).
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.82 -> 13.83.
+
+## marketing-team 13.82
+
+Webflow build lessons from the About, /press/news and /partners/aws pages (Stefan, 3 and 4 November 2026).
+
+**Changes:**
+- [`references/pitfalls.md`](marketing-team/skills/claude-design-to-webflow/references/pitfalls.md): pitfalls 81 to 87: a framed CMS grid shows grey bands until the cells stretch; reused classes keep old breakpoint values that break framed sections on phones; anchor ids are set when the section is created; a frame never touches the nav and a framed section never ends with a margin; text in a static framed cell starts at the top; a framed component is transcribed from `framed.css` property by property, never approximated (the About logo wall); a row of cells is not done until it has been seen at 390px (the About investors row).
+- [`claude-design-to-webflow/SKILL.md`](marketing-team/skills/claude-design-to-webflow/SKILL.md): gotcha index 64 and 65, and a checklist line for cleared breakpoint values.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.81 -> 13.82.
+
+## marketing-team 13.81
+
+Placeholder content in mockups is invented per page, never a stock name (Stefan, 4 November 2026). Every mock community had been "Trail Runners Club"; the name came from nowhere in the system, it was a habit copied from board to board. Tested before merging with eleven fresh agents: industry pages were fine already, pages without an industry (ebook, product page, home) defaulted to a fitness club, and the fixed first-name list did the same to people (Marcus and Priya in three of four runs).
+
+**Changes:**
+- The rule text for Claude Design, in all four copies: [`sections/README.md`](design-system/sections/README.md), [`README.md`](design-system/README.md), [`claude-design/README.md`](design-system/claude-design/README.md) (the brand book on the page), [`capture/pack-README.md`](design-system/capture/pack-README.md): placeholder names are invented for the page from its audience, industry and story; a page without an industry takes one from social.plus/industries and checks the other canvas boards first; no stock names, no example list; no digits in placeholder posts.
+- [`taste.md`](design-system/taste.md) rule 4: the same, in full.
+- [`feedback.md`](design-system/feedback.md): item 24.
+- [`references/content-and-locale.md`](marketing-team/skills/social-plus-illustration/references/content-and-locale.md): new "Placeholder communities, groups and content"; "Placeholder people" is a principle (US, diverse, no Nordic names, invented per piece) instead of a name pool.
+- Claude Design page: `09-sections.md`, `11-taste.md`, `13-feedback.md` and the brand book need a re-sync (`claude-design/SYNC.md`).
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.80 -> 13.81.
+
+## marketing-team 13.80
+
+Avatar library text matches the design system (Stefan, 4 November 2026).
+
+**Changes:**
+- [`references/avatar-library.md`](marketing-team/skills/social-plus-illustration/references/avatar-library.md): the Avatars group holds 35 faces at 640×640 (it said 37 at 320×320). This fix was pushed to the 13.76 branch after that PR had merged, so it never reached main.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.79 -> 13.80.
+
+## marketing-team 13.79
+
+Sharp blog images in Figma (Stefan, 4 November 2026).
+
+**Changes:**
+- [`blog-thumbnails/scripts/export_blog_images.py`](marketing-team/skills/blog-thumbnails/scripts/export_blog_images.py): new `--design-copy` option writes `{slug}_design-2x_3156x1776.png`, the same image rendered at 2x, for Figma and design review. Zooming the 1x WebP in Figma pixelated the avatars. The Webflow files are unchanged.
+- [`blog-thumbnails/SKILL.md`](marketing-team/skills/blog-thumbnails/SKILL.md) (Export): when to use it; never upload the PNG to Webflow.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.78 -> 13.79.
+
 ## marketing-team 13.78
 
 Lessons from the Developer Portal rebuild in Webflow (30 October 2026): the build invented its own classes, buttons and card component instead of reusing the site's, and Stefan rejected it. Also sets which skills to use for website pages.
@@ -656,7 +828,7 @@ Editorial-mode reinforcement for `backlink-placement-finder`. The 13.21 shift to
 
 Architectural mode-switch for `backlink-placement-finder` Phase 1. The 13.20 territory-scan was a half-step: it broadened the lookup target (`anchors.md` + inventory + pattern cache) but kept the same "scan against lists" mental model. 13.21 completes the shift — at the tier-funnel boundary, the skill switches into editorial reading mode and treats lists as constraints applied *after* editorial thinking, not as generators consulted *before*.
 
-**Why:** By the time Phase 1 runs, the earlier tiers (Step 0 Ahrefs pre-screen → Step 2 sitemap → Step 2.5 verification) have already narrowed the universe to ≤5 candidate articles per surviving partner. At that scale the cost concern that originally motivated list-matching ("can't read every page of every website") no longer applies — you're reading 3 articles, the reading IS the work. List-matching at this stage produces the same boring anchors every time and leaves the strongest creative placements on the table. The 2026-06-19 Pineable "social sellers" placement was found by reading the article end-to-end and noticing the phrase landed squarely in social.plus's live-commerce territory; a list-scan, no matter how big the list got, would not have surfaced it. The lists were never the problem — using them as discovery sources was.
+**Why:** By the time Phase 1 runs, the earlier tiers (Step 0 Ahrefs pre-screen → Step 2 sitemap → Step 2.5 verification) have already narrowed the universe to ≤5 candidate articles per surviving partner. At that scale the cost concern that originally motivated list-matching ("can't read every page of every website") no longer applies — you're reading 3 articles, the reading IS the work. List-matching at this stage produces the same boring anchors every time and leaves the strongest creative placements on the table. The 2026-06-19 "social sellers" placement was found by reading the article end-to-end and noticing the phrase landed squarely in social.plus's live-commerce territory; a list-scan, no matter how big the list got, would not have surfaced it. The lists were never the problem — using them as discovery sources was.
 
 **Changes:**
 - [`backlink-placement-finder/SKILL.md`](marketing-team/skills/backlink-placement-finder/SKILL.md): **(P0) Replaced Phase 1 step 0.** The 13.20 semantic-territory scan is now framed as a long-tail fallback (only fires when >5 candidate articles per partner survived the tier funnel). The default is editorial reading: read each survivor article end-to-end, ask the editorial question ("if I were the editor of this piece and a reader hit this paragraph, where would a link to social.plus genuinely improve the reading experience?"), surface 5-10 candidate angles per article BEFORE consulting any list, then validate. Explicit "lists are FENCES, not LOOKUPS" framing. Added a "What editorial mode does NOT relax — the plot" sub-section preserving every existing guardrail: the six Phase 1 rules (verbatim on page, articulable mapping, body paragraph, real target, no cannibalization, length), the Anchor Diversity Check (saturated head terms still cap at ⭐⭐), the fit-score ceilings (Type A ⭐⭐⭐, Type B/C ⭐⭐), and the per-article (2-3) and per-partner (≤5) caps. The semantic-territory scan from 13.20 is retained as the long-tail fallback so the skill still scales when reading every survivor isn't viable.
@@ -670,7 +842,7 @@ Architectural mode-switch for `backlink-placement-finder` Phase 1. The 13.20 ter
 
 Creative-anchor mechanism upgrade for `backlink-placement-finder`. Replaces the previous pattern-list approach for surfacing semantically-equivalent phrases (Type B / Type C) with a territory-scan mechanism that maps partner phrases against the live blog/glossary inventory, not just against `references/anchors.md`.
 
-**Why:** Pattern-list accretion (the prior `creative-anchor-patterns.md` model) was capped by what had been explicitly confirmed — every new creative anchor required a new row, and the list could not approach completeness. The 2026-06-19 Pineable session made the gap concrete: the phrase "social sellers" mapped cleanly to social.plus content on live commerce (`/blog/from-viewers-to-belonging-why-community-is-the-engine-of-live-commerce`) but was nowhere in `anchors.md` or the pattern cache, so the prior mechanism would not have surfaced it. The territory-scan reframe lets any partner phrase that semantically maps to ANY blog/glossary inventory topic become a candidate, with the same six Phase 1 guardrails applying.
+**Why:** Pattern-list accretion (the prior `creative-anchor-patterns.md` model) was capped by what had been explicitly confirmed — every new creative anchor required a new row, and the list could not approach completeness. The 2026-06-19 session made the gap concrete: the phrase "social sellers" mapped cleanly to social.plus content on live commerce (`/blog/from-viewers-to-belonging-why-community-is-the-engine-of-live-commerce`) but was nowhere in `anchors.md` or the pattern cache, so the prior mechanism would not have surfaced it. The territory-scan reframe lets any partner phrase that semantically maps to ANY blog/glossary inventory topic become a candidate, with the same six Phase 1 guardrails applying.
 
 **Changes:**
 - [`backlink-placement-finder/SKILL.md`](marketing-team/skills/backlink-placement-finder/SKILL.md): **(P1) Added Phase 1 step 0 — semantic-territory scan.** Before keyword-matching, the skill now reads each body paragraph end-to-end and lists 3-5 candidate phrases that could map to ANY social.plus content territory (anchor families OR blog/glossary inventory topics). Cast generously, then validate each against Type A/B/C. Surfaces phrases that slug-scans and literal-substring lookups miss — the highest-value creative wins live there. **Expanded Type B definition** to allow mapping to either a listed anchor family OR a topic represented in the blog/glossary inventory (`metaTitle`, `metaDescription`, `content` headings). **Updated guardrail 2** to reflect the dual route with worked examples for each. **Added `[fresh-anchor]` flag** as item 11 of the Anchor Diversity Check — appended to Type B/C placements whose anchor phrase has zero presence in the cached live anchor profile (positive counterpart to `[anchor-reuse: N refdomains]`). **Added consolidated flag list** to the Score the fit section so the full set of flags (`[fresh-anchor]`, `[creative-anchor]`, `[single-word-glossary]`, `[anchor-reuse: N refdomains]`, `[low-value]`, `[creative-phase2-save]`) is documented in one place.

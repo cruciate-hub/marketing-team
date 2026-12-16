@@ -708,7 +708,7 @@ body{margin:0;font-family:var(--font-sans);font-size:var(--text-body);line-heigh
   --section-pad-s: clamp(3rem, 2.333rem + 2.963vw, 5rem);
   --section-pad-m: clamp(4rem, 3rem + 4.444vw, 7rem);
   --section-pad-l: clamp(5rem, 3.667rem + 5.926vw, 9rem);
-  --gutter: clamp(1.25rem, 0.833rem + 1.852vw, 2.5rem);
+  --gutter: 2.5rem; /* = live .page-padding; 24px/16px steps below */
   --grid-gap: clamp(1rem, 0.667rem + 1.481vw, 2rem);
   --container-l: 80rem;
   --container-m: 64rem;
@@ -730,7 +730,10 @@ body{margin:0;font-family:var(--font-sans);font-size:var(--text-body);line-heigh
   --duration-slow: 400ms;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
-}
+}/* Phone gutter = live page-padding 16px; tablet 24px; 40px from 768px (16 Dec 2026). */
+@media screen and (max-width: 767px) { :root { --gutter: 1.5rem; } }
+@media screen and (max-width: 479px) { :root { --gutter: 1rem; } }
+
 
 :root, .theme-dark {
   --color-bg: var(--neutral-950);
@@ -1718,12 +1721,21 @@ a.platform_cell:hover { color: var(--color-text); background: var(--color-bg-alt
    ========================================================================== */
 .page-header { padding: var(--section-pad-m) var(--column-inset) var(--space-2xl); }
 .page-header_inner { max-width: calc(100% * 8 / 12); }
+/* Breadcrumb: global scoping rule (decided 8 Nov 2026). Breadcrumbs appear ONLY on Glossary
+   (/glossary, /glossary/[term]), Answers (/answers, /answers/[slug]), Legal (/legal, /legal/[doc])
+   and Community Corner resource pages (/community-corner/[slug]: Community Corner / Resources / title;
+   added 10 Nov 2026, not the overview pages). No other page gets one. Markup is always <nav aria-label="Breadcrumb"><ol class="breadcrumb">
+   with <li> items and the last item as <span aria-current="page">; never inline-styled crumbs. */
 .breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs); margin: 0 0 var(--space-m); padding: 0; list-style: none;
   font-family: var(--font-eyebrow); font-size: var(--text-label-mono); font-weight: var(--weight-medium); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--color-text-subtle); }
 .breadcrumb a { color: var(--color-text-subtle); text-decoration: none; transition: color var(--duration-fast) var(--ease-out); }
 .breadcrumb a:hover { color: var(--color-text); }
 .breadcrumb li + li::before { content: "/"; margin-right: var(--space-2xs); color: var(--color-border-strong); }
 .breadcrumb [aria-current] { color: var(--color-link); }
+/* Always one line: items never wrap; the current page truncates with an ellipsis. */
+.breadcrumb { flex-wrap: nowrap; min-width: 0; max-width: 100%; }
+.breadcrumb li { white-space: nowrap; flex: 0 0 auto; }
+.breadcrumb li:last-child { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .page-header_title { margin: 0; font-size: var(--text-h1); font-weight: var(--weight-bold); line-height: var(--leading-heading); letter-spacing: var(--tracking-display); text-wrap: balance; }
 .page-header_lead { margin: var(--space-m) 0 0; font-size: var(--text-lead); line-height: var(--leading-body); color: var(--color-text-muted); max-width: var(--measure-lead); text-wrap: pretty; }
 /* Extra: category filters on a frame line */
@@ -2089,6 +2101,7 @@ body{margin:0;font-family:var(--font-sans);font-size:var(--text-body);line-heigh
 .button .button_circle svg { width: 100%; height: 100%; transform: none; }
 .button.is-secondary .button_icon.is-arrow, .button.is-secondary .button_circle { background: var(--border--border-dark-grey); }
 .button:hover .button_icon.is-arrow, .button:hover .button_circle { background: var(--social--button-hover); transform: none; }
+.button.is-secondary:hover .button_icon.is-arrow, .button.is-secondary:hover .button_circle { background: var(--border--border-hover); }
 .button:hover .button_circle svg { transform: none; }
 .button:active .button_icon.is-arrow, .button:active .button_circle { background: var(--main--white); color: var(--social--main-blue); }
 .button.is-tertiary, .button.is-tertiary:hover, .button.is-tertiary:active {
@@ -2242,3 +2255,28 @@ body{margin:0;font-family:var(--font-sans);font-size:var(--text-body);line-heigh
 
 /* Platform marks are white (feedback 20, Amadeus 2026-10-27): the icon tile colours icons link blue, platform and language marks stay text colour. */
 .icon-tile .platform-mark, .icon-tile svg.platform-mark { color: var(--color-text); }
+
+/* Stacked ruled sections share ONE line (9 Nov 2026). A section with a bottom rule followed directly by a
+   section with a top rule would draw 2px; the second slides up 1px so its rule (and its plus markers) sit on
+   the first one's bottom rule. Webflow mirrors this with margin-bottom:-1px on the framed section combo. */
+.is-ruled-bottom + .is-ruled { margin-top: -1px; }
+
+/* Linked cards in a framed grid (blog, category, search, related posts…): the whole cell is the link and
+   lightens one step on hover, like every other framed grid. Feedback item 40. */
+.frame_cells > li.frame_cell:has(> a.resource-card) { padding: 0; }
+.frame_cells > li > a.resource-card { padding: var(--cell-pad); height: 100%; box-sizing: border-box; }
+.frame_cells > li > a.resource-card, a.frame_cell.resource-card, .resources_featured > a.resource-card, a.resource-row { transition: background-color 200ms ease; }
+.frame_cells > li > a.resource-card:hover, a.frame_cell.resource-card:hover, .resources_featured > a.resource-card:hover, a.resource-row:hover { background: var(--color-bg-alt); }
+.frame_cells > li > a.resource-card:focus-visible, a.frame_cell.resource-card:focus-visible, .resources_featured > a.resource-card:focus-visible, a.resource-row:focus-visible { outline: 2px solid var(--color-link); outline-offset: -2px; }
+
+/* ---------- Unframed hero (.hero-noframe), Stefan 19 Nov 2026 ----------------------------
+   A hero without a frame sits on the container edges, like the live site (/customer-stories):
+   the frame's column inset only belongs inside frame cells. Zero it for the whole hero, then
+   keep a gap between the text and the visual of a split hero on desktop. */
+.hero-noframe, .hero-noframe * { --column-inset: 0px; --frame-inset: 0px; --cell-pad: 0px; }
+@media (min-width: 992px) {
+  .hero-noframe .frame_split > .hero-split_cell-content { padding-right: clamp(1.5rem, 1.333rem + 0.741vw, 2rem); }
+  .hero-noframe .frame_split > .hero-split_cell-visual { padding-left: clamp(1.5rem, 1.333rem + 0.741vw, 2rem); }
+  .hero-noframe .contact_pitch { padding-right: clamp(1.5rem, 1.333rem + 0.741vw, 2rem); }
+  .hero-noframe .contact_formwrap { padding-left: clamp(1.5rem, 1.333rem + 0.741vw, 2rem); }
+}
