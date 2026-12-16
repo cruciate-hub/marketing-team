@@ -52,6 +52,7 @@ Work in this order. Each gate must pass before the next step. If one fails, stop
 - [ ] Publish to staging, then confirm it landed (new class or text in the fetched page).
 - [ ] Run `node scripts/check-board.mjs` at 1440/800/390. No FAIL left unexplained; each Webflow-owned difference is a NOTE in `known` and on the "Webflow won" list.
 - [ ] Run `node scripts/framed-scan.mjs <every page of the set>` at its default 1440/1024/800/390: no text closer than 12px to a frame line, no button touching the bottom line, no large image stopping just short of the section line, no sideways scroll. A FAIL here is what Stefan otherwise finds on his phone (Pitfalls 192, 193).
+- [ ] Run `node scripts/section-spacing.mjs <every page of the set> --ref <finished sibling page>` at 1440/800/390: no heading section with content 3-31px from its edge, top and bottom within 24px of each other (a framed grid flush on the line excepted), the usual gap equal to the reference. Fix the cause (spacer, leftover margin, missing padding class), never pad on top of padding. Table of before/after in the report (Pitfall 200).
 - [ ] A page in a set of sibling pages (industries, SDKs, /vs/): every fix, image and copy check goes to all of them in the same turn, and the scan runs on all of them (Pitfall 194).
 - [ ] Copy: every component prop compared with the design's text (Figma frame or board), verbatim; wording from another page of the set is a FAIL (Pitfall 195).
 - [ ] Images on a dark section that show a baked card or box (a lighter rectangle edge to edge on the phone): re-export from the design without the background, colour-to-alpha the card colour, and check on magenta (Pitfall 191).
@@ -95,7 +96,7 @@ Brief them with `references/subagent-brief.md` (it carries the gates), and check
 - **CMS:** 89, 99, 102, 111, 116-118, 120, 121, 169
 - **Assets, icons and fonts:** 24, 48, 112, 115, 151, 168, 191, 198
 - **Accessibility and semantics:** 75, 76, 79, 108, 115
-- **Checking and verification:** 19, 21, 31, 32, 45, 57, 60, 63, 77, 87, 103, 125, 133, 141, 142, 143, 144, 145, 150, 175
+- **Checking and verification:** 200, 19, 21, 31, 32, 45, 57, 60, 63, 77, 87, 103, 125, 133, 141, 142, 143, 144, 145, 150, 175
 - **Publishing:** 10, 21, 163, 164, 176, 178
 - **Board process (canvas before Webflow):** 177, 179, 180, 181, 182, 183
 
