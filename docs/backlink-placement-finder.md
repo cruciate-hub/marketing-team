@@ -8,7 +8,9 @@ Given one or more partner URLs (or Google Doc drafts), this skill vets the site 
 
 - Pre-screens partner sites via Ahrefs (DR, traffic, vertical fit, PBN/content-farm signals) before spending time on crawling.
 - Checks whether social.plus already has a backlink from the partner domain — skips duplicates automatically.
-- Discovers candidate articles via Ahrefs `crawled-pages` (the complete crawled inventory at ~1 unit/row; `pages-by-traffic` and `top-pages` are deliberately avoided), falling back to sitemap or Chrome index crawling when needed.
+- **Traffic first (13.92):** reads the partner's most-visited pages (Ahrefs `top-pages`) before anything else and accepts a looser topical fit there; topical 0-visitor articles found via `crawled-pages` are only a fallback.
+- **Farm screen (13.92):** one `top-pages` call per site flags parasite pages, off-topic traffic magnets, traffic concentrated on a few pages, link-farm ratios and DR without traffic, before any article is read.
+- **Partner ledger (13.92):** a private Google Sheet ("Link exchange partner ledger") records every domain, who sent it and the verdict, so overlaps between link builders are caught and verdicts are reused. Partner names never go into this public repo.
 - Verifies every proposed anchor on the actual page (no hallucinated snippets).
 - Matches anchors to the best social.plus target (blog post or glossary entry) — never homepage, product, or landing pages.
 - Drafts a casual-but-professional reply email in the plain-text "Add link from / Add link to / Anchor" format that works on LinkedIn and email alike — plain URLs only, never markdown links (they don't render in email/LinkedIn/Slack).
@@ -26,17 +28,20 @@ The skill is for outbound link prospecting only (see `link-building-vetter` for 
 
 ## Workflow
 
-1. **Existing backlink check** — Pull social.plus referring domains once per session; skip any partner we already have a link from.
-2. **Ahrefs pre-screen (Mode A)** — Tiered calls, cheapest first. Tier 1: DR/traffic/refdomains batch screen. Tier 2: vertical fit via organic keywords, competitors, linked domains, DR history. Tier 3: candidate URL discovery with topical `where` filters.
+1. **Partner ledger check** — Reuse earlier verdicts; flag domains another link builder already sent.
+2. **Existing backlink check** — Pull social.plus referring domains once per session; skip any partner we already have a link from.
+3. **Ahrefs pre-screen (Mode A)** — Tiered calls, cheapest first. Tier 1: DR/traffic/refdomains/linked-domains batch screen. Tier 1.5: farm screen on top pages. Tier 2: vertical fit. Tier 2.5: read the most-visited pages first (default). Tier 3: topical `crawled-pages` discovery as fallback.
 3. **Sitemap fallback** — Only when Ahrefs has no usable data. Try `sitemap.xml` → `sitemap_index.xml` → `robots.txt`. Filter to blog/article slugs. Triage by keyword match before opening.
 4. **Verify on the actual page (MANDATORY)** — Never propose a placement without confirming the anchor text exists on the real page. Tool priority for live page reads: Vercel agent-browser if connected (primary), else Claude in Chrome. Read with `get_page_text`; if it returns empty or a stub, retry once after the page settles, then fall back to JavaScript DOM extraction via text-to-script ratio on ad-heavy sites.
-5. **Match against anchors & inventory** — Two-phase approach. Phase 1 defaults to **editorial mode** at this stage of the funnel: read each surviving article end-to-end and surface 5-10 candidate angles per article BEFORE consulting any list. The lists (`anchors.md`, the pattern cache, the blog/glossary inventory) become *fences* applied to editorially-generated candidates, not *lookups* consulted before. By the time Phase 1 runs, the earlier tiers have narrowed the universe to ≤5 articles per surviving partner, so the cost concern that originally motivated list-matching ("can't read every page") no longer applies — at this scale, the reading IS the work. Editorial mode is what catches creative anchors the mechanical scan would never surface (e.g., the Pineable "social sellers" placement). When the funnel returned more than 5 candidates per partner, fall back to the semantic-territory scan from 13.20 instead. All six Phase 1 guardrails, the Anchor Diversity Check, and the fit-score ceilings apply regardless of mode.
+5. **Match against anchors & inventory** — Two-phase approach. Phase 1 defaults to **editorial mode** at this stage of the funnel: read each surviving article end-to-end and surface 5-10 candidate angles per article BEFORE consulting any list. The lists (`anchors.md`, the pattern cache, the blog/glossary inventory) become *fences* applied to editorially-generated candidates, not *lookups* consulted before. By the time Phase 1 runs, the earlier tiers have narrowed the universe to ≤5 articles per surviving partner, so the cost concern that originally motivated list-matching ("can't read every page") no longer applies — at this scale, the reading IS the work. Editorial mode is what catches creative anchors the mechanical scan would never surface (e.g., the 2026-06-19 "social sellers" placement). When the funnel returned more than 5 candidates per partner, fall back to the semantic-territory scan from 13.20 instead. All six Phase 1 guardrails, the Anchor Diversity Check, and the fit-score ceilings apply regardless of mode.
 
    Two procedural rules inside editorial mode (added in 13.22 to actively resist the lookup reflex): **(a)** write all 5-10 candidate angles BEFORE consulting any list — opening `anchors.md` or the pattern cache during the read contaminates editorial mode; **(b)** stop-check the candidate list against the six most-saturated heads ("brand loyalty", "customer engagement", "online community", "community features", "social features", "user-generated content") — if those dominate without a fresher co-occurring angle, redo the read. The skill also bakes in an inline worked-example library of 8 confirmed editorial-mode finds (social sellers, brand voice, fan engagement, super-fans, audience interaction, creator commerce, in-app social, community-led selling) to prime the agent's eye.
    - **Phase 1** — Anchor exists verbatim in a body paragraph and maps to a valid target (anchor family or inventory topic). Partner just adds the link, zero text changes.
    - **Phase 2** — Topically relevant paragraph; partner needs to add or modify a sentence to accommodate the link.
-6. **Draft the reply email** — Plain-text placement format, Phase 1 first, then Phase 2 with suggested text. When emitting via the Gmail draft tool (`create_draft`), an explicit `htmlBody` is also passed so visible anchor text stays clean (Gmail otherwise substitutes its outbound redirect as the visible link text).
-7. **Summary table** — Every evaluation ends with a table of partner article → anchor → target → phase → fit score.
+6. **Rank and recommend** — Every option gets a page score (partner DR, page visitors, page UR, external links on the page) and is ranked by visitors; 0-visitor options come last. One pick line names the option to keep if Stefan sends only one; he applies for one per partner and deletes the rest.
+7. **Draft the reply** — Each option opens with `N. DR X / Y visitors`, then Add link from / Add link to / Anchor / Placement; no article titles and no "found N placements" line. Phase 1 and Phase 2 blocks mix in one numbered list. When emitting via the Gmail draft tool (`create_draft`), an explicit `htmlBody` is also passed so visible anchor text stays clean (Gmail otherwise substitutes its outbound redirect as the visible link text).
+8. **Summary table** — Ranked table (domain, DR, page, visitors, page UR, external links, anchor, target, phase, fit) above the reply.
+9. **Monthly results check** — Which agreed links went live, are still followed, and get visitors; link builders ranked by delivered visitors, compared with stat-citation links earned outside exchanges.
 
 ## Files
 
@@ -115,8 +120,9 @@ Hard rules enforced on every placement:
 
 Every run returns, in this order:
 
-1. A draft reply email in the plain-text "Add link from / Add link to / Anchor" format.
-2. A summary table of all placements with phase and fit score.
+1. Two recommendation lines: highest-traffic placement and top anchor pick.
+2. A program-exposure line and a ranked summary table of all placements with pick marker, traffic, UR, phase and fit score.
+3. A stacked draft reply email in the plain-text "Add link from / Add link to / Anchor" format, numbered to match the table.
 3. Any surfaced concerns (possible PBN, low-UR target, existing backlink, competitor conflict) with the specific metrics.
 
 No unsolicited next steps, no fluff, no additional analysis unless asked.

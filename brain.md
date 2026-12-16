@@ -14,7 +14,7 @@ Most tasks need references from more than one domain. Use this table to determin
 | Visual output (HTML, CSS, components, decks) | `messaging/brain.md` + `design-system/brain.md` |
 | Blog posts for social.plus/blog (any topic — product features, industry trends, opinion, listicles) | `marketing-team/skills/blog-seo-content/SKILL.md` + `messaging/brain.md` |
 | Customer stories / case studies | `marketing-team/skills/case-study/SKILL.md` + `messaging/brain.md` |
-| HTML emails / newsletters | **Use the newsletters skill** (see Available Skills below). It loads `messaging/brain.md`, `design-system/website.md`, `design-system/colors-palette.md`, `design-system/colors-usage.md`, and all email template files automatically. |
+| HTML emails / newsletters | **Use the newsletters skill** (see Available Skills below). It loads `messaging/brain.md`, `design-system/tokens.css`, `design-system/foundations/colors/foundation.md`, `design-system/foundations/accessibility/foundation.md`, and all email template files automatically. |
 | UI copy (buttons, errors, tooltips, empty states) | `messaging/brain.md` — brain.md routes to `ui-micro-copy.md` |
 | Website audit or content analysis (what pages say, messaging consistency, content gaps) | `marketing-team/skills/site-intelligence/SKILL.md` + `messaging/brain.md` |
 | Competitive content (comparisons, differentiators) | `messaging/brain.md` — ensure both `positioning.md` and `value-story.md` are loaded |
@@ -49,7 +49,7 @@ Skills are pre-built instruction sets for recurring task types. When a task matc
 | **glossary-content** | Glossary entries for social.plus/glossary — six fixed sections, at least one table, answer-first definition, 500–900 words; rewrites of existing live entries are the common case. Publishes via webflow-publisher once the Glossary field map is confirmed. | `marketing-team/skills/glossary-content/SKILL.md` |
 | **svg-icon-transformer** | Transform raw SVG input into clean, accessible, inline-embed-ready icon markup; strips editor noise and applies accessibility defaults | `marketing-team/skills/svg-icon-transformer/SKILL.md` |
 | **video-to-gif-and-webp** | Create or optimize animated .webp and .gif files from video | `marketing-team/skills/video-to-gif-and-webp/SKILL.md` |
-| **claude-design-to-webflow** | Migrate a Claude-generated HTML/CSS/JS prototype to a native Webflow section via the Webflow MCP — decision rule for native-vs-code, anti-patterns, pitfalls, cascade-conflict resolution, worked before/after examples, and a pre-mapped social.plus variable-ID catalog | `marketing-team/skills/claude-design-to-webflow/SKILL.md` |
+| **claude-design-to-webflow** | Build social.plus pages and sections in Webflow from Claude Design boards via the Webflow MCP: Webflow is king, five gates (brief, map, build, check, publish), a board-vs-staging check script, site conventions, 135 numbered pitfalls and a social.plus variable-ID catalog | `marketing-team/skills/claude-design-to-webflow/SKILL.md` |
 
 Load skill files via the canonical fetch block, same as every other reference file.
 
@@ -59,7 +59,7 @@ When two reference files give guidance on the same topic, the more specific file
 
 - **UI copy tasks:** `ui-micro-copy.md` overrides `tone.md` for voice, style, and capitalisation.
 - **Email tasks:** `emails/emails.md` overrides `tone.md` for email-specific structure, subject lines, and CTAs.
-- **Design tokens always win.** If `colors-palette.md` or `colors-usage.md` specifies a hex value, use it exactly — never approximate or substitute.
+- **Design tokens always win.** If `design-system/tokens.css` (or a `foundation.md`) specifies a value, use it exactly — never approximate or substitute.
 - **Terminology is always law.** `terminology.md` is never overridden by any file. Approved terms and forbidden terms apply everywhere, in every context, no exceptions.
 - **Dedicated skills win over brand-messaging.** When a request matches both `brand-messaging` and a more specific skill — `blog-seo-content`, `aeo-content`, `press-release`, `case-study`, `newsletters`, or `legal-docs-formatter` — route to the dedicated skill. brand-messaging is the fallback for content types without a dedicated skill.
 

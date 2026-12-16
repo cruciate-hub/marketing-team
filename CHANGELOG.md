@@ -1,6 +1,6 @@
 # Changelog
 
-## marketing-team 13.52
+## marketing-team 13.96
 
 The claims check now reads headings and list items, so it catches false claims in social.plus's own entry of a vendor list.
 
@@ -10,7 +10,496 @@ The claims check now reads headings and list items, so it catches false claims i
 - [`scripts/product_claims.py`](scripts/product_claims.py): text under social.plus's own list entry ("### social.plus: Best for ...", "### 1. social.plus") counts as a claim about social.plus, so an outside-scope word there is a FAIL; text under another heading that names social.plus ("## Where social.plus fits") is at least a WARN. The context lasts until the next heading of the same or a higher level; the H1 never sets it. List items are separate units, like table rows (two vendor bullets in one paragraph no longer mix). A sentence that says the customer does the work ("requires integration work on your team's side") is a WARN, not a FAIL.
 - [`scripts/product_claims_test.py`](scripts/product_claims_test.py): 9 new cases. All existing skill tests still pass.
 - Effect on the live site: the same 10 pages fail, now with 13 sentences (11 before); on the 41 blog drafts, no new FAIL and two false FAILs in EX-B-006's draft are gone.
-- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.51 -> 13.52.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.51 -> 13.96.
+
+## marketing-team 13.94
+
+Four Social and Chat rows of the capabilities list now match the docs: GIF comments, the Following feed, message metadata size and the Flutter receipt gaps (Stefan, 3 December 2026).
+
+**Why:** the option E boards for Social, Chat and Video were built from learn.social.plus, and four rows of the October list no longer matched the pages they cite.
+
+**Changes:**
+- [`messaging/product-capabilities.md`](messaging/product-capabilities.md), "Comments and replies": GIF comments are available in the iOS, Android and TS SDKs (a GIF attached by URL), not in the Flutter SDK or any UIKit. The "GIF uploads and sticker packs" scope row no longer says GIF comments are unavailable.
+- Same file, new row "Following feed": posts from followed users, newest first or ranked by engagement and recency, with its minimum SDK versions and no Flutter support.
+- Same file, "Message types": metadata is 20 KB per message, not 100 KB, and a message takes up to 30 mentions.
+- Same file, "Read and delivery receipts": on Flutter only marking a message read is available; the row now cites the unread-status overview, which has the platform table.
+- All rows checked against the docs on 2026-12-03. Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.93 -> 13.94.
+
+## marketing-team 13.93
+
+The capabilities list catches up with the Moderation docs: Rule builder and Topic detection get a row, AI post-moderation lists all eight text categories, and the Console roles include Viewer (Stefan, 3 December 2026).
+
+**Why:** the product page option E boards were built from learn.social.plus, and the Moderation docs now describe a Rule builder and Topic detection that the October list did not have. The list's own rule is "if it is not here, do not claim it", so writers could not use either feature.
+
+**Changes:**
+- [`messaging/product-capabilities.md`](messaging/product-capabilities.md), Moderation: new rows "Rule builder" (conditions and one action, up to five conditions, Test mode, block only on pre-publish checks, strictest action wins) and "Topic detection" (plain-language topics, 50 per network, flag, hide or delete but not block).
+- Same file, "AI post-moderation": text categories now hate, sexual, violence, self-harm, harassment, illicit, scam and profanity, with the 0 to 7 severity and 0 to 100 confidence scales and their default thresholds; the row cites the AI content moderation page next to the Budget Guard page.
+- Same file, "Admin access control": adds the read-only Viewer role.
+- All four rows checked against the docs on 2026-12-03. Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.92 -> 13.93.
+
+## marketing-team 13.92
+
+`backlink-placement-finder` goes traffic first, screens out link farms early, scores every page, and keeps partner names out of the repo (Stefan, 19 November 2026).
+
+**Why:** a 13-domain batch ended with three topically perfect placements on pages that rank for nothing, while the same partner's most-visited pages were never read. In social.plus's own backlink profile (100 newest followed links from DR 30+ sites, Ahrefs), links on pages with real traffic were almost all writers citing a social.plus statistic (about 2,900 visitors a month combined); exchange-style keyword anchors sat on pages with about 200 visitors a month combined, and about 85 of the 100 linking pages had 0 visitors. Research behind the scoring: Google's link-spam policy (excessive link exchanges, optimized anchors), the reasonable-surfer patent (body position, few links on the page), and Ahrefs' study that linking-page UR predicts value at least as well as traffic.
+
+**Changes:**
+- New "Traffic First" section: a placement on a page with Google visitors beats a perfectly relevant one on a 0-visitor page; looser topical fit is fine there.
+- New Step 0.0a: a private Google Sheet partner ledger (domain, sent by, verdict, offered, live, visitors) checked before any Ahrefs call; overlaps between link builders and shared reseller pools are flagged; verdicts from the last 6 months are reused.
+- New Tier 1.5 farm screen from one `top-pages` call: parasite "xyz.com review" pages, off-topic traffic magnets, traffic concentrated on a few pages, `linked_domains` > 3 × `refdomains`, DR ≥ 50 with < 100 visitors, branded-only traffic.
+- New Tier 2.5 (default): read the top ~10 most-visited editorial pages first; Tier 3 `crawled-pages` topical discovery becomes the fallback and its 0-visitor options are labelled.
+- Page score on every option: partner DR, page visitors, page UR, external links on the page (`[crowded: N links]` above 15). `[low-value]` is replaced by `[0-visitors]`; an all-0-visitor batch defaults to "not this round".
+- Stat-citation anchors become the first choice whenever a social.plus statistics post supports the paragraph.
+- Reply format: every viable option listed (Stefan keeps one), header `N. DR X / Y visitors`, no article titles, no "found N placements" line, grouped one-line outcomes for already-linking, other-exchange and no-fit domains. One pick line replaces the two recommendation lines.
+- New Step 6 monthly results check: agreed links live / followed / visitors, link builders ranked by delivered visitors, compared with stat-citation links.
+- Partner domains and contact names removed from the skill, its references, its doc and earlier changelog entries; examples use `partner-a.com` placeholders.
+- [`docs/backlink-placement-finder.md`](docs/backlink-placement-finder.md) updated. Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.91 -> 13.92.
+
+## marketing-team 13.91
+
+`claude-design-to-webflow` restructured around five gates and a board-vs-staging check script (Stefan, 19 November 2026).
+
+**Why:** the /pricing-conversational build needed 43 corrections in one session (stale board read, unverified "done", wrong framed class chains, invented styles, a hand-built logo wall instead of `Section / Logo Wall`, missing frame lines). Most were already covered by rules in the 50 KB skill, which was too long to follow. Plan: [`docs/claude-design-to-webflow-rework.md`](docs/claude-design-to-webflow-rework.md).
+
+**Changes:**
+- [`SKILL.md`](marketing-team/skills/claude-design-to-webflow/SKILL.md) (50 KB → 9 KB): six principles (Webflow is king; reuse first; measured, not eyeballed; "publish" means staging; style embeds next to what they style; raise every drift for the board and the design system), five gates (brief, map, build, check, publish and record), a report format, pitfalls grouped by topic. Description under 1024 characters; no Figma as a page-design source.
+- Moved, not dropped: rules 1-8, core principle, build gates, native vs code, breakpoints, responsive and the detailed checklist to [`references/site-conventions.md`](marketing-team/skills/claude-design-to-webflow/references/site-conventions.md); tool stack, MCP capabilities, whtml, custom code, assets and fonts, third-party embeds, 1:1 baking, token-efficient workflow, staging verification, playbook and publishing to [`references/api-and-code.md`](marketing-team/skills/claude-design-to-webflow/references/api-and-code.md); the gotcha index to the end of `pitfalls.md`. Updated in place and marked: rule 7 and the gates (state-only `<style>` embeds next to their section), the publish wording, the board parity gate (now the script), Webflow's own skills as optional extras, `agent_id`/`session_id` on every call, unpublished-changes and publish-landed checks.
+- New [`scripts/check-board.mjs`](marketing-team/skills/claude-design-to-webflow/scripts/check-board.mjs) with `selftest.mjs` and `examples/pricing.roles.json`: board vs staging at 1440/800/390 per role (size, type, spacing), frame lines per section, horizontal scroll, axe WCAG A/AA, internal links, live CSS; loads Figtree for a local board. The self-test catches a removed frame line, a wrong font size, a hidden section and a forced overflow. Guide: [`references/check-board.md`](marketing-team/skills/claude-design-to-webflow/references/check-board.md).
+- New [`references/subagent-brief.md`](marketing-team/skills/claude-design-to-webflow/references/subagent-brief.md).
+- [`pitfalls.md`](marketing-team/skills/claude-design-to-webflow/references/pitfalls.md): numbers unchanged; 86 now builds framed components with Webflow's classes and variables (`framed.css` shows the look); 23 marked partly superseded by 74; 126 corrected; new 135 (a local board falls back to Arial: the pricing headings were tuned to the wrong font); back-references point to `site-conventions.md`.
+- [`design-system/sections`](design-system/sections/): every `section.md` has a dated "Webflow note" (component names and instance counts checked read-only); the 23 framed sections no longer say "not yet in Webflow" or "write their values", and name the component or framed class chain to reuse. READMEs updated.
+- [`docs/claude-design-to-webflow.md`](docs/claude-design-to-webflow.md), `brain.md`, `README.md`, `CLAUDE.md` updated.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.90 -> 13.91. The web-dev kit goes to 1.9.0.
+
+## marketing-team 13.90
+
+Amadeus's customer-showcase-video skill comes back here, and into the organization kit as 14.21.0 (Stefan, 13 November 2026).
+
+**Why:** Amadeus uploaded the skill straight to the organization library as marketing-team 14.18.0 on 6 November 2026. It never reached GitHub, so the next kit build from GitHub (also numbered 14.18.0, 10 November) replaced his upload without it, and 14.19.0 and 14.20.0 kept it out.
+
+**Changes:**
+- New [`customer-showcase-video`](marketing-team/skills/customer-showcase-video/SKILL.md): the 9:16 or 16:9 customer showcase film (app icon into phone, two to five features with one highlight each, the social.plus x customer logo lockup, optional quote and ElevenLabs voiceover, built with the Motion artifact type). The 15 files are byte-identical to the organization's 14.18.0 of 6 November (checked by SHA-256), with one change for this public repo: the capitalisation example in `references/inputs.md` names South Sydney Rabbitohs (a published customer story) instead of a customer the site does not name.
+- Nothing else of Amadeus's 14.18.0 was missing: next to the new skill it changed only the kit description, and the two social-plus-illustration files that differ from 14.20.0 differ because of later GitHub changes.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.89 -> 13.90 (24 skills).
+
+## marketing-team 13.89
+
+Frame "+" markers sit on their line crossings, and stacked framed sections share one line (9 November 2026).
+
+**Changes:**
+- [`pitfalls.md`](marketing-team/skills/claude-design-to-webflow/references/pitfalls.md) item 94, rule 4, the gate and the checklist in [`SKILL.md`](marketing-team/skills/claude-design-to-webflow/SKILL.md). The `-1px` grid margin from item 93 collapsed through the framed container and pulled every top "+" 1px high, so `container-large.c-framed` is now `display: flow-root`. Bottom markers used `-0.34rem`; they now use `-0.28rem` like the top ones. Two framed sections stacked directly drew a 2px line; the framed section combo now has `margin-bottom: -1px`. Markers are measured against their line crossing (under 0.6px) at 1440 and 390 on every framed page.
+- [`framed.css`](design-system/sections/framed/framed.css) and the [grid and frame foundation](design-system/foundations/grid-and-frame/foundation.md): `.is-ruled-bottom + .is-ruled { margin-top: -1px }` gives stacked ruled sections one line, and the foundation records how Webflow does the same.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.88 -> 13.89.
+
+## marketing-team 13.88
+
+Framed grids carry their own top rule (5 November 2026).
+
+**Changes:**
+- Restored [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json), which the 13.87 and 13.88 bumps had emptied (a read-and-write of the same file in one expression), so the Quality gate passes again.
+- [`pitfalls.md`](marketing-team/skills/claude-design-to-webflow/references/pitfalls.md) item 93, the gotcha index and rule 4 in [`SKILL.md`](marketing-team/skills/claude-design-to-webflow/SKILL.md): `grid-4.c-framed` and `grid-3.c-framed` now have `border-top` and `margin-top: -1px`, as `.frame_cells` in `framed.css`, so a grid under a heading has its top line and a grid under a section rule does not double it. Every border of a design-system component is transcribed, not only the ones the first page needed.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.87 -> 13.88.
+
+## marketing-team 13.87
+
+Framed containers: spacing inside is padding, never margin (5 November 2026).
+
+**Changes:**
+- [`pitfalls.md`](marketing-team/skills/claude-design-to-webflow/references/pitfalls.md) item 92, the gotcha index and the checklist in [`SKILL.md`](marketing-team/skills/claude-design-to-webflow/SKILL.md): a top margin on the first child of `container-large c-framed` collapses through and opens a gap between two frames; use padding utilities and check the container's edges against the section's rules.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.86 -> 13.87.
+
+## marketing-team 13.86
+
+The three SDK pages built on Webflow staging from the canvas (5 November 2026) and the lesson recorded.
+
+**Changes:**
+- [`pitfalls.md`](marketing-team/skills/claude-design-to-webflow/references/pitfalls.md) item 88 and the gotcha index in [`SKILL.md`](marketing-team/skills/claude-design-to-webflow/SKILL.md): a redesign restyles what the page already has (the SDK split hero and `bf-slider` fed with 2x canvas renders, a framed grid of static cells with the site's icon assets, the logo wall by unlinking the old Trusted section), and wraps the content in a `main`.
+- [`pitfalls.md`](marketing-team/skills/claude-design-to-webflow/references/pitfalls.md) item 89: a section with a CMS list becomes a component by duplicating a component that already holds the list; the logo wall is now `Section / Logo Wall` on the four redesigned pages that have one.
+- [`pitfalls.md`](marketing-team/skills/claude-design-to-webflow/references/pitfalls.md) item 90 and a checklist line: never experiment on a shared component or a Collection List (an Empty State's removal deletes the list), test on a copy, snapshot in the Designer, measure the framed bottom rule on staging.
+- [`pitfalls.md`](marketing-team/skills/claude-design-to-webflow/references/pitfalls.md) item 91: a grid class created through the API sets `grid-template-rows` explicitly, or the Designer canvas draws a 75px phantom row (the logo wall's extra space); the Designer canvas can be measured through Claude in Chrome when the bridge app is closed.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.85 -> 13.86.
+
+## marketing-team 13.85
+
+Illustrations in frame cells scale with the cell (Stefan, 5 November 2026). On the Social features board at a narrow width the feature illustrations were cropped fragments in rounded boxes.
+
+**Changes:**
+- [`feedback.md`](design-system/feedback.md) item 25 and [`taste.md`](design-system/taste.md) rule 4: an illustration in a frame cell sits flat (no border, no radius) and scales with the cell via a size container and `tan(atan2(100cqw, …))`, never a fixed scale; feature grids with illustrations keep two columns on phones.
+- Canvas: the 11 feature boards fixed the same way (Social, Chat, Video, Moderation, Analytics, Stories, Monetization).
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.84 -> 13.85.
+
+## marketing-team 13.84
+
+The placeholder check is case-insensitive and covers the variants (Stefan, 5 November 2026): a search for "Runners" alone had missed eleven canvas boards with "Sunrise run club", "#trailrun" and "Trail runner".
+
+**Changes:**
+- [`feedback.md`](design-system/feedback.md) item 24, "How to check": search case-insensitively for `runner`, `run club`, `trailrun`, `long run` and `plants`.
+- [`references/content-and-locale.md`](marketing-team/skills/social-plus-illustration/references/content-and-locale.md): the same check before delivering.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.83 -> 13.84.
+
+## marketing-team 13.83
+
+Glossary article: the table of contents as the live site has it (Stefan, 3 November 2026).
+
+**Changes:**
+- [`sections/43-article-glossary/section.md`](design-system/sections/43-article-glossary/section.md): the measured TOC: sticky `nav.toc-wrapper`, the "Table of contents" header, the progress track and white indicator, the item lines and the active link.
+- [`.gitignore`](.gitignore): `.agents/` (skills installed with `npx skills add` are not part of the plugin).
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.82 -> 13.83.
+
+## marketing-team 13.82
+
+Webflow build lessons from the About, /press/news and /partners/aws pages (Stefan, 3 and 4 November 2026).
+
+**Changes:**
+- [`references/pitfalls.md`](marketing-team/skills/claude-design-to-webflow/references/pitfalls.md): pitfalls 81 to 87: a framed CMS grid shows grey bands until the cells stretch; reused classes keep old breakpoint values that break framed sections on phones; anchor ids are set when the section is created; a frame never touches the nav and a framed section never ends with a margin; text in a static framed cell starts at the top; a framed component is transcribed from `framed.css` property by property, never approximated (the About logo wall); a row of cells is not done until it has been seen at 390px (the About investors row).
+- [`claude-design-to-webflow/SKILL.md`](marketing-team/skills/claude-design-to-webflow/SKILL.md): gotcha index 64 and 65, and a checklist line for cleared breakpoint values.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.81 -> 13.82.
+
+## marketing-team 13.81
+
+Placeholder content in mockups is invented per page, never a stock name (Stefan, 4 November 2026). Every mock community had been "Trail Runners Club"; the name came from nowhere in the system, it was a habit copied from board to board. Tested before merging with eleven fresh agents: industry pages were fine already, pages without an industry (ebook, product page, home) defaulted to a fitness club, and the fixed first-name list did the same to people (Marcus and Priya in three of four runs).
+
+**Changes:**
+- The rule text for Claude Design, in all four copies: [`sections/README.md`](design-system/sections/README.md), [`README.md`](design-system/README.md), [`claude-design/README.md`](design-system/claude-design/README.md) (the brand book on the page), [`capture/pack-README.md`](design-system/capture/pack-README.md): placeholder names are invented for the page from its audience, industry and story; a page without an industry takes one from social.plus/industries and checks the other canvas boards first; no stock names, no example list; no digits in placeholder posts.
+- [`taste.md`](design-system/taste.md) rule 4: the same, in full.
+- [`feedback.md`](design-system/feedback.md): item 24.
+- [`references/content-and-locale.md`](marketing-team/skills/social-plus-illustration/references/content-and-locale.md): new "Placeholder communities, groups and content"; "Placeholder people" is a principle (US, diverse, no Nordic names, invented per piece) instead of a name pool.
+- Claude Design page: `09-sections.md`, `11-taste.md`, `13-feedback.md` and the brand book need a re-sync (`claude-design/SYNC.md`).
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.80 -> 13.81.
+
+## marketing-team 13.80
+
+Avatar library text matches the design system (Stefan, 4 November 2026).
+
+**Changes:**
+- [`references/avatar-library.md`](marketing-team/skills/social-plus-illustration/references/avatar-library.md): the Avatars group holds 35 faces at 640×640 (it said 37 at 320×320). This fix was pushed to the 13.76 branch after that PR had merged, so it never reached main.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.79 -> 13.80.
+
+## marketing-team 13.79
+
+Sharp blog images in Figma (Stefan, 4 November 2026).
+
+**Changes:**
+- [`blog-thumbnails/scripts/export_blog_images.py`](marketing-team/skills/blog-thumbnails/scripts/export_blog_images.py): new `--design-copy` option writes `{slug}_design-2x_3156x1776.png`, the same image rendered at 2x, for Figma and design review. Zooming the 1x WebP in Figma pixelated the avatars. The Webflow files are unchanged.
+- [`blog-thumbnails/SKILL.md`](marketing-team/skills/blog-thumbnails/SKILL.md) (Export): when to use it; never upload the PNG to Webflow.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.78 -> 13.79.
+
+## marketing-team 13.78
+
+Lessons from the Developer Portal rebuild in Webflow (30 October 2026): the build invented its own classes, buttons and card component instead of reusing the site's, and Stefan rejected it. Also sets which skills to use for website pages.
+
+**Changes:**
+- [`claude-design-to-webflow/SKILL.md`](marketing-team/skills/claude-design-to-webflow/SKILL.md): new "Where this skill sits" (the only build skill for website pages; Claude Design → Webflow only, a Figma detour goes back into Claude Design first); "Site conventions first" rules (component mapping, link and SVG attributes, colours as variables, reuse the site's class system with Stefan's Developer Portal header as the reference pattern); build gates adopted from Webflow's official build skill (styles via `data_style_tool`, not the whtml `css` param; class existence; no `::before`/`::after` decoration; vector, CSS, capability, verification and publish gates); a checklist before declaring done. Old advice to style through the whtml `css` param and to invent per-page class sets removed.
+- [`references/pitfalls.md`](marketing-team/skills/claude-design-to-webflow/references/pitfalls.md): Part 12, pitfalls 64 to 73 (hand-built buttons, duplicated component ids, raw whtml hrefs, hex instead of variables, `:focus-visible` in whtml, image-prop values, inventing a parallel class system, `Card / Button` is not a clickable card, stale and duplicate class names, no 4→2 tablet grid). Rule 6 now lists the existing grids with their column counts and the whole-card link classes, found by a test run of the updated skill.
+- Design system: [`buttons`](design-system/foundations/buttons/foundation.md), [`icons`](design-system/foundations/icons/foundation.md), [`colors`](design-system/foundations/colors/foundation.md) and [`grid-and-frame`](design-system/foundations/grid-and-frame/foundation.md) foundations gain an "In Webflow" section (components, variables, existing layout classes).
+- [`CLAUDE.md`](CLAUDE.md): "Website pages: which skills to use".
+- Developer Portal round 2 (31 Oct 2026): approved frame modifiers (`c-framed`, `c-cell`, `c-tile`, `frame-marker`) in the skill and grid-and-frame foundation; framed sections close with a full-width bottom rule and bottom + markers; hover and focus on linked cells; Webflow sizes in rem; no `rel` on Webflow links (pitfall 74: it publishes a stray `<link>`); a semantic HTML check on the published page in the skill checklist; pitfalls 74 to 77.
+- Design system: [`accessibility`](design-system/foundations/accessibility/foundation.md) gains "Page semantics"; definition of done point 9 (README, sections/README, claude-design/README) points to it; [`feedback.md`](design-system/feedback.md) item 23 (framed sections close like they open; linked cells have hover); F07 feature grid notes.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.77 -> 13.78. `claude-design-to-webflow` also ships in web-dev: bump `WD_VERSION` when building.
+
+## marketing-team 13.77
+
+What the first redesign page (/social/sdk, the "Social SDK framed" Claude Design canvas, v6) taught the design system, with Amadeus's notes of 27 October and Stefan's of 27 and 28 October 2026.
+
+**Changes:**
+- New recipe [`sections/recipes/sdk-hub-framed.md`](design-system/sections/recipes/sdk-hub-framed.md): the SDK hub page framed, interim (current nav, sub-nav and footer; hero outside the frame), with the UI ↔ code slider visual and photos as editable slots. Also in [`claude-design/10-recipes.md`](design-system/claude-design/10-recipes.md); [`sections/framed/README.md`](design-system/sections/framed/README.md) lists it.
+- [`feedback.md`](design-system/feedback.md) items 19 to 22: buttons always carry the arrow circle; platform marks are white; SDK cards keep "Learn more" and "Docs"; current nav, sub-nav and footer with an unframed hero until the framed global sections ship.
+- [`sections/framed/framed.css`](design-system/sections/framed/framed.css): platform marks in icon tiles use the text colour, not link blue (feedback 20). [`F07-feature-grid/section.md`](design-system/sections/framed/F07-feature-grid/section.md) names the linked cells and the two-link SDK card.
+- Proposed section "CTA with routes" ([`sections/proposals/2026-10-27-cta-routes.md`](design-system/sections/proposals/2026-10-27-cta-routes.md), also in [`claude-design/12-proposals.md`](design-system/claude-design/12-proposals.md)): Amadeus asked for a better CTA for all pages; waits for approval.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.76 -> 13.77.
+
+## marketing-team 13.76
+
+Avatar photos come from the design system instead of Figma, which is blocked in Design canvas sessions (Stefan, 28 October 2026, #76).
+
+**Changes:**
+- [`references/avatar-library.md`](marketing-team/skills/social-plus-illustration/references/avatar-library.md): faces are copied from the design system's Avatars asset group (37 graded faces) by asset id, with the index as fallback for the ids; read back one at a time for export. The Figma steps moved unchanged to "Adding new faces (maintenance only)". The faces are never stored in this public repo.
+- [`scripts/prepare_avatars.py`](marketing-team/skills/social-plus-illustration/scripts/prepare_avatars.py): `--model` option, default unchanged.
+- [`SKILL.md`](marketing-team/skills/social-plus-illustration/SKILL.md), [`style-spec.md`](marketing-team/skills/social-plus-illustration/references/style-spec.md), [`review-checklist.md`](marketing-team/skills/social-plus-illustration/references/review-checklist.md), [`content-and-locale.md`](marketing-team/skills/social-plus-illustration/references/content-and-locale.md), [`blog-thumbnails/SKILL.md`](marketing-team/skills/blog-thumbnails/SKILL.md), the [`design-system`](marketing-team/skills/design-system/SKILL.md) skill and [`foundations/imagery/foundation.md`](design-system/foundations/imagery/foundation.md) point to the Avatars group.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.75 -> 13.76.
+
+## marketing-team 13.75
+
+Amadeus's avatar update to the illustration skill, which he uploaded straight to the organization library as marketing-team 14.13.0 on 22 October 2026, comes back here (Stefan, 25 October 2026).
+
+**Changes:**
+- New [`references/avatar-library.md`](marketing-team/skills/social-plus-illustration/references/avatar-library.md): every avatar photo comes from the Untitled UI avatars library in Figma (neutral-grey rows), with the node ids, how to pull faces with the Figma MCP, which avatars get photos (readable size) and which stay grey circles (texture size), at most one large portrait, casting, and that the library's names never appear.
+- New [`scripts/prepare_avatars.py`](marketing-team/skills/social-plus-illustration/scripts/prepare_avatars.py): cuts the person out of the grey background (`rembg`, `u2net_human_seg`) and grades them dark, cool and slightly desaturated onto a dark ground; writes a contact sheet to check them.
+- [`SKILL.md`](marketing-team/skills/social-plus-illustration/SKILL.md), [`style-spec.md`](marketing-team/skills/social-plus-illustration/references/style-spec.md), [`content-and-locale.md`](marketing-team/skills/social-plus-illustration/references/content-and-locale.md) and [`review-checklist.md`](marketing-team/skills/social-plus-illustration/references/review-checklist.md) point to the library (the former "ask the person to drop a photo in the chat" is gone).
+- The six files are byte-identical to the organization's 14.13.0, checked by hash against the version in Organization settings; the other 15 skills in that upload match GitHub (their SKILL.md bodies are identical; only the frontmatter is reformatted by the upload). One line differs on purpose: Amadeus's upload was built from 14.12.0, so `SKILL.md` keeps the feedback 17 font rule from 13.74 ("Geist Mono only for all-caps labels").
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.74 -> 13.75.
+
+## marketing-team 13.74
+
+Amadeus's two design-system changes made on the Claude Design page come back here, so a re-sync from GitHub can no longer undo them (Stefan, 22 October 2026; `claude-design/SYNC.md`: a change made on the page comes back as a pull request).
+
+**Changes:**
+- Feedback 17 (Amadeus, 16 October 2026): Geist Mono sets only all-caps text, the eyebrow and the short all-caps labels that do its job; code, kbd and API paths use the system monospace; captions, chips and pills use Figtree. Applies to illustrations too. From the page: [`foundations/typography/foundation.md`](design-system/foundations/typography/foundation.md), [`foundations/imagery/foundation.md`](design-system/foundations/imagery/foundation.md), [`sections/README.md`](design-system/sections/README.md), [`claude-design/README.md`](design-system/claude-design/README.md), [`claude-design/tokens.json`](design-system/claude-design/tokens.json) (families `eyebrow` and `mono`), [`sections/framed/framed.css`](design-system/sections/framed/framed.css) (`--font-eyebrow`, `--font-mono`), and the captions and code rule in 13 card previews (accessibility, accordion row, buttons, cards, dividers, form inputs, icons, imagery, logo, rich text, tags, the Frame card and the FAQ border-top section).
+- Feedback 18 (Amadeus, 22 October 2026): a quieter frame. Dark frame lines are neutral-850 (#202022, was neutral-800); the plus markers are 8px with rounded ends (one round-capped path, 1.3px thick), was 11px with square 1px arms. From the page: `claude-design/tokens.json` (`color-frame`, `frame-marker`), `framed.css`, [`foundations/grid-and-frame/foundation.md`](design-system/foundations/grid-and-frame/foundation.md), [`foundations/colors/foundation.md`](design-system/foundations/colors/foundation.md) and the Frame card.
+- [`feedback.md`](design-system/feedback.md): rows 17 and 18, as on the page.
+- Files the page does not show, brought in line with feedback 17 and 18: [`README.md`](design-system/README.md), [`brain.md`](design-system/brain.md), [`capture/pack-README.md`](design-system/capture/pack-README.md) and [`figma/README.md`](design-system/figma/README.md) (the font rule; the plus marker size); [`tokens.css`](design-system/tokens.css) and [`capture/capture.config.json`](design-system/capture/capture.config.json) (`--font-mono` is now the system monospace); [`capture/capture.mjs`](design-system/capture/capture.mjs) and [`capture/foundations.mjs`](design-system/capture/foundations.mjs) (a new capture writes code in the system monospace and captions in Figtree, as the page has them); the captions in the four foundation previews the page does not show (colours, spacing, typography, shadows and radius).
+- [`social-plus-illustration/SKILL.md`](marketing-team/skills/social-plus-illustration/SKILL.md): the one-line summary said "Geist Mono for code and labels"; it now gives the feedback 17 rule. The team gets it with the next kit upload.
+- `capture/claude-design-check.py` against the page (version 1792647354-3d24): 229 match, 0 differ. `claude-design/tokens.json` `meta` is unchanged: the page was not re-synced from here.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.73 -> 13.74.
+
+## marketing-team 13.73
+
+backlink-placement-finder always stacks the placements, ranks them by partner-article traffic and names a top anchor pick; the packaging question is gone (Stefan, 15 October 2026).
+
+**Changes:**
+- [`backlink-placement-finder/SKILL.md`](marketing-team/skills/backlink-placement-finder/SKILL.md): Step 3.5 is now "Rank and Recommend". Stacking is the fixed packaging, so the skill no longer stops to ask for a stacked list, alternatives framing or a single ask (it had asked on every batch; Stefan chose "stack" each time). Placements are ranked by the partner article's exact-URL organic traffic, ties broken by target UR, anchor type and freshness; in a multi-domain batch the domain sections follow the same rank so number 1 in the email is the highest-traffic page. Two recommendation lines sit above the summary table on every run, `Highest traffic` and `Top anchor pick` (the editorial best fit), and the table gets a Pick column marking both. Step 5 is written as the output contract: recommendations, program-exposure line, ranked table, stacked email, all in one response.
+- Same file: Phase 1 step 5 names the one call that supplies partner-article traffic and target UR, `batch-analysis` in `exact` mode over the shortlisted article URLs and the proposed target URLs (`crawled-pages` has no traffic field, so the old "already pulled in Tier 3" instruction could never be followed). When every social.plus candidate reads below UR 5, the skill keeps the best topical target and notes the site-wide UR floor instead of swapping down.
+- Same file: the "alternatives framing" email template is removed; the edge cases for one placement and for more than five placements follow the rank order (top 5 stacked, the rest held for a future round). Tested on the 15 October batch (three market-research domains, nine placements): the old text stopped at the packaging question, the new text produced the ranked table, both picks and the stacked email in one pass.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.72 -> 13.73.
+
+## marketing-team 13.72
+
+The Claude Design page is synced to 13.71 (the illustration skills), and the closing rule made on the page on 12 October comes back here (Stefan, 15 October 2026).
+
+**Changes:**
+- From the page to here (`claude-design/SYNC.md`: a change made on the page comes back as a pull request): the closing rule, `.is-ruled-bottom` with `<span class="frame_end">`, a bottom hairline with plus markers on both frame lines, only where the frame ends (Stefan, 12 October 2026; not yet in Webflow). In [`sections/framed/framed.css`](design-system/sections/framed/framed.css), [`foundations/grid-and-frame/foundation.md`](design-system/foundations/grid-and-frame/foundation.md) (a table row and a rule), its [`preview.html`](design-system/foundations/grid-and-frame/preview.html) (the Frame card shows it), [`claude-design/components/Frame/README.md`](design-system/claude-design/components/Frame/README.md) and the Frame card line in [`claude-design/cards.json`](design-system/claude-design/cards.json).
+- From here to the page (version 55): `07-imagery.md`, `11-taste.md` and the brand book `README.md` now point to the illustration skills; `design-system.json` records the change. `capture/claude-design-check.py`: 229 match, 0 differ.
+- [`claude-design/tokens.json`](design-system/claude-design/tokens.json): `meta.ref` main@5685187 (13.71), `meta.synced` 2026-10-15, here and on the page.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.71 -> 13.72.
+
+## marketing-team 13.71
+
+Amadeus's illustration skills join the kit, and they replace the Figma image process for blog, answers and glossary images (Stefan, 14 October 2026).
+
+**Changes:**
+- New skills, copied unchanged from Amadeus's second export (`social-plus-illustration-skills.zip`, 15 October 2026), which resolves the 12 points raised on his first (14 October) and the font path fixed here on that one: [`social-plus-illustration`](marketing-team/skills/social-plus-illustration/SKILL.md) (the visual language for every surface), [`blog-thumbnails`](marketing-team/skills/blog-thumbnails/SKILL.md) (blog headers and thumbnails, in-blog images, answer and glossary images) and [`social-plus-motion`](marketing-team/skills/social-plus-motion/SKILL.md) (loops and explainer videos). Checked before adding: all 21 design-system token names the skills use carry the right value (`sections/framed/framed.css`), every other colour is a design-system value (no exceptions), the two fonts are byte-identical to `design-system/`, the blog sizes and field slugs match `blog-seo-content/webflow-fields.json`, the answers size and field (`--answers`, 1240 × 840, `image-2`) match `aeo-content/webflow-fields.json`, and glossary images go in the article body (the collection has no image field).
+- New [`scripts/illustration_skills_check.py`](scripts/illustration_skills_check.py), run in CI: the skills are self-contained (they also run as claude.ai skills), so this fails when their fonts or colour values drift from the design system. It checks token pairs written either way round, 3- and 6-digit hex, the references, shell and examples, and that every file path the skills name exists; a non-token value fails until it is listed in the script with a reason (the list is empty).
+- New [`scripts/import_skills.py`](scripts/import_skills.py): imports a `.skill` file or bundle exported from claude.ai over the repo copy, shows what changed and runs the check (exit 1 when it fails), for when the skills are edited on claude.ai rather than here. Refuses archive paths that would land outside its temp folder.
+- [`design-system/foundations/imagery/foundation.md`](design-system/foundations/imagery/foundation.md): new top section on the illustration system; the skills win where the foundation differs. Marked superseded, at the top and inline: the product-illustration "blue only, no pink, orange or yellow" rule and the blog-header rules (one photographic element, no readable text, built in the Figma image file). The same note in [`design-system/claude-design/README.md`](design-system/claude-design/README.md) (the Claude Design brand book) and [`taste.md`](design-system/taste.md) points to the illustration system.
+- [`design-system/brain.md`](design-system/brain.md): visuals route to the skills (blog, answers and glossary images to `blog-thumbnails`; illustrations to `social-plus-illustration`; motion to `social-plus-motion`).
+- [`blog-seo-content/SKILL.md`](marketing-team/skills/blog-seo-content/SKILL.md): header images are made with `blog-thumbnails`.
+- [`scripts/audit-skills.sh`](scripts/audit-skills.sh): the three skills listed as non-fetching. [`docs/illustration-skills.md`](docs/illustration-skills.md) explains how the skills work and records the review history (12 points on the first export, all resolved in the second). Skill tables and counts (20 -> 23) in the READMEs, `marketplace.json` and `brand-kit/README.md`.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.70 -> 13.71.
+
+## marketing-team 13.70
+
+The AI chat mockup in the feature tabs starts when it is in view (Stefan, 12 October 2026).
+
+**Changes:**
+- [`sections/framed/framed.css`](design-system/sections/framed/framed.css): "start in view". With a script, the section carries `.is-armed` and the chat waits, hidden, until an IntersectionObserver (threshold 0.35 on the tab stage) adds `.is-inview`; then it plays, and tab clicks replay it as before. Without a script nothing changes. Described in [`F06 section.md`](design-system/sections/framed/F06-feature-tabs/section.md).
+- [`claude-design/tokens.json`](design-system/claude-design/tokens.json): `meta.ref` main@51688f2 (13.69), the sync point recorded with this change instead of its own PR; the same on the page.
+- On the Claude Design page: `components/framed.css`, `components/FramedFeatureTabs/README.md`, `tokens.json`, `design-system.json`; on the Agentry canvas: the observer in its logic and `framed.css`.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.69 -> 13.70.
+
+## marketing-team 13.69
+
+Buttons in the framed sections now look like the live site's (Stefan, 12 October 2026: "the buttons do not look at all like our design system").
+
+**Changes:**
+- [`sections/framed/framed.css`](design-system/sections/framed/framed.css): new block "Buttons as on the live site". Primary = the site's `.cta-button` (2px blue rim, blue gradient fill, 16px/500, arrow in a blue circle), secondary = `.cta-button.c-grey` (2px #666 rim, #1a1a1a fill, arrow in a #666 circle), tertiary = `.text-link` (white with arrow). Same markup; values from `foundations/buttons/`. The live rotating hover light is not copied.
+- [`sections/framed/framed.css`](design-system/sections/framed/framed.css): stat mockup (`.mock_stats`) numbers at h3 size; a rise (`.is-up`) in success green (Stefan: "more engaging, larger font, colour the +24%").
+- [`sections/framed/framed.css`](design-system/sections/framed/framed.css): new AI chat mockup (`.mk_ai`) for AI product pages: assistant header, question bubble, answer card with numbers, table (`.mk_ai_table`), bars (`.mk_ai_bars`), rows (`.mk_ai_rows`) or topics (`.mk_ai_pills`), follow-up input; phones stack the numbers and hide the avatars. It plays once each time a tab becomes active (question slides in, typing dots, the answer builds up, bars grow); off with reduced motion. Described in F06 `section.md` and the framed product landing recipe (also in `claude-design/10-recipes.md`).
+- [`sections/framed/README.md`](design-system/sections/framed/README.md) and [`feedback.md`](design-system/feedback.md) items 14 to 16.
+- On the Claude Design page (version 48): `components/framed.css`, `13-feedback.md`, `design-system.json`; checked 229 match, 0 differ. On the Agentry canvas (version 9): its `framed.css`.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.68 -> 13.69.
+
+## marketing-team 13.68
+
+The Claude Design page "social.plus" synced to 13.67.
+
+**Changes:**
+- [`claude-design/tokens.json`](design-system/claude-design/tokens.json): `meta.ref` main@6b8f58c (13.67), synced 2026-10-12; the same on the page (version 47). Checked: page = main, 229 match, 0 differ.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.67 -> 13.68.
+
+## marketing-team 13.67
+
+Two looks, chosen per page: the person who asks for a page chooses the current Webflow look (the captured sections) or the framed design (the web library). When the request does not say, Claude asks first: "Current Webflow look or the new framed design?" Until now product landing, industry and /vs/ pages were always built framed. Decision: Stefan, 12 October 2026.
+
+**Changes:**
+- The rule in the build prompt and the brand book: [`sections/README.md`](design-system/sections/README.md), [`README.md`](design-system/README.md), [`capture/pack-README.md`](design-system/capture/pack-README.md), [`claude-design/README.md`](design-system/claude-design/README.md) ("Building a page"); definition of done point 1 (the page is in the look the person chose) there and in [`brain.md`](design-system/brain.md).
+- [`sections/framed/README.md`](design-system/sections/framed/README.md), [`foundations/grid-and-frame/foundation.md`](design-system/foundations/grid-and-frame/foundation.md), [`claude-design/components/Frame/README.md`](design-system/claude-design/components/Frame/README.md): framed is a choice, not the default for any page type.
+- Recipes: the three framed recipes are no longer "the version to build"; each names its current version and the current ones name their framed version ([`sections/recipes/`](design-system/sections/recipes/), the same in [`claude-design/10-recipes.md`](design-system/claude-design/10-recipes.md)).
+- [`feedback.md`](design-system/feedback.md) item 13.
+- On the Claude Design page (version 46): the same six files and `design-system.json` (`lastChange`). Checked: page = this branch, 229 match, 0 differ. Backup of the page before the change kept outside the repository.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.66 -> 13.67.
+
+## marketing-team 13.66
+
+The Claude Design page "social.plus" synced to 13.65.
+
+**Changes:**
+- [`claude-design/tokens.json`](design-system/claude-design/tokens.json): `meta.ref` main@0c5bc9c (13.65), synced 2026-10-12; the same on the page. Checked before the sync (page = main@f35f1b0, 229 match, 0 differ) and after it (page = main, 0 differ).
+- On the page only (`design-system.json`, which the page writes): "Feedback from tests" (`13-feedback.md`) added to the brand book's section list, where it was missing since 13.63.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.65 -> 13.66.
+
+## marketing-team 13.65
+
+Stefan's review of the first Figma hand-off (Agentry, 12 October 2026): every point fixed at its source in the design system, not only in the file.
+
+**Why:** the Figma file showed two blue buttons, lost Cursor and Claude Code from "Works in", had lines between the feature tabs, an empty "IMAGE HERE" box where the page has a chat mockup, other icons than the page, no frames for what the page hides, and a footer that differed from the live site.
+
+**Changes:**
+- Buttons: the first button in a group is blue, every button after it grey (secondary), then at most a text link; never two blue buttons. Replaces the Agentry two-primary exception of the same day. Definition of done point 5 in every copy (`README.md`, `brain.md`, `sections/README.md`, `capture/pack-README.md`, the brand book on the page), [`taste.md`](design-system/taste.md), both product landing recipes.
+- "Works in", root cause: the Agentry row in [`messaging/product-capabilities.md`](messaging/product-capabilities.md) named only ChatGPT and Claude, and the recipes made that row the only allowed list, so the Agentry page and its Figma file dropped Cursor and Claude Code. The Agentry, documentation MCP server and Vise rows now list the clients the docs give setup steps for, a new rule says the list is never shortened, and the recipes and the hero section say "every client in the row, never fewer".
+- Feature tabs ([`framed.css`](design-system/sections/framed/framed.css), [`F06`](design-system/sections/framed/F06-feature-tabs/section.md)): no line between the tabs; icons grey, link blue on the active tab; panels show a mockup, never an empty image box.
+- Footer ([`F16`](design-system/sections/framed/F16-footer/source.html)): the live footer's content back (newsletter "Join" with the consent line and Privacy Policy link, X among the social links, Search, "© 2026 Social Plus Holdings Ltd. All rights reserved."); the library's tagline and newsletter note, which were never on the site, are gone. Navigation ([`F01`](design-system/sections/framed/F01-nav/source.html)): the live menu headings and descriptions back ("Product Updates", "By Feature", "More Information" …). New rule in [`framed/README.md`](design-system/sections/framed/README.md): framed navigation and footer keep the live content.
+- New [`figma/README.md`](design-system/figma/README.md): the Figma hand-off method (colour variables, plain layers and no components sheet, the page's own icons, mockups as layers, only the hidden tab panels and the open FAQ to the right of the page frame, the check, the way back). Routed from `brain.md`.
+- Frame markers: the Figma method now builds the details `framed.css` draws without markup (the + markers on the frame lines); `feedback.md` item 12.
+- [`feedback.md`](design-system/feedback.md) items 7 to 12; item 6 marked replaced.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.64 -> 13.65.
+
+## marketing-team 13.64
+
+The seven remaining framed sections from the web library join the set, and the industry and /vs/ pages get framed recipes.
+
+**Why:** Stefan asked to finish the framed set so more page types can be built on the frame (12 October 2026).
+
+**Changes:**
+- [`sections/framed/`](design-system/sections/framed/README.md): F17 Page header, F18 Use case cards, F19 Industry list, F20 Stats, F21 Comparison table, F22 Pricing, F23 Contact form, taken unchanged from the library's section pages (dark and light variants as the library shows them), each with `source.html` and `section.md` (approved, as the rest of the framed set). Rendered at 1440 and 390; one fix in the marked additions block of `framed.css`: the comparison table's sticky feature column made the whole page scroll sideways on phones, `contain: paint` keeps the scroll inside the table. Numbers (F20), customer logos (F19) and pricing tiers (F22) are the library's placeholders and say so.
+- New recipes [`industry-page-framed.md`](design-system/sections/recipes/industry-page-framed.md) and [`vs-framed.md`](design-system/sections/recipes/vs-framed.md). The rule now names product landing, industry and /vs/ pages as framed page types. Product and SDK pages (no framed sub-nav), articles, answers, glossary entries and customer stories (no framed article body) and the pricing compare table stay captured; listed in `framed/README.md`.
+- Index, `brain.md`, file lists (recipes 12), the brand book, the grid-and-frame foundation; the same files on the Claude Design page (`cards.json`, `claude-design/tokens.json`).
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.63 -> 13.64.
+
+## marketing-team 13.63
+
+The framed sections are approved, the framed hero gets the live site's "Works in" row, two primary buttons are allowed for a product that connects to two AI apps on equal terms, and a new `feedback.md` keeps details the team has corrected once.
+
+**Why:** Test 3 (12 October 2026, the Agentry page built in Claude Design from the framed recipe) wrote the "Works in" tools as plain text: the framed hero had no icon row, so a detail that Test 2 got right was lost. Stefan asked for one place where such feedback lives so it is not lost again. He approved the framed sections and decided the two-button question for Agentry.
+
+**Changes:**
+- New [`feedback.md`](design-system/feedback.md): details already corrected once in tests (the "Works in" row, logo colours, card icons above the title, approved third-party logos, cells not cards inside the frame, the two-button exception), each with where it lives and how to check it. Definition of done point 10 now checks the page against it, in [`README.md`](design-system/README.md), [`sections/README.md`](design-system/sections/README.md), [`brain.md`](design-system/brain.md), `capture/pack-README.md` and the brand book; on the Claude Design page it is the section "Feedback from tests".
+- [`sections/framed/F02-hero-centered/`](design-system/sections/framed/F02-hero-centered/section.md): a second hero, the "Works in" variant, built as the live row (captured section 02): the label "Works in" centred between two fading hairlines, the approved icons in 40px tiles with their names, "+ Any MCP-compatible tool". Styles in a marked block "social.plus additions (not in the web library)" of [`framed.css`](design-system/sections/framed/framed.css), on role, type and spacing tokens. Rendered at 1440 and 390: no sideways scroll, label on one line, icons load. The framed recipe names the variant.
+- Framed sections approved (Stefan, 12 October 2026): status lines in the 16 `section.md`, `framed/README.md`, the framed recipe, the index, `brain.md` and the file list; card subtitles without "draft".
+- Two primary buttons (Stefan, 12 October 2026): for a product that connects to two AI apps on equal terms (Agentry: Claude and ChatGPT), one per app, in the hero and the CTA band; everywhere else one primary. Definition of done point 5, [`taste.md`](design-system/taste.md), both product landing recipes.
+- The same files on the Claude Design page; `feedback.md` mapped in `SYNC.md`, the check and `claude-design/tokens.json`.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.62 -> 13.63.
+
+## marketing-team 13.62
+
+The web library's framed sections join the design system: 16 sections on the frame, a framed recipe for the product landing page (Agentry, MCP server, Vise), and the rule that a page is framed or captured, never both.
+
+**Why:** Amadeus's Agentry test (9 October 2026) wrapped the captured sections in the frame; the cards in "Your team asks. Your first-party data answers." looked off because they are floating, filled, rounded cards inside the frame lines, where the frame calls for cells divided by lines. The grid-and-frame foundation said the rule for building pages changes when the library's framed sections join the set; they join now, so Claude Design can build the Agentry page on the frame.
+
+**Changes:**
+- New [`sections/framed/`](design-system/sections/framed/README.md): F01 Navigation to F16 Footer, taken unchanged from the web library's page demo (12 October 2026), each with `source.html` (no scripts, first state) and `section.md` (use, variants, rules, the captured section it replaces); one shared `framed.css` (the library's stylesheet, its embedded Figtree removed: `tokens.css` loads the fonts). Rendered at 1440 and 390: no sideways scroll, Figtree and Geist Mono load.
+- New recipe [`recipes/product-landing-framed.md`](design-system/sections/recipes/product-landing-framed.md): the product landing page on the frame (F02 or F03 hero, F07 feature grid for the value cells, F06 feature tabs for the use cases, F14 FAQ, F15 CTA band). The captured recipe stays for reading the live pages.
+- The rule in [`sections/README.md`](design-system/sections/README.md), the brand book ([`claude-design/README.md`](design-system/claude-design/README.md), "Building a page") and the [grid-and-frame foundation](design-system/foundations/grid-and-frame/foundation.md): a page is framed or captured, never both; a page type with a framed recipe is built framed; a captured section is never wrapped in the frame. Index, `brain.md` and the file lists name the framed set; recipes count 10.
+- Claude Design: 16 cards in the "Framed · …" groups (`cards.json`), `components/framed.css`, the map in `claude-design/tokens.json` (`meta.components`, `meta.paths`) and `SYNC.md`; the check knows `framed.css`. Page and branch checked: 214 match, 0 differ.
+- Still in the library only: page header, use case cards, industry list, stats, comparison, pricing, contact form. TO CHECK: Phosphor and Simple Icons in the library versus the icons foundation; weight 700 in the library hero.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.61 -> 13.62.
+
+## marketing-team 13.61
+
+Two leftover texts from the 13.60 sync, fixed here and on the Claude Design page "social.plus" in the same change, so the sync check stays at 0 differences.
+
+**Changes:**
+- [`claude-design/tokens.json`](design-system/claude-design/tokens.json): `meta.ref` main@c8da2f1 -> main@92e623c and `meta.synced` 2026-10-07 -> 2026-10-12, the commit and date the page matches since the 13.60 re-sync. [`SYNC.md`](design-system/claude-design/SYNC.md) step 4: update both after every sync.
+- The notes of the four cards taken off the page on 9 October 2026 (Colors, Typography, Spacing, Shadows and radius) no longer say the card is "rendered from" its preview: they say the card is not shown and the preview stays in the repository. The Typography note now calls the clamp() heading sizes the live site's sizes and points new work at the web library's type scale (`fluid-*`), instead of calling them the source of truth.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.60 -> 13.61.
+
+## marketing-team 13.60
+
+The web library's decisions (Amadeus, 8 and 9 October 2026), made directly on the Claude Design page "social.plus", are now in GitHub too, so a re-sync from GitHub can no longer overwrite them. Geist Mono for eyebrows and code and the 112px default section padding are confirmed (Stefan, 12 October 2026).
+
+**Why:** Amadeus changed the design system on the Claude Design page (9 October 2026, through Claude in Cowork): role colour tokens with a light theme, the type scale with Geist Mono, spacing steps and section paddings, the radius set and one shadow, and the new grid and frame. None of it was in GitHub, and the next re-sync from GitHub would have replaced it with the older files.
+
+**Changes:**
+- Foundations, copied from the page as they are: [`colors`](design-system/foundations/colors/foundation.md) (role tokens, 11-step scales, legibility fixes, the live variables and their replacement), [`typography`](design-system/foundations/typography/foundation.md) (two fonts, the fluid type scale, eyebrow and code styles), [`spacing`](design-system/foundations/spacing/foundation.md) (nine steps, section paddings, gutter, containers), [`shadows-and-radius`](design-system/foundations/shadows-and-radius/foundation.md) (radius set, `shadow-float`), [`accessibility`](design-system/foundations/accessibility/foundation.md); new [`grid-and-frame`](design-system/foundations/grid-and-frame/foundation.md) with the Frame card as `preview.html`. [`taste.md`](design-system/taste.md) and [`sections/README.md`](design-system/sections/README.md) as on the page.
+- Geist Mono: [`geist-mono.woff2`](design-system/geist-mono.woff2) (SIL Open Font License 1.1, embedded in the file), `@font-face` and `--font-mono` in `tokens.css` and in the capture (`capture.mjs`, `capture.config.json`), so a re-capture keeps them. Code and caption text in eleven foundation previews and the FAQ (border top) section use `var(--font-mono)`; the capture rewrites a section's monospace font stacks the same way, and `foundations.mjs` writes the captions with it. The rule, definition of done point 4, the "Font" paragraph and the file list in [`README.md`](design-system/README.md), [`brain.md`](design-system/brain.md) and `capture/pack-README.md` now name both fonts and the role tokens; `pack.py` packs the new font.
+- New [`claude-design/`](design-system/claude-design/SYNC.md): the page's own files that had no source here (the brand-book README, `tokens.json` with every token the page shows, each card's first line in `cards.json`, page-written card notes, the cover, `bundle.css`, the recipes and proposals intros, the asset-group notes). `SYNC.md` maps every page file to its source and sets the rule: a change made on the page comes back here the same day; re-sync only when the check finds no difference.
+- New `capture/claude-design-check.py`: compares a copy of the page with this folder, file by file. On the page as it was on 12 October 2026: 181 match, 0 differ.
+- The Colors, Typography, Spacing and Shadows and radius cards are off the page since 9 October 2026 (the token views show the values); `cards.json` records it, their previews stay here.
+- 13.59 (pull request #59, 8 October 2026: brand logos keep their colours, non-Webflow tokens in the definition of done) went in without a changelog entry or version bump; this entry covers both. Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.58 -> 13.60. No brand-kit bump: no symlinked skill file changed.
+
+## marketing-team 13.58
+
+Pages built in Claude Design show the AI tools as their icons in the "Works in" row, and cards keep the site's layout (icon above the title).
+
+**Why:** the Agentry test page (7 October 2026) wrote Claude, ChatGPT, Claude Code and Cursor as plain text, because the definition of done allowed third-party logos only as files in `assets/media/` and the site's icons are inline SVG; and it put the card icons beside the text, which no card on the site does, because no section note said where the icon sits. Stefan decided: one fix for both, label "Works in", the Claude mark for Claude Code and the OpenAI mark for ChatGPT.
+
+**Changes:**
+- New [`assets/third-party/ai-tools/`](design-system/assets/third-party/ai-tools/): Claude, Cursor, VS Code, GitHub Copilot and OpenAI, taken from the live "Works in" row (/ai/mcp-server), single colour #b3b3b3 set on the shapes (the site's `currentColor` turns black as an image), no `<style>` block. Rendered on #111 in the 40px tile: all five show.
+- [`foundations/logo/foundation.md`](design-system/foundations/logo/foundation.md): new "Third-party logos (approved)" list (which file for which tool, Claude Code → Claude mark, ChatGPT and Codex → OpenAI mark) and how to add one; `preview.html` shows the row.
+- Definition of done, in [`README.md`](design-system/README.md), [`sections/README.md`](design-system/sections/README.md) (identical), [`brain.md`](design-system/brain.md) and `capture/pack-README.md`: point 3 now includes "with its inner layout as captured"; point 7 points at the approved set in `assets/third-party/`. The rule adds: keep each section's inner layout as its screenshots and `source.html` show it; a different inner layout is a proposal.
+- [`sections/13-card-grid-icons/section.md`](design-system/sections/13-card-grid-icons/section.md): the card layout (icon top-left, title under it, text under the title) and "icon beside the text" under Not allowed. [`sections/02-hero-simple/section.md`](design-system/sections/02-hero-simple/section.md): the "Works in" row described with the approved icons; plain text when an icon exists and any other label are not allowed. [`recipes/product-landing.md`](design-system/sections/recipes/product-landing.md) and [`taste.md`](design-system/taste.md): "Works in" (was "Works with"), the row built from the icons, card icons above the title.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.57 -> 13.58. No brand-kit bump: no symlinked skill file changed.
+
+## marketing-team 13.57
+
+The social.plus logo and six icons keep their colours in Claude Design.
+
+**Why:** the second Claude Design test (7 October 2026, the Agentry landing page after the 13.56 re-sync) showed the logo in the nav and footer all black. Claude Design strips the `<style>` block from every SVG it uploads; the site's logo file (and six icons) set their colours there through classes, so every shape fell back to black.
+
+**Changes:**
+- [`capture/localize-media.mjs`](design-system/capture/localize-media.mjs): new step `inlineSvgStyles`, run on every capture: an SVG in `assets/media/` with a `<style>` block gets each class rule moved onto its shapes as attributes (`fill`, `stroke`, `opacity` …; anything else in `style="…"`) and the block removed. Only plain class selectors are handled; any other selector leaves the file as it is, is reported, and fails the run.
+- Applied to the 7 SVGs that had a `<style>` block: the logo (`66fe…_logo.svg`, white wordmark), the two checkmark circles, the social list-item icon, the arrow-down, the implementation-app and the push-notification icons. Shapes and colours are unchanged; [`capture/media.json`](design-system/capture/media.json) has their new sizes and `coloursInlined: true`.
+- [`foundations/logo/foundation.md`](design-system/foundations/logo/foundation.md): new "On the website" part (the dark site uses the colour logo with the white wordmark, this file, never the `#111` wordmark on dark) and the cause under Known inconsistencies. [`design-system/README.md`](design-system/README.md) names the one exception to "same bytes as served".
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.56 -> 13.57. No brand-kit bump: no symlinked skill file changed.
+
+## marketing-team 13.56
+
+The design system now says how to combine its sections (a taste guide), when a page is finished (a definition of done), how a product or feature landing page is built (a ninth recipe), and holds its first proposed section (use-case tabs).
+
+**Why:** the first Claude Design test (7 October 2026: an Agentry landing page from a plain prompt, design system "social.plus" synced from this folder) followed the tokens, the font and the one-blue-button rule, but left out the site footer, built a "question + answer tabs" block on the closest section without marking it "proposed", did not render the page to check it, and needed a person to ask for an "Illustrative example" label on example numbers. Stefan wants these settled in the design system itself so nobody has to prompt for them, and the 5 October meeting with Amadeus agreed a design philosophy ("taste") guide that did not exist yet.
+
+**Changes:**
+- New [`design-system/taste.md`](design-system/taste.md): 12 rules on combining sections, each with a do and a don't from the live site or the test: calm pages with one focal point per screen, section rhythm (dense and airy alternate, never three card grids), one primary action per section and per screen region, real product visuals over abstract art (and the approved placeholder when there is none), blue as the one accent, one H1 and headings as claims, generous spacing on the existing steps, no one-off effects, dark first, mobile, numbers labelled when illustrative, what on-brand feels like. Status: draft, Amadeus to refine; approval Stefan or Amadeus.
+- **Definition of done**, a 10-point checklist Claude goes through before calling a page finished (recipe followed or the closest named; nav and footer present; only set sections, anything else marked "proposed" on the page and in the reply; tokens and `figtree.woff2` only; one primary button per section; illustrative data labelled; no third-party logos without approved files; placeholder links; accessibility basics; render the page at 1440 and 390, check it against the design system and `taste.md`, list every mismatch). Added to the rule in [`design-system/README.md`](design-system/README.md) and [`sections/README.md`](design-system/sections/README.md) (the two copies stay identical), to the rules in [`design-system/brain.md`](design-system/brain.md), and to the rule in `capture/pack-README.md`.
+- New recipe [`sections/recipes/product-landing.md`](design-system/sections/recipes/product-landing.md) for a product or feature landing page (Agentry, MCP server, Vise), derived from /ai/mcp-server, /ai/vise, /chat and /analytics: nav → hero (01 with a product visual or the approved placeholder, or 02 with the "Works with" row when there is none) → logo row (one of the two, never both) → value cards (13 `--v3-link-cards` or 12) → how it works or use cases (17, or 11 `--three-rows`) → customer story strip only when stories exist → optional inline CTA band → FAQ (`--border-top`) → footer CTA band → footer; content slots and limits per section; the CTA rule (one primary + one grey secondary + at most one text link; equal-weight actions need approval); what to do without a product visual, with third-party names and with links that do not exist yet. Recipes are now 9; the recipe lists in `README.md`, `sections/README.md`, `brain.md` (routing and files) and `pack-README.md` carry it.
+- New proposal [`sections/proposals/2026-10-07-use-case-tabs.md`](design-system/sections/proposals/2026-10-07-use-case-tabs.md), "Use-case tabs (question + answer)": purpose (a product that answers questions, "Agentry in action"), structure (tab list of 3 to 5 questions, an answer panel with a small data visual, the "Illustrative example" label and a one-line outcome), what it reuses (17's layout, `.card-plain`, the numbers pairing of 25, tokens only), accessibility (real `<button role="tab">`s, arrow keys, focus ring, stacked on phones), status "proposed — needs approval by Stefan or Amadeus", and the rule that until approved a page builds on 17 and says so. `sections/README.md` and `brain.md` point at it.
+- `brain.md` routes a website page to `taste.md` and the definition of done (and a product landing page to the new recipe), and a design review to `taste.md`; `README.md` links the taste guide and the definition of done next to the rule, and lists `taste.md` in the tree. `capture/pack.py` copies `taste.md` into the Claude Design upload pack.
+- Checked: every relative link in `design-system/**/*.md` resolves; the rule in `README.md` and `sections/README.md` is identical (`diff`); counts (41 sections, 9 recipes) match in `README.md`, `brain.md`, `sections/README.md` and `pack-README.md`; `scripts/audit-skills.sh` and the skill test suites pass; a clone of the branch followed the fetch block and found every path `design-system/brain.md` routes to.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.55 -> 13.56. No brand-kit bump: no symlinked skill file changed.
+
+## marketing-team 13.55
+
+The design system carries its own images: every picture a section or foundation shows is in `design-system/assets/media/`, so the previews open with no network, in Claude Design's preview frame included.
+
+**Why:** the design system was synced into Claude Design, and its previews referenced 234 images and videos on the Webflow CDN. Claude Design's preview frame cannot load external URLs, so hero images, feature glyphs and customer logos showed as broken there. The repo must hold the files itself so a re-sync can upload them (7 October 2026).
+
+**Changes:**
+- [`design-system/assets/media/`](design-system/assets/media/): 234 files, 6.65 MB: 232 images copied as served from the site (163 WebP, 66 SVG, 1 JPG, 1 PNG, 1 Lottie JSON; original Webflow file names, URL-decoded; 233 from the Webflow CDN, Webflow's custom-checkbox checkmark from its static host) plus one first-frame still per product video (2 JPG). **Videos are not copied** (Stefan, 7 October 2026): the three video sections (01 `--video`, `--two-buttons`, 11 `--video-cta`) hold no video `src` and show the still as poster, which is the dark frame the live page shows before the video plays. [`capture/media.json`](design-system/capture/media.json) records the source URL of every file. The Webflow placeholder in the style guide's card-v1 sample is not served by the CDN (403); the cards preview shows the iOS glyph of the SDK cards instead.
+- Every `source.html`, `styles.css`, `preview.html` and foundation `styles.css` (86 files) references the local files by relative path (`src`, `data-src`, inline styles, CSS `url()`); alt text and markup unchanged; Webflow's `<link rel=prefetch>` elements (two sections) removed. `git grep cdn.prod.website-files.com -- design-system` finds only the capture tooling and `tokens.json` (the stylesheet the tokens were read from).
+- New [`capture/localize-media.mjs`](design-system/capture/localize-media.mjs): copies what the written files reference, rewrites the references, makes the video stills with `ffmpeg`, prunes unreferenced files, writes `media.json`; `capture.mjs` and `foundations.mjs` run it at the end, so a re-capture keeps the repo self-contained. `capture.config.json` gained `output.mediaDir`, `output.mediaManifest`, a `media` block (hosts, video extensions, pause, user agent) and `link[rel=prefetch]` in `clean.removeSelectors`. `verify.mjs` now blocks every request that is not a `file:` URL and flags remote or missing media. `pack.py` includes `assets/media/`. `compact-screenshots.py` unchanged.
+- Docs: [`design-system/README.md`](design-system/README.md) (tree, "Images", how to update), [`capture/README.md`](design-system/capture/README.md) (how to run, step 9, deviations, quality check re-run offline), [`brain.md`](design-system/brain.md) (files table), [`sections/README.md`](design-system/sections/README.md), `pack-README.md`, the section notes of 01 and 11, the icons and cards foundations.
+- Checked: all 80 `source.html` and `preview.html` rendered with every http(s) request blocked: 0 failed image, video or font loads, 0 console errors beyond the pre-existing SVG attribute noise; `verify.mjs` on all 80 items: 80 items, 65 OK, 15 minor (anti-aliasing noise near the 4% line, as before), 0 broken.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.54 -> 13.55. No brand-kit bump: no symlinked skill file changed.
+
+## marketing-team 13.54 / brand-kit 3.10
+
+One design system: the website system of 13.53 is now `design-system/` itself, the old generic design system and app UI kit files are gone, and what was still true from them lives in the foundations.
+
+**Why:** `design-system/` held two systems side by side: the 22 markdown files of the generic design system (a canonical HTML document, an in-app UI kit, `website.md` with the Webflow tokens, a brand guidelines page, a style guide) and the website system of 13.53 in `design-system/website/`. Skills read the old files and could mix the two token layers. Stefan decided on 7 October 2026: one structure, the old files deleted (backed up outside the repo), the app UI kit files not carried over.
+
+**Changes:**
+- Font: `design-system/figtree.woff2` (social.plus's own build of Figtree, variable 300 to 900, single-storey "a" by default, basic Latin only) is the only font. `tokens.css` loads it from that file only (no Webflow CDN, no Google Fonts, no `font-feature-settings`; fallback Arial, sans-serif); the rule is in `README.md`, `brain.md`, `sections/README.md` and `foundations/typography/`, and `capture.mjs` writes it that way on every re-run. Emails are the exception (Stefan, 7 October 2026): they keep Inter as `emails/product-update-newsletter-spec.md` says; the rule says so wherever it is stated, and the email row of `design-system/brain.md` no longer routes to the typography foundation.
+- `design-system/website/*` moved up to [`design-system/`](design-system/) with `git mv`: `tokens.css`, `tokens.json`, `figtree.woff2`, `foundations/`, `sections/`, `capture/`. The capture scripts, config, README and the generated file comments use the new paths; the tokens diff now compares the live `:root` with the previously committed `tokens.json` instead of the deleted `website.md`, and each token's "use" survives re-runs (the 8 new tokens of 13.53 got theirs).
+- New foundations, each with `foundation.md`, `preview.html`, `styles.css` and screenshots: [`logo/`](design-system/foundations/logo/) (variants, clear space, backgrounds, inline SVG; from `logo.md`), [`icons/`](design-system/foundations/icons/) (the icons the site uses: inline SVG interface icons and the two feature-glyph holders, with the differences from `iconography.md`, which prescribed an icon font the site does not load), [`accessibility/`](design-system/foundations/accessibility/) (contrast of every token pair computed from `tokens.css`, the site's focus rules, targets, motion, keyboard and structure, plus the TO CHECK items from the section notes), [`shadows-and-radius/`](design-system/foundations/shadows-and-radius/) (the radii and shadows the site uses with rule counts, and the audit's proposed set marked "to decide"). `images/` became [`imagery/`](design-system/foundations/imagery/): ratios plus the illustration, photography and blog header rules from `imagery.md`. [`colors/`](design-system/foundations/colors/foundation.md) gained a "Brand extras (emails, social graphics)" part: gradients and the light-mode email palette from `website.md` and `colors-usage.md`.
+- [`design-system/brain.md`](design-system/brain.md) rewritten for the one structure (routing by task to tokens, foundations, sections and recipes; the rules); [`design-system/README.md`](design-system/README.md) explains the structure, the rule, who approves and how to update. `brand-guidelines.html`, `website/style-guide.html` and `website/sections/index.html` are redirects to the gallery (`sections/index.html`), so every public GitHub Pages link that existed keeps working; `website.md` is gone.
+- Removed: `accessibility.md`, `avatars.md`, `badges-tags.md`, `border-radius.md`, `buttons.md`, `cards.md`, `colors-palette.md`, `colors-usage.md`, `empty-states.md`, `feedback.md`, `iconography.md`, `imagery.md`, `inputs.md`, `layout.md`, `list-items.md`, `logo.md`, `navigation.md`, `overlays.md`, `shadows.md`, `spacing.md`, `states.md`, `typography.md`, `website.md`, `website/README.md` (`website/style-guide.html` and `website/sections/index.html` stay as redirect stubs).
+- References updated so nothing points at a removed file: [`newsletters/SKILL.md`](marketing-team/skills/newsletters/SKILL.md) and [`docs/newsletters.md`](docs/newsletters.md) load `tokens.css` and the colors and accessibility foundations; [`design-system/SKILL.md`](marketing-team/skills/design-system/SKILL.md) and [`docs/design-system.md`](docs/design-system.md) describe the one structure; root [`brain.md`](brain.md) (newsletters row, precedence rule), [`emails/emails.md`](emails/emails.md), root and plugin READMEs, [`brand-kit/README.md`](brand-kit/README.md). The fetch block and the integrity gate are unchanged (`design-system/brain.md` keeps its path).
+- Checked: `git grep` finds no reference to a removed file; `audit-skills.sh`, the Python and shell syntax checks, the blog-seo-content, webflow-publisher and product-claims suites pass; `verify.mjs` from the new location on all 15 foundations and 8 sections: 80 items in the quality table, 66 OK, 14 minor, 0 broken (the feature icon cards, 13, moved from OK to minor on image-decoding noise, 4.5% against 3.8% of the mobile pixels); `gallery.mjs` rebuilt the gallery; a clone of the branch followed the fetch block and the router and found every routed file.
+- After an independent review (7 October 2026) the hand-written foundations were corrected against the captured CSS and the live files: icons (checkmark 1rem, chevron 1.1rem, info mark 1.15rem white, nav glyphs 1rem, social glyphs 1.5rem #d0d0d1, the card-v2 glyphs are blue-gradient fills, `styles.css` now holds the site's own rules), logo (dark photography takes the white mono logo, light photography the black or colour logo, the mono sets are not in the repo, the files live in `assets/` at the repo root, forbidden spellings and the low-resolution ban restored), imagery (the 1 October blog-header exceptions, photo treatment and concept rules restored; a rewrite does not touch the image fields), accessibility (rows for every surface token and for whitesmoke; `#717275` small text on `#f5f5f5` is 4.41:1 and the colors foundation and the checklist now say to use `#414347` there), shadows and radius (rule counts corrected: 26 pill rules, the px spellings, 14 one-off shadows, four blue glows; no file outside the repo is cited), colors (the gradients as CSS from the captured sections, the 11 former named gradients retired, the full email palette, info stays `#45a5ed`), `tokens.json` (every token has a use), `brain.md` (links and icons on dark: white or `#7b94fe` until decided; the email row), `README.md` (the rule is the full `sections/README.md` text). Counts in the root, plugin and brand-kit READMEs and `marketplace.json` match the 20 skills.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.53 -> 13.54 and [`brand-kit/.claude-plugin/plugin.json`](brand-kit/.claude-plugin/plugin.json) 3.9 -> 3.10: `design-system/SKILL.md` is symlinked into brand-kit, so the bump forces a manifest refresh for teammates on the brand-kit-only install path.
+
+## marketing-team 13.53
+
+A website design system built from the live site, ready for Claude Design: `design-system/website/` now holds the site's tokens, 11 foundations and 41 section types as working code, with page recipes and a re-runnable capture.
+
+**Why:** pages made in Claude Design invented new layouts, text effects and icons on every page, because no website design system existed in a form Claude Design can build from. The team will make pages together in a shared Claude Design project, so it needs one source that matches the live site exactly (7 October 2026).
+
+**Changes:**
+- `design-system/website/tokens.css` (moved to [`design-system/tokens.css`](design-system/tokens.css) in 13.54) and `tokens.json`: the 44 live Webflow variables (deleted leftovers removed) and Figtree.
+- `design-system/website/foundations/` (now [`design-system/foundations/`](design-system/foundations/)): colors, typography, spacing and containers, buttons, cards, rich text, form inputs, tags, accordion row, dividers, images. Each with a preview, notes and screenshots. Captured as-is; known inconsistencies are listed for the team's decisions.
+- `design-system/website/sections/` (now [`design-system/sections/`](design-system/sections/)): 41 section types (56 captures with variants) from their best example pages, each with `section.md` (when to use it, content slots, allowed variations), `source.html`, `styles.css` and desktop and mobile screenshots; the rule for Claude Design; recipes for /vs/, product, SDK, industry, blog post, answer, glossary entry and customer story; a gallery (`sections/index.html`).
+- `design-system/website/capture/` (now [`design-system/capture/`](design-system/capture/)): the Playwright capture, check, gallery and pack scripts (no AI calls). Checked against the live site: 64 OK, 12 minor, 0 broken. Podcast and Community Corner pages are out of scope.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.52 -> 13.53. No kit upload needed: no skill reads these files yet; pointing the design-system skill at them is a follow-up.
+
+## marketing-team 13.52
+
+The claims check no longer reads a competitor's feature as a social.plus claim when the next sentence starts with "social.plus".
+
+**Why:** the check split sentences only before a capital letter, and the brand is always written lowercase. In "Circle includes courses and gamification. social.plus does not offer gamification." it read both sentences as one, so Circle's gamification came before the negation and the check reported a FAIL (5 October 2026, social.plus vs Circle FAQ).
+
+**Changes:**
+- [`scripts/product_claims.py`](scripts/product_claims.py): a sentence also starts at "social.plus".
+- [`scripts/product_claims_test.py`](scripts/product_claims_test.py): regression case for the example above (it failed before the fix). All skill test suites still pass.
+- Bumped [`marketing-team/.claude-plugin/plugin.json`](marketing-team/.claude-plugin/plugin.json) 13.51 -> 13.52. No kit upload needed: installed kits read this script from the repo clone.
 
 ## marketing-team 13.51
 
@@ -351,7 +840,7 @@ Editorial-mode reinforcement for `backlink-placement-finder`. The 13.21 shift to
 
 Architectural mode-switch for `backlink-placement-finder` Phase 1. The 13.20 territory-scan was a half-step: it broadened the lookup target (`anchors.md` + inventory + pattern cache) but kept the same "scan against lists" mental model. 13.21 completes the shift — at the tier-funnel boundary, the skill switches into editorial reading mode and treats lists as constraints applied *after* editorial thinking, not as generators consulted *before*.
 
-**Why:** By the time Phase 1 runs, the earlier tiers (Step 0 Ahrefs pre-screen → Step 2 sitemap → Step 2.5 verification) have already narrowed the universe to ≤5 candidate articles per surviving partner. At that scale the cost concern that originally motivated list-matching ("can't read every page of every website") no longer applies — you're reading 3 articles, the reading IS the work. List-matching at this stage produces the same boring anchors every time and leaves the strongest creative placements on the table. The 2026-06-19 Pineable "social sellers" placement was found by reading the article end-to-end and noticing the phrase landed squarely in social.plus's live-commerce territory; a list-scan, no matter how big the list got, would not have surfaced it. The lists were never the problem — using them as discovery sources was.
+**Why:** By the time Phase 1 runs, the earlier tiers (Step 0 Ahrefs pre-screen → Step 2 sitemap → Step 2.5 verification) have already narrowed the universe to ≤5 candidate articles per surviving partner. At that scale the cost concern that originally motivated list-matching ("can't read every page of every website") no longer applies — you're reading 3 articles, the reading IS the work. List-matching at this stage produces the same boring anchors every time and leaves the strongest creative placements on the table. The 2026-06-19 "social sellers" placement was found by reading the article end-to-end and noticing the phrase landed squarely in social.plus's live-commerce territory; a list-scan, no matter how big the list got, would not have surfaced it. The lists were never the problem — using them as discovery sources was.
 
 **Changes:**
 - [`backlink-placement-finder/SKILL.md`](marketing-team/skills/backlink-placement-finder/SKILL.md): **(P0) Replaced Phase 1 step 0.** The 13.20 semantic-territory scan is now framed as a long-tail fallback (only fires when >5 candidate articles per partner survived the tier funnel). The default is editorial reading: read each survivor article end-to-end, ask the editorial question ("if I were the editor of this piece and a reader hit this paragraph, where would a link to social.plus genuinely improve the reading experience?"), surface 5-10 candidate angles per article BEFORE consulting any list, then validate. Explicit "lists are FENCES, not LOOKUPS" framing. Added a "What editorial mode does NOT relax — the plot" sub-section preserving every existing guardrail: the six Phase 1 rules (verbatim on page, articulable mapping, body paragraph, real target, no cannibalization, length), the Anchor Diversity Check (saturated head terms still cap at ⭐⭐), the fit-score ceilings (Type A ⭐⭐⭐, Type B/C ⭐⭐), and the per-article (2-3) and per-partner (≤5) caps. The semantic-territory scan from 13.20 is retained as the long-tail fallback so the skill still scales when reading every survivor isn't viable.
@@ -365,7 +854,7 @@ Architectural mode-switch for `backlink-placement-finder` Phase 1. The 13.20 ter
 
 Creative-anchor mechanism upgrade for `backlink-placement-finder`. Replaces the previous pattern-list approach for surfacing semantically-equivalent phrases (Type B / Type C) with a territory-scan mechanism that maps partner phrases against the live blog/glossary inventory, not just against `references/anchors.md`.
 
-**Why:** Pattern-list accretion (the prior `creative-anchor-patterns.md` model) was capped by what had been explicitly confirmed — every new creative anchor required a new row, and the list could not approach completeness. The 2026-06-19 Pineable session made the gap concrete: the phrase "social sellers" mapped cleanly to social.plus content on live commerce (`/blog/from-viewers-to-belonging-why-community-is-the-engine-of-live-commerce`) but was nowhere in `anchors.md` or the pattern cache, so the prior mechanism would not have surfaced it. The territory-scan reframe lets any partner phrase that semantically maps to ANY blog/glossary inventory topic become a candidate, with the same six Phase 1 guardrails applying.
+**Why:** Pattern-list accretion (the prior `creative-anchor-patterns.md` model) was capped by what had been explicitly confirmed — every new creative anchor required a new row, and the list could not approach completeness. The 2026-06-19 session made the gap concrete: the phrase "social sellers" mapped cleanly to social.plus content on live commerce (`/blog/from-viewers-to-belonging-why-community-is-the-engine-of-live-commerce`) but was nowhere in `anchors.md` or the pattern cache, so the prior mechanism would not have surfaced it. The territory-scan reframe lets any partner phrase that semantically maps to ANY blog/glossary inventory topic become a candidate, with the same six Phase 1 guardrails applying.
 
 **Changes:**
 - [`backlink-placement-finder/SKILL.md`](marketing-team/skills/backlink-placement-finder/SKILL.md): **(P1) Added Phase 1 step 0 — semantic-territory scan.** Before keyword-matching, the skill now reads each body paragraph end-to-end and lists 3-5 candidate phrases that could map to ANY social.plus content territory (anchor families OR blog/glossary inventory topics). Cast generously, then validate each against Type A/B/C. Surfaces phrases that slug-scans and literal-substring lookups miss — the highest-value creative wins live there. **Expanded Type B definition** to allow mapping to either a listed anchor family OR a topic represented in the blog/glossary inventory (`metaTitle`, `metaDescription`, `content` headings). **Updated guardrail 2** to reflect the dual route with worked examples for each. **Added `[fresh-anchor]` flag** as item 11 of the Anchor Diversity Check — appended to Type B/C placements whose anchor phrase has zero presence in the cached live anchor profile (positive counterpart to `[anchor-reuse: N refdomains]`). **Added consolidated flag list** to the Score the fit section so the full set of flags (`[fresh-anchor]`, `[creative-anchor]`, `[single-word-glossary]`, `[anchor-reuse: N refdomains]`, `[low-value]`, `[creative-phase2-save]`) is documented in one place.

@@ -35,6 +35,7 @@ CASES = [
     ("a limit the customer handles is a WARN", "# T\n\n### social.plus: Best for retail apps\n\nConnecting tagged products to your payment system requires integration work on your team's side.\n", 0),
     ("list items are separate units", "# T\n\n- **Agora:** fits games with a native leaderboard feature.\n- **social.plus:** fits apps that want chat and feeds.\n", 0),
     ("an H1 naming social.plus sets no context", "# Why social.plus\n\nGamification keeps users.\n", 0),
+    ("a sentence starting with lowercase social.plus is its own sentence", "# T\n\nCircle includes courses and gamification. social.plus does not offer gamification.\n", 0),
 ]
 
 

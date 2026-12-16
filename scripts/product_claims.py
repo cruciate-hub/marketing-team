@@ -55,7 +55,9 @@ NOTE_START = re.compile(r"^\s*(?:\*\*)?(?:Confirm|Re-confirm|Re-verify|Verify|Ve
 LIMITATION = re.compile(r"\b(requires? (?:integration|custom|extra|engineering) work|on your (?:team's |own )?side|"
                         r"(?:you|your team) (?:would |will )?(?:need to |have to )?(?:build|connect|integrate|wire)\b[^.]*\b(?:yourself|yourselves|separately)|"
                         r"is up to (?:you|your team)|not included)\b", re.I)
-SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z\[(\"'])")
+# A new sentence starts with a capital, a bracket or a quote, or with the brand, which is always lowercase:
+# "Circle offers gamification. social.plus does not." is two sentences.
+SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z\[(\"']|social\.plus\b)")
 
 
 def load_scope(path: Path = DEFAULT_CAPS) -> list[tuple[str, list[str]]]:
