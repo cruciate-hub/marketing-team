@@ -1,11 +1,17 @@
 {
   "_meta": {
-    "generatedAt": "2026-11-26T10:49:02.144Z",
-    "itemCount": 73,
+    "generatedAt": "2026-12-16T16:23:16.688Z",
+    "itemCount": 74,
     "collectionId": "66e2765d540e1939a89db971",
     "method": "webflow-data-api"
   },
   "pages": [
+    {
+      "url": "https://www.social.plus/product-update/whats-new-in-social-plus-year-end-2026",
+      "metaTitle": "What's new in social.plus | Year-End 2026",
+      "metaDescription": "Can you believe 2026 is almost over? Before the holidays kick in, here's a look back at what we built together this year\n",
+      "content": "# What's new in social.plus | Year-End 2026\n## Moderation Rule Builder for Custom Moderation Responses\n## Audience Interests for Topic-Level Engagement and Sentiment\n## Export Reports and Explore Available Data in Agentry\n## We also added"
+    },
     {
       "url": "https://www.social.plus/product-update/introducing-moderation-rule-builder-moderation-on-your-terms",
       "metaTitle": "Introducing Moderation Rule Builder: Moderation on Your Terms",
@@ -267,7 +273,7 @@
     {
       "url": "https://www.social.plus/product-update/video-posts",
       "metaTitle": "New Social Feature: Video Posts",
-      "metaDescription": "Video post is the newest addition to post types in Social+. Video posts allow users to upload videos on all types of feeds.",
+      "metaDescription": "Video post is the newest addition to post types in social.plus. Video posts allow users to upload videos on all types of feeds.",
       "content": "# New Social Feature: Video Posts"
     },
     {
@@ -285,7 +291,7 @@
     {
       "url": "https://www.social.plus/product-update/hard-delete",
       "metaTitle": "New Social Feature: Hard Delete",
-      "metaDescription": "Joining in with other social features in Social+, Hard Delete enables your users to remove data including reactions, comments, and more.",
+      "metaDescription": "Joining in with other social features in social.plus, Hard Delete enables your users to remove data including reactions, comments, and more.",
       "content": "# New Social Feature: Hard Delete"
     },
     {
@@ -303,7 +309,7 @@
     {
       "url": "https://www.social.plus/product-update/poll-posts",
       "metaTitle": "New Social Feature: Poll Posts",
-      "metaDescription": "Poll is the latest addition to post types in Social+. Teaming up with our previous post types; text, file, image, video, and custom.",
+      "metaDescription": "Poll is the latest addition to post types in social.plus. Teaming up with our previous post types; text, file, image, video, and custom.",
       "content": "# New Social Feature: Poll Posts"
     },
     {
@@ -314,32 +320,32 @@
     },
     {
       "url": "https://www.social.plus/product-update/migrate-from-getsocial-to-socialplus",
-      "metaTitle": "Migrate smoothly from GetSocial to Social+",
-      "metaDescription": "Introducing the GetSocial Migrator tool to seamlessly migrate your online communities and user engagement platforms from GetSocial to Social+.",
-      "content": "# Migrate smoothly from GetSocial to Social+\n### The GetSocial Migrator has been optimized to:"
+      "metaTitle": "Migrate smoothly from GetSocial to social.plus",
+      "metaDescription": "Introducing the GetSocial Migrator tool to seamlessly migrate your online communities and user engagement platforms from GetSocial to social.plus.",
+      "content": "# Migrate smoothly from GetSocial to social.plus\n### The GetSocial Migrator has been optimized to:"
     },
     {
       "url": "https://www.social.plus/product-update/smart-ranking-algorithm",
       "metaTitle": "Product Announcement: Smart Ranking Algorithm",
-      "metaDescription": "Social+ introduces a new smart ranking algorithm to enhance the social feed experience based on engagement and time.",
+      "metaDescription": "social.plus introduces a new smart ranking algorithm to enhance the social feed experience based on engagement and time.",
       "content": "# Product Announcement: Smart Ranking Algorithm"
     },
     {
       "url": "https://www.social.plus/product-update/open-source-ui-kits",
       "metaTitle": "Product Announcement: Open Source UI Kits",
-      "metaDescription": "Social+ UI Kits include user interfaces to enable fast integration of standard Social+ features into new or existing applications.",
-      "content": "# Product Announcement: Open Source UI Kits\n## Code Structure&nbsp;\n### MVVM\n### iOS\n### Android\n#### Presentation\n#### ViewModel\n#### Data source‍\n## Customizing Social+ UI Kit Open Source\n## Contributing to Social+ UI Kit Open Source&nbsp;\n## Submitting fixes and feature requests"
+      "metaDescription": "social.plus UI Kits include user interfaces to enable fast integration of standard social.plus features into new or existing applications.",
+      "content": "# Product Announcement: Open Source UI Kits\n## Code Structure&nbsp;\n### MVVM\n### iOS\n### Android\n#### Presentation\n#### ViewModel\n#### Data source‍\n## Customizing social.plus UI Kit Open Source\n## Contributing to social.plus UI Kit Open Source&nbsp;\n## Submitting fixes and feature requests"
     },
     {
       "url": "https://www.social.plus/product-update/react-native-and-typescript-support",
-      "metaTitle": "Announcing React Native and TypeScript support for Social+ SDK",
+      "metaTitle": "Announcing React Native and TypeScript support for social.plus SDK",
       "metaDescription": "We are excited to announce that the social.plus SDK now fully supports React Native and TypeScript for faster app development.",
-      "content": "# Announcing React Native and TypeScript support for Social+ SDK"
+      "content": "# Announcing React Native and TypeScript support for social.plus SDK"
     },
     {
       "url": "https://www.social.plus/product-update/block-api-for-user-blocking",
       "metaTitle": "Product Announcement: Block API for User Blocking",
-      "metaDescription": "Social+'s new Block API enables clients to block users and comply with Google Play policies, creating safer, more engaging apps.",
+      "metaDescription": "social.plus's new Block API enables clients to block users and comply with Google Play policies, creating safer, more engaging apps.",
       "content": "# Product Announcement: Block API for User Blocking"
     },
     {
@@ -350,99 +356,99 @@
     },
     {
       "url": "https://www.social.plus/product-update/may-2024",
-      "metaTitle": "What's New in Social+ | May 2024",
-      "metaDescription": "Welcome to the May 2024 product update of Social+! We're excited to announce some significant additions and enhancements this month.",
-      "content": "# What's New in Social+ | May 2024\n### Here is what’s new this month 🤩\n### View Active &amp; Expired Stories on Console\n### Livestream Moderation on Console\n### Live Chat UIKit 4.0: Custom Reactions&nbsp;"
+      "metaTitle": "What's New in social.plus | May 2024",
+      "metaDescription": "Welcome to the May 2024 product update of social.plus! We're excited to announce some significant additions and enhancements this month.",
+      "content": "# What's New in social.plus | May 2024\n### Here is what’s new this month 🤩\n### View Active &amp; Expired Stories on Console\n### Livestream Moderation on Console\n### Live Chat UIKit 4.0: Custom Reactions&nbsp;"
     },
     {
       "url": "https://www.social.plus/product-update/april-2024",
-      "metaTitle": "What's New in Social+ | April 2024",
-      "metaDescription": "Welcome to the April 2024 product update of Social+! We're excited to announce some significant additions and enhancements this month.",
-      "content": "# What's New in Social+ | April 2024\n### Announcement\n#### Introducing Live Chat UIKit"
+      "metaTitle": "What's New in social.plus | April 2024",
+      "metaDescription": "Welcome to the April 2024 product update of social.plus! We're excited to announce some significant additions and enhancements this month.",
+      "content": "# What's New in social.plus | April 2024\n### Announcement\n#### Introducing Live Chat UIKit"
     },
     {
       "url": "https://www.social.plus/product-update/march-2024",
-      "metaTitle": "What's New in Social+ | March 2024",
-      "metaDescription": "Welcome to the March 2024 product update of Social+! We're excited to announce some significant additions and enhancements this month.",
-      "content": "# What's New in Social+ | March 2024\n### Announcement\n#### Introducing SDK post impressions for Flutter\n### Product Enhancements\n#### New query parameter for query community members\n#### React Native UIKit Updates"
+      "metaTitle": "What's New in social.plus | March 2024",
+      "metaDescription": "Welcome to the March 2024 product update of social.plus! We're excited to announce some significant additions and enhancements this month.",
+      "content": "# What's New in social.plus | March 2024\n### Announcement\n#### Introducing SDK post impressions for Flutter\n### Product Enhancements\n#### New query parameter for query community members\n#### React Native UIKit Updates"
     },
     {
       "url": "https://www.social.plus/product-update/january-2024",
-      "metaTitle": "What's New in Social+ | January 2024",
-      "metaDescription": "Welcome to the January 2024 product update of Social+! We're excited to announce some significant additions and enhancements this month.",
-      "content": "# What's New in Social+ | January 2024\n### New Features\n#### Introducing Account Management\n#### Broadcast Message Through API/SDK\n### Enhancement\n#### Remove Community Members via Console\n#### Deprecated functions/features"
+      "metaTitle": "What's New in social.plus | January 2024",
+      "metaDescription": "Welcome to the January 2024 product update of social.plus! We're excited to announce some significant additions and enhancements this month.",
+      "content": "# What's New in social.plus | January 2024\n### New Features\n#### Introducing Account Management\n#### Broadcast Message Through API/SDK\n### Enhancement\n#### Remove Community Members via Console\n#### Deprecated functions/features"
     },
     {
       "url": "https://www.social.plus/product-update/february-2024",
-      "metaTitle": "What's New in Social+ | February 2024",
-      "metaDescription": "Welcome to the February 2024 product update of Social+! We're excited to announce some significant additions and enhancements this month.",
-      "content": "# What's New in Social+ | February 2024\n## Announcement\n### Introducing a new Social+ Console design\n## Product Enhancements\n### New query parameter for query community members\n### Improved search experience for community search\n## ⚠️ FCM Migration"
+      "metaTitle": "What's New in social.plus | February 2024",
+      "metaDescription": "Welcome to the February 2024 product update of social.plus! We're excited to announce some significant additions and enhancements this month.",
+      "content": "# What's New in social.plus | February 2024\n## Announcement\n### Introducing a new social.plus Console design\n## Product Enhancements\n### New query parameter for query community members\n### Improved search experience for community search\n## ⚠️ FCM Migration"
     },
     {
       "url": "https://www.social.plus/product-update/december-2023",
-      "metaTitle": "What's New in Social+ | December 2023",
-      "metaDescription": "Welcome to the December product update of Social+! We're excited to announce some significant additions and enhancements this month.",
-      "content": "# What's New in Social+ | December 2023\n## New Features\n### User Profile Sorting: Streamlining Moderation Efforts\n### Private Community Channels: Empowering Admins on the Console\n### Enhanced Application Management: More Capacity, More Support\n## Product Enhancements\n### User Management System Update: Simplified User Tracking"
+      "metaTitle": "What's New in social.plus | December 2023",
+      "metaDescription": "Welcome to the December product update of social.plus! We're excited to announce some significant additions and enhancements this month.",
+      "content": "# What's New in social.plus | December 2023\n## New Features\n### User Profile Sorting: Streamlining Moderation Efforts\n### Private Community Channels: Empowering Admins on the Console\n### Enhanced Application Management: More Capacity, More Support\n## Product Enhancements\n### User Management System Update: Simplified User Tracking"
     },
     {
       "url": "https://www.social.plus/product-update/october-2023",
-      "metaTitle": "What's New in Social+ | October 2023",
-      "metaDescription": "Welcome to the October product update of Social+! We're excited to announce some significant additions and enhancements this month.",
-      "content": "# What's New in Social+ | October 2023\n## Product Announcements\n### Analytics Dashboard\n### Post Impression and Reach Analytics\n### Message Previews\n## New Features\n### Moderator Badges for Comments\n### User Management Search in Social+ Console\n## Product Enhancements"
+      "metaTitle": "What's New in social.plus | October 2023",
+      "metaDescription": "Welcome to the October product update of social.plus! We're excited to announce some significant additions and enhancements this month.",
+      "content": "# What's New in social.plus | October 2023\n## Product Announcements\n### Analytics Dashboard\n### Post Impression and Reach Analytics\n### Message Previews\n## New Features\n### Moderator Badges for Comments\n### User Management Search in social.plus Console\n## Product Enhancements"
     },
     {
       "url": "https://www.social.plus/product-update/november-2023",
-      "metaTitle": "What's New in Social+ | November 2023",
-      "metaDescription": "Welcome to the November product update of Social+! We're excited to announce some significant additions and enhancements this month.",
-      "content": "# What's New in Social+ | November 2023\n## New Features\n### Link Preview in iOS &amp; Android UIKit\n### Post Impression in Typescript SDK"
+      "metaTitle": "What's New in social.plus | November 2023",
+      "metaDescription": "Welcome to the November product update of social.plus! We're excited to announce some significant additions and enhancements this month.",
+      "content": "# What's New in social.plus | November 2023\n## New Features\n### Link Preview in iOS &amp; Android UIKit\n### Post Impression in Typescript SDK"
     },
     {
       "url": "https://www.social.plus/product-update/september-2023",
-      "metaTitle": "What's New in Social+ | September 2023",
-      "metaDescription": "Welcome to the September product update of Social+! We're excited to announce some significant additions and enhancements this month.",
-      "content": "# What's New in Social+ | September 2023\n### Product Announcements\n#### Jump to Message in Chat\n##### Use Case 1: Seamless Navigation Based on Search Results\n##### Use Case 2: Effortless Message Thread Exploration\n## Social+ Console Updates\n#### Soft Deleting Channels\n#### User Chat Insights\n#### Show All Channels\n#### Hide Deleted Channels\n#### Channel Count Display"
+      "metaTitle": "What's New in social.plus | September 2023",
+      "metaDescription": "Welcome to the September product update of social.plus! We're excited to announce some significant additions and enhancements this month.",
+      "content": "# What's New in social.plus | September 2023\n### Product Announcements\n#### Jump to Message in Chat\n##### Use Case 1: Seamless Navigation Based on Search Results\n##### Use Case 2: Effortless Message Thread Exploration\n## social.plus Console Updates\n#### Soft Deleting Channels\n#### User Chat Insights\n#### Show All Channels\n#### Hide Deleted Channels\n#### Channel Count Display"
     },
     {
       "url": "https://www.social.plus/product-update/january-2023",
-      "metaTitle": "What's New in Social+ | January 2023",
-      "metaDescription": "The Social+ team continues to deliver exciting new developments, offering a fresh batch of new features and enhancements in January 2023.",
-      "content": "# What's New in Social+ | January 2023\n## 🎉 New features\n### Sub-channels\n### Improve channel Real-Time-Event’s behavior\n### Special character as suffix detection in blocked word list\n## 🎉 New features&nbsp;— Flutter SDK\n### Channel User Search&nbsp;\n### Mentions in Messages (Mention User &amp; Mention Channel)\n### Check if Message is Flagged by Me\n## 🤩 Enhancements\n### Enhanced Session Handler for TypeScript\n### Real-time Community members list\n### Social+ Social Cloud Console&nbsp;\n### The \"user object\" will be included in the response when you query community members.\n## Deprecated functions/features"
+      "metaTitle": "What's New in social.plus | January 2023",
+      "metaDescription": "The social.plus team continues to deliver exciting new developments, offering a fresh batch of new features and enhancements in January 2023.",
+      "content": "# What's New in social.plus | January 2023\n## 🎉 New features\n### Sub-channels\n### Improve channel Real-Time-Event’s behavior\n### Special character as suffix detection in blocked word list\n## 🎉 New features&nbsp;— Flutter SDK\n### Channel User Search&nbsp;\n### Mentions in Messages (Mention User &amp; Mention Channel)\n### Check if Message is Flagged by Me\n## 🤩 Enhancements\n### Enhanced Session Handler for TypeScript\n### Real-time Community members list\n### social.plus Social Cloud Console&nbsp;\n### The \"user object\" will be included in the response when you query community members.\n## Deprecated functions/features"
     },
     {
       "url": "https://www.social.plus/product-update/august-2023",
-      "metaTitle": "What's New in Social+ | August 2023",
-      "metaDescription": "Welcome to the August product update of Social+! We're excited to announce some significant additions and enhancements this month.",
-      "content": "# What's New in Social+ | August 2023\n### Product Announcements\n#### Introducing Presence State\n### Product Enhancements\n#### Manage Payments Update\n#### Mentions in Sub-Channels\n#### Soft Delete Post Update\n#### Simplified User Removal in Social+ Console\n#### Media 3 Player Support for Android"
+      "metaTitle": "What's New in social.plus | August 2023",
+      "metaDescription": "Welcome to the August product update of social.plus! We're excited to announce some significant additions and enhancements this month.",
+      "content": "# What's New in social.plus | August 2023\n### Product Announcements\n#### Introducing Presence State\n### Product Enhancements\n#### Manage Payments Update\n#### Mentions in Sub-Channels\n#### Soft Delete Post Update\n#### Simplified User Removal in social.plus Console\n#### Media 3 Player Support for Android"
     },
     {
       "url": "https://www.social.plus/product-update/june-2023",
-      "metaTitle": "What's New in Social+ | June 2023",
-      "metaDescription": "The Social+ team continues to deliver exciting new developments, offering a fresh batch of new features and enhancements in June 2023.",
-      "content": "# What's New in Social+ | June 2023\n## 🎉 New features\n#### See who liked posts &amp; comments in our UIKit\n## 🤩 Enhancements\n#### Additional Prehook events"
+      "metaTitle": "What's New in social.plus | June 2023",
+      "metaDescription": "The social.plus team continues to deliver exciting new developments, offering a fresh batch of new features and enhancements in June 2023.",
+      "content": "# What's New in social.plus | June 2023\n## 🎉 New features\n#### See who liked posts &amp; comments in our UIKit\n## 🤩 Enhancements\n#### Additional Prehook events"
     },
     {
       "url": "https://www.social.plus/product-update/july-2023",
-      "metaTitle": "What's New in Social+ | July 2023",
-      "metaDescription": "Welcome to the July product update for Social+! We're excited to announce some significant additions and enhancements this month.",
-      "content": "# What's New in Social+ | July 2023\n## 📣&nbsp; Announcements\n#### GetSocial Migrator Tool\n##### Migration Support\n##### Metadata and Data Conversion&nbsp;\n##### User Profile Avatars\n##### Post and Comment Types\n##### Idempotency&nbsp;\n#### ReactNative Social UIKit\n## 🎉 New features\n#### Support the ability to enable notification redirection in sub-channels\n## 🤩 Enhancements\n#### Increased the maximum URL character limit on the functionality of adding an Allowlist\n## ⚠️ Deprecation\n#### Say Hello to v4/images for Image Moderation!"
+      "metaTitle": "What's New in social.plus | July 2023",
+      "metaDescription": "Welcome to the July product update for social.plus! We're excited to announce some significant additions and enhancements this month.",
+      "content": "# What's New in social.plus | July 2023\n## 📣&nbsp; Announcements\n#### GetSocial Migrator Tool\n##### Migration Support\n##### Metadata and Data Conversion&nbsp;\n##### User Profile Avatars\n##### Post and Comment Types\n##### Idempotency&nbsp;\n#### ReactNative Social UIKit\n## 🎉 New features\n#### Support the ability to enable notification redirection in sub-channels\n## 🤩 Enhancements\n#### Increased the maximum URL character limit on the functionality of adding an Allowlist\n## ⚠️ Deprecation\n#### Say Hello to v4/images for Image Moderation!"
     },
     {
       "url": "https://www.social.plus/product-update/may-2023",
-      "metaTitle": "What's New in Social+ | May 2023",
-      "metaDescription": "The Social+ team continues to deliver exciting new developments, offering a fresh batch of new features and enhancements in May 2023.",
-      "content": "# What's New in Social+ | May 2023\n## 🤩 Announcements\n#### We've Gone Carbon Neutral with Our Cloud Services!\n#### ReactNative Chat UIKit\n## 🎉 New features\n#### LiveGetMyFollowInfo / LiveGetFollowInfo for TypeScript SDK\n#### Reaction’s details for post, comments and subpost from Social+ Console\n#### Prehook events\n#### Portal &amp; Console\n## 🤩 Enhancements\n#### Additional Marker Services to Social+ Chat SDK"
+      "metaTitle": "What's New in social.plus | May 2023",
+      "metaDescription": "The social.plus team continues to deliver exciting new developments, offering a fresh batch of new features and enhancements in May 2023.",
+      "content": "# What's New in social.plus | May 2023\n## 🤩 Announcements\n#### We've Gone Carbon Neutral with Our Cloud Services!\n#### ReactNative Chat UIKit\n## 🎉 New features\n#### LiveGetMyFollowInfo / LiveGetFollowInfo for TypeScript SDK\n#### Reaction’s details for post, comments and subpost from social.plus Console\n#### Prehook events\n#### Portal &amp; Console\n## 🤩 Enhancements\n#### Additional Marker Services to social.plus Chat SDK"
     },
     {
       "url": "https://www.social.plus/product-update/april-2023",
-      "metaTitle": "What's New in Social+ | April 2023",
-      "metaDescription": "The Social+ team continues to deliver exciting new developments, offering a fresh batch of new features and enhancements in April 2023.",
-      "content": "# What's New in Social+ | April 2023\n### 🥳 Achievements\n### 🎉 New features\n#### Ability to upload images in comments\n#### Marker Service to the Chat SDK\n### 🤩 Enhancements\n#### Android and iOS UI Kit Update to Support SDK v6\n#### Notification Tray enhancement to V2\n##### So what are the changes for v2?&nbsp;\n#### Live Object &amp; Live Collections for Typescript\n#### Enhanced Session Management for Javascript\n### Deprecated functions/features"
+      "metaTitle": "What's New in social.plus | April 2023",
+      "metaDescription": "The social.plus team continues to deliver exciting new developments, offering a fresh batch of new features and enhancements in April 2023.",
+      "content": "# What's New in social.plus | April 2023\n### 🥳 Achievements\n### 🎉 New features\n#### Ability to upload images in comments\n#### Marker Service to the Chat SDK\n### 🤩 Enhancements\n#### Android and iOS UI Kit Update to Support SDK v6\n#### Notification Tray enhancement to V2\n##### So what are the changes for v2?&nbsp;\n#### Live Object &amp; Live Collections for Typescript\n#### Enhanced Session Management for Javascript\n### Deprecated functions/features"
     },
     {
       "url": "https://www.social.plus/product-update/march-2023",
-      "metaTitle": "What's New in Social+ | March 2023",
-      "metaDescription": "The Social+ team continues to deliver exciting new developments, offering a fresh batch of new features and enhancements in March 2023.",
-      "content": "# What's New in Social+ | March 2023\n## 🎉 New features\n#### Live Object &amp; Live Collections for Typescript\n#### User Mention &amp; Community Member Search for Flutter\n#### New Smart Ranking Algorithm\n#### Block users API\n## 🤩 Enhancements\n#### Enhanced Android and iOS Live Collection\n#### File &amp; Image Upload Progress for Flutter\n#### Improvement of our API’s ability to update the channel's last activity date"
+      "metaTitle": "What's New in social.plus | March 2023",
+      "metaDescription": "The social.plus team continues to deliver exciting new developments, offering a fresh batch of new features and enhancements in March 2023.",
+      "content": "# What's New in social.plus | March 2023\n## 🎉 New features\n#### Live Object &amp; Live Collections for Typescript\n#### User Mention &amp; Community Member Search for Flutter\n#### New Smart Ranking Algorithm\n#### Block users API\n## 🤩 Enhancements\n#### Enhanced Android and iOS Live Collection\n#### File &amp; Image Upload Progress for Flutter\n#### Improvement of our API’s ability to update the channel's last activity date"
     }
   ]
 }
