@@ -42,6 +42,12 @@ jobs:
         # Stdlib only; image-dimension assertions self-skip when Pillow is absent.
         run: python3 marketing-team/skills/webflow-publisher/tests/run_tests.py
 
+      - name: Website forms code (built file matches its sources, rule tests)
+        run: |
+          node forms/build.js --check
+          node forms/test/rules.test.js
+          node -e "new Function(require('fs').readFileSync('forms/forms.js','utf8'))"
+
       - name: Illustration skills match the design system (fonts, colour tokens)
         run: python3 scripts/illustration_skills_check.py
 
