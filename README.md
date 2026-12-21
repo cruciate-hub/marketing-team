@@ -92,6 +92,7 @@ A click-by-click visual guide with annotated screenshots walks you through openi
 | [**assets/**](./assets) | Official logo SVGs |
 | [**emails/**](./emails) | Email template reference, strategy guide, and HTML examples |
 | [**website/**](./website) | Website content JSON + the internal-linking strategy. Live inventories are auto-committed by a Cloudflare Worker to the [`site-data`](https://github.com/cruciate-hub/marketing-team/tree/site-data) branch on every Webflow publish (skills overlay that branch at fetch time); the copies on `main` are a point-in-time snapshot |
+| [**forms/**](./forms) | Master copy of the website's shared form code and spam guard (`forms.js`, pasted into Webflow's footer code), its blocked-domain list, tests, and the two Slater files that use it. See [forms/README.md](./forms/README.md) |
 | [**marketing-team/**](./marketing-team) | `marketing-team` plugin — the 20 skill definitions that fetch from the folders above |
 | [**brand-kit/**](./brand-kit) | `brand-kit` plugin — a 2-skill subset (`brand-messaging`, `design-system`), symlinked from `marketing-team/` so updates flow automatically |
 | [**docs/**](./docs) | Per-skill companion docs + the click-by-click [install guide](./docs/install.md) |
