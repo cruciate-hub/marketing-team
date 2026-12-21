@@ -1,10 +1,10 @@
-/* social.plus forms.js v1.4.2
+/* social.plus forms.js v1.4.3
    One block for all shared form code, on every form that posts to Basin: e-mail rules, field checks, spam guard, RevenueHero hand-off, conversion value.
    Lives in Webflow > Site settings > Custom code > Footer. Master copy: cruciate-hub/marketing-team, forms/forms.js.
    Edit the master copy, run the tests, then paste. Plain ES2017 on purpose: a parse error switches the whole block off. */
 (function () {
   'use strict';
-  var VERSION = '1.4.2';
+  var VERSION = '1.4.3';
 
   /* ===== 1. Rules: one version of the truth for every form ===== */
 
@@ -148,6 +148,16 @@
     f.value = String(value);
   }
 
+  /* How the form was filled in (seconds on the clock, Cloudflare's answer). Sent along with a flagged entry only, for whoever
+     reads Basin's Spam folder. A clean entry must not carry these two fields: Basin's own spam filter filed clean entries that
+     had them under Spam (21 Dec 2026). For checking, the last reading is kept on the page in SPForms.last and never sent. */
+  function tagEntry(form, inp, verdict) {
+    var spam = verdict === 'spam';
+    setTag(form, 'fill-ms', spam ? (inp.fillMs === null ? '' : inp.fillMs) : null);
+    setTag(form, 'turnstile', spam ? inp.turnstile : null);
+    api.last = { form: form.id || '', verdict: verdict, fillMs: inp.fillMs, turnstile: inp.turnstile };
+  }
+
   /* For a form that names no fields: the first e-mail field, and the visible name and company fields. */
   function findFields(form) {
     var out = { email: '', names: [], company: '' };
@@ -264,10 +274,9 @@
     if (window.SPFormsOff) { s.verdict = 'off'; try { mark(form, s, null); if (s.hp && !s.hp.value) s.hp.disabled = true; } catch (err) {} return; }
     try {
       var inp = readForm(form, cfg, s);
-      setTag(form, 'fill-ms', inp.fillMs === null ? '' : inp.fillMs);
-      setTag(form, 'turnstile', inp.turnstile);
       mark(form, s, null);
       v = judge(inp, cfg);
+      tagEntry(form, inp, v.type);
     } catch (err) { warn('check failed, entry goes on', err); return; }
     var passOn = v.type === 'ok' || (v.type === 'spam' && cfg.spam === 'tag');
     if (passOn) {
@@ -297,8 +306,7 @@
      the tags and the spam mark are therefore written the moment the button is pressed, so they travel along either way. */
   function stamp(form, s) {
     var inp = readForm(form, s.cfg, s), v = judge(inp, s.cfg);
-    setTag(form, 'fill-ms', inp.fillMs);
-    setTag(form, 'turnstile', inp.turnstile);
+    tagEntry(form, inp, v.type);
     mark(form, s, v.type === 'spam' ? v.reason : null);
     if (s.hp && !s.hp.value) s.hp.disabled = true;     /* an empty honeypot never leaves the page */
   }
