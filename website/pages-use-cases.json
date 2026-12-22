@@ -1,11 +1,17 @@
 {
   "_meta": {
-    "generatedAt": "2026-08-10T11:14:12.908Z",
-    "itemCount": 15,
+    "generatedAt": "2026-12-22T12:32:01.749Z",
+    "itemCount": 16,
     "collectionId": "66e2765d540e1939a89db7a6",
     "method": "webflow-data-api"
   },
   "pages": [
+    {
+      "url": "https://www.social.plus/use-case/discovery-widget",
+      "metaTitle": "Discovery Widget",
+      "metaDescription": "The Discovery Widget places real user posts on any page of your app, from the homepage to product and category pages. Admins configure a Topic in the console to choose which posts qualify, then add one embed snippet to render 3 to 5 ranked posts. Engagement that lives in feeds reaches the pages users already visit, turning passive page views into active participation.",
+      "content": "# Discovery Widget\nThe Discovery Widget places real user posts on any page of your app, from the homepage to product and category pages. Admins configure a Topic in the console to choose which posts qualify, then add one embed snippet to render 3 to 5 ranked posts. Engagement that lives in feeds reaches the pages users already visit, turning passive page views into active participation.\n## Why use Discovery Widget?\n### Brings engagement to every page\nReal conversations reach users on the pages they already visit.\n### Keeps placement under your control\nChoose which posts appear and where, with no ranking logic to build.\n### Builds trust near key decisions\nReal posts beside products and programs give users credible reasons to engage.\n## Examples of Discovery Widget you can build\n### Product Page Conversations\nUsers see real posts about a product category beside its product details.\n### Class Page Member Posts\nMember posts about a class show prospective users who is already taking part.\n### Destination Traveler Posts\nTraveler posts about a destination surface on its guide and experience pages.\n### Matchday Fan Takes\nFan posts about the upcoming match surface on game and team pages.\n### Topic Configuration\nFilter posts by author, role, post type, or sentiment.\n### Flexible Placement\nAdd the widget to any page with one snippet.\n### Relevance Ranking\nThe most relevant posts surface first, with no ranking logic to build.\n### Safety Gates\nExclude flagged, removed, and private content automatically.\n### Custom Rendering\nPull up to 100 ranked posts through the API.\n### Analytics\nTrack impressions and clicks through the API."
+    },
     {
       "url": "https://www.social.plus/use-case/clips",
       "metaTitle": "Clips",
