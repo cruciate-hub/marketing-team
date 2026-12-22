@@ -1,10 +1,10 @@
-/* social.plus forms.js v1.4.3
+/* social.plus forms.js v1.4.4
    One block for all shared form code, on every form that posts to Basin: e-mail rules, field checks, spam guard, RevenueHero hand-off, conversion value.
    Lives in Webflow > Site settings > Custom code > Footer. Master copy: cruciate-hub/marketing-team, forms/forms.js.
    Edit the master copy, run the tests, then paste. Plain ES2017 on purpose: a parse error switches the whole block off. */
 (function () {
   'use strict';
-  var VERSION = '1.4.3';
+  var VERSION = '1.4.4';
 
   /* ===== 1. Rules: one version of the truth for every form ===== */
 
@@ -149,8 +149,8 @@
   }
 
   /* How the form was filled in (seconds on the clock, Cloudflare's answer). Sent along with a flagged entry only, for whoever
-     reads Basin's Spam folder. A clean entry must not carry these two fields: Basin's own spam filter filed clean entries that
-     had them under Spam (21 Dec 2026). For checking, the last reading is kept on the page in SPForms.last and never sent. */
+     reads Basin's Spam folder. A clean entry does not carry these two fields: it stays as plain as it was before the guard
+     (one clean entry that had them was filed under Spam by Basin's own filter on 21 Dec 2026; later ones were not). For checking, the last reading is kept on the page in SPForms.last and never sent. */
   function tagEntry(form, inp, verdict) {
     var spam = verdict === 'spam';
     setTag(form, 'fill-ms', spam ? (inp.fillMs === null ? '' : inp.fillMs) : null);
@@ -646,9 +646,15 @@
 
     if (note) note.style.display = 'none';
     refresh();
-    /* Webflow switches the button off again whenever Cloudflare's check reports an error; the fields decide here, so put it right. */
+    /* Webflow switches the button off again whenever Cloudflare's check reports an error (about every 14 seconds for a visitor whose
+       check never answers); the fields decide here, so put it right. That also holds while an older script runs the fields: that script
+       sets the button only when a field changes, so without this the button stayed off for good, looking clickable (found 22 Dec 2026).
+       The older script's own verdict is respected: it marks a form it finds unfinished with pointer-events none. */
     if (button && window.MutationObserver) {
-      new MutationObserver(function () { if (!standBack()) refresh(); }).observe(button, { attributes: true, attributeFilter: ['disabled'] });
+      new MutationObserver(function () {
+        if (!standBack()) { refresh(); return; }
+        if (button.disabled && button.style.pointerEvents !== 'none' && !window.SPFormsOff && allValid()) button.disabled = false;   /* writes only on a real change, so it cannot loop */
+      }).observe(button, { attributes: true, attributeFilter: ['disabled'] });
     }
     /* Fields can be filled without any event (Back button, a password manager): look again once the page is shown and a moment later. */
     window.addEventListener('pageshow', function () { if (!standBack()) refresh(); });
