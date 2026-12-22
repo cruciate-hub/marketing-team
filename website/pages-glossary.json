@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "generatedAt": "2026-10-14T10:45:11.780Z",
-    "itemCount": 74,
+    "generatedAt": "2026-12-22T12:34:01.726Z",
+    "itemCount": 76,
     "collectionId": "66e2765d540e1939a89db93e",
     "method": "webflow-data-api"
   },
@@ -11,6 +11,18 @@
       "metaTitle": "What is WebSocket?",
       "metaDescription": "WebSocket is a protocol that keeps one persistent, two-way connection open between app and server so messages arrive instantly without polling.",
       "content": "# WebSocket\n## What is a WebSocket?\n## Why WebSocket Matters\n## How WebSocket Works\n## WebSocket and social.plus\n## Key Takeaways\n## Related Terms"
+    },
+    {
+      "url": "https://www.social.plus/glossary/video-sdk",
+      "metaTitle": "What is Video SDK?",
+      "metaDescription": "A video SDK is a developer toolkit that adds live streaming, playback, and video interaction to an app without building the media pipeline from scratch.",
+      "content": "# Video SDK\n## What is a Video SDK?\n## Why Video SDK Matters\n## How a Video SDK Works\n## Video SDK and social.plus\n## Key Takeaways\n## Related Terms"
+    },
+    {
+      "url": "https://www.social.plus/glossary/social-feed",
+      "metaTitle": "What is a social feed?",
+      "metaDescription": "A social feed is a continuously updated stream of posts from users, groups, or topics a person follows, ranked by time or relevance inside an app.",
+      "content": "# Social Feed\n## What is a Social Feed?\n## Why Social Feed Matters\n## Types of Social Feed\n## Social Feed and social.plus\n## Key Takeaways\n## Related Terms"
     },
     {
       "url": "https://www.social.plus/glossary/activity-feed",
