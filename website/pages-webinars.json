@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "generatedAt": "2026-08-28T05:40:59.252Z",
-    "itemCount": 24,
+    "generatedAt": "2026-12-22T12:39:02.141Z",
+    "itemCount": 40,
     "collectionId": "66e2765d540e1939a89db84e",
     "method": "webflow-data-api"
   },
@@ -9,146 +9,242 @@
     {
       "url": "https://www.social.plus/events/governing-ai-coding-agents-on-social-plus-the-workflow-layer-for-social-plus-ai-assisted-sdk-integration",
       "metaTitle": "Governing AI coding agents on social.plus: the workflow layer for social.plus AI-assisted SDK integration",
-      "metaDescription": "Schedule a time to chat with our team.",
+      "metaDescription": "",
       "content": "# Governing AI coding agents on social.plus: the workflow layer for social.plus AI-assisted SDK integration"
     },
     {
       "url": "https://www.social.plus/events/working-with-the-social-plus-mcp-server-a-live-build-in-claude-cursor-vs-code",
       "metaTitle": "Working with the social.plus MCP Server: A Live Build in Claude, Cursor & VS Code",
-      "metaDescription": "Schedule a time to chat with our team.",
+      "metaDescription": "",
       "content": "# Working with the social.plus MCP Server: A Live Build in Claude, Cursor & VS Code\n## Integrating with any platform has always meant reading documentation. The social.plus MCP server picks up the rest.\n## What we will cover:"
     },
     {
       "url": "https://www.social.plus/events/from-engagement-to-revenue-building-commerce-into-every-community-moment",
       "metaTitle": "From Engagement to Revenue: Building Commerce Into Every Community Moment",
-      "metaDescription": "Schedule a time to chat with our team.",
+      "metaDescription": "",
       "content": "# From Engagement to Revenue: Building Commerce Into Every Community Moment\n## What we will cover:"
     },
     {
       "url": "https://www.social.plus/events/how-to-build-a-community-that-shows-up-events-and-livestream-in-practice",
       "metaTitle": "How to Build a Community That Shows Up: Events and Livestream in Practice",
-      "metaDescription": "Schedule a time to chat with our team.",
+      "metaDescription": "",
       "content": "# How to Build a Community That Shows Up: Events and Livestream in Practice\n## Most platforms have a community. Few have one that actually shows up.\n## What we will cover:"
     },
     {
       "url": "https://www.social.plus/events/integrating-webhooks-and-real-time-events-with-your-tech-stack-from-dashboards-to-engagement",
       "metaTitle": "Integrating Webhooks and Real-Time Events with Your Tech Stack:  From Dashboards to Engagement",
-      "metaDescription": "Schedule a time to chat with our team.",
+      "metaDescription": "",
       "content": "# Integrating Webhooks and Real-Time Events with Your Tech Stack:  From Dashboards to Engagement\n## Webhooks are quietly becoming the connective tissue of modern product experiences"
     },
     {
       "url": "https://www.social.plus/events/why-brands-are-bringing-short-form-video-inside-their-apps",
       "metaTitle": "Why brands are bringing short-form video inside their apps",
-      "metaDescription": "Schedule a time to chat with our team.",
+      "metaDescription": "",
       "content": "# Why brands are bringing short-form video inside their apps\n## Short-form video is no longer just for social feeds. It is becoming part of the product experience"
     },
     {
       "url": "https://www.social.plus/events/how-to-build-sticky-social-features-without-slowing-your-team",
       "metaTitle": "How to Build Sticky Social Features Without Slowing Your Team",
-      "metaDescription": "Schedule a time to chat with our team.",
+      "metaDescription": "",
       "content": "# How to Build Sticky Social Features Without Slowing Your Team\n## Designing social features is no longer just a UX exercise. It is a retention strategy"
     },
     {
       "url": "https://www.social.plus/events/doing-moderation-right-how-to-build-trust-in-your-in-app-community",
       "metaTitle": "Doing Moderation Right: How to Build Trust in Your In-App Community",
-      "metaDescription": "Schedule a time to chat with our team.",
+      "metaDescription": "",
       "content": "# Doing Moderation Right: How to Build Trust in Your In-App Community\n## Today’s communities are more than just places to talk — they’re where culture, brand, and user experience intersect"
     },
     {
       "url": "https://www.social.plus/events/launch-in-app-communities-faster-with-the-new-ui-kit-4",
       "metaTitle": "Launch In‑App Communities Faster with the New UI Kit 4",
-      "metaDescription": "Schedule a time to chat with our team.",
+      "metaDescription": "",
       "content": "# Launch In‑App Communities Faster with the New UI Kit 4\n## Building community features is now core product strategy, driving retention and long term growth"
     },
     {
       "url": "https://www.social.plus/events/how-cnbc-builds-trust-through-engagement-and-education",
       "metaTitle": "How CNBC Builds Trust Through Engagement and Education",
-      "metaDescription": "Schedule a time to chat with our team.",
+      "metaDescription": "",
       "content": "# How CNBC Builds Trust Through Engagement and Education\n## Topics to be Discussed"
     },
     {
       "url": "https://www.social.plus/events/mastering-app-stickiness-how-gamified-profiles-drive-user-retention",
       "metaTitle": "Mastering App Stickiness: How Gamified Profiles Drive User Retention",
-      "metaDescription": "Schedule a time to chat with our team.",
+      "metaDescription": "",
       "content": "# Mastering App Stickiness: How Gamified Profiles Drive User Retention"
     },
     {
       "url": "https://www.social.plus/events/revolutionizing-retail-master-social-driven-shopping-and-boost-customer-engagement",
       "metaTitle": "Revolutionizing retail: master social-driven shopping and boost customer engagement",
-      "metaDescription": "Schedule a time to chat with our team.",
+      "metaDescription": "",
       "content": "# Revolutionizing retail: master social-driven shopping and boost customer engagement"
     },
     {
       "url": "https://www.social.plus/events/building-engaging-health-tech",
       "metaTitle": "Building Engaging Health Tech: Learnings from Gravity, Strava, WHOOP and Peloton",
-      "metaDescription": "Schedule a time to chat with our team.",
+      "metaDescription": "",
       "content": "# Building Engaging Health Tech: Learnings from Gravity, Strava, WHOOP and Peloton"
     },
     {
       "url": "https://www.social.plus/events/from-bookings-to-belonging-why-travel-apps-need-a-community-layer",
       "metaTitle": "From bookings to belonging: why travel apps need a community layer",
-      "metaDescription": "Schedule a time to chat with our team.",
+      "metaDescription": "",
       "content": "# From bookings to belonging: why travel apps need a community layer"
     },
     {
       "url": "https://www.social.plus/events/driving-user-engagement-headspaces-approach",
       "metaTitle": "Driving User Engagement: Headspace’s Approach",
-      "metaDescription": "Schedule a time to chat with our team.",
+      "metaDescription": "",
       "content": "# Driving User Engagement: Headspace’s Approach"
     },
     {
       "url": "https://www.social.plus/events/enhancing-ux-to-keep-players-coming-back",
       "metaTitle": "Enhancing UX to Keep Players Coming Back",
-      "metaDescription": "Schedule a time to chat with our team.",
+      "metaDescription": "",
       "content": "# Enhancing UX to Keep Players Coming Back"
     },
     {
       "url": "https://www.social.plus/events/integrating-ai-and-manual-moderation-for-enhanced-community-engagement",
       "metaTitle": "Creating Safe Spaces: Integrating AI and Manual Moderation for Enhanced Community Engagement",
-      "metaDescription": "Schedule a time to chat with our team.",
+      "metaDescription": "",
       "content": "# Creating Safe Spaces: Integrating AI and Manual Moderation for Enhanced Community Engagement"
     },
     {
       "url": "https://www.social.plus/events/moderation-monetization-and-feedback",
       "metaTitle": "Navigating Tomorrow’s Community Trends: What’s Next for Moderation, Monetization, and Feedback",
-      "metaDescription": "Schedule a time to chat with our team.",
+      "metaDescription": "",
       "content": "# Navigating Tomorrow’s Community Trends: What’s Next for Moderation, Monetization, and Feedback"
     },
     {
       "url": "https://www.social.plus/events/from-acquisition-to-engagement-tuning-in-to-consumer-voices",
       "metaTitle": "From Acquisition to Engagement: Tuning In to Consumer Voices",
-      "metaDescription": "Schedule a time to chat with our team.",
+      "metaDescription": "",
       "content": "# From Acquisition to Engagement: Tuning In to Consumer Voices"
     },
     {
       "url": "https://www.social.plus/events/digitizing-the-football-fandom-experience",
       "metaTitle": "Kicking Off Community: Digitizing the Football Fandom Experience",
-      "metaDescription": "Schedule a time to chat with our team.",
-      "content": "# Kicking Off Community: Digitizing the Football Fandom Experience\n## About Social+"
+      "metaDescription": "",
+      "content": "# Kicking Off Community: Digitizing the Football Fandom Experience\n## About social.plus"
     },
     {
       "url": "https://www.social.plus/events/understanding-zero-party-data-part-3-from-strategy-to-action",
       "metaTitle": "Understanding Zero-Party Data (Part 3): From Strategy to Action - How to Get Started",
-      "metaDescription": "Schedule a time to chat with our team.",
+      "metaDescription": "",
       "content": "# Understanding Zero-Party Data (Part 3): From Strategy to Action - How to Get Started"
     },
     {
       "url": "https://www.social.plus/events/understanding-zero-party-data-part-2",
       "metaTitle": "Understanding Zero-Party Data (Part 2): Building Winning Strategies",
-      "metaDescription": "Schedule a time to chat with our team.",
+      "metaDescription": "",
       "content": "# Understanding Zero-Party Data (Part 2): Building Winning Strategies\n## What you'll learn:"
     },
     {
       "url": "https://www.social.plus/events/understanding-zero-party-data-part-1",
       "metaTitle": "Understanding Zero-Party Data (Part 1): A 101 Guide to Data Collection and Implementation",
-      "metaDescription": "Schedule a time to chat with our team.",
+      "metaDescription": "",
       "content": "# Understanding Zero-Party Data (Part 1): A 101 Guide to Data Collection and Implementation\n## What you’ll learn:"
+    },
+    {
+      "url": "https://www.social.plus/events/from-data-to-impact-how-to-leverage-ai-insights-to-improve-ux-and-boost-growth-2",
+      "metaTitle": "From Data to Impact: How to Leverage AI Insights to Improve UX and Boost Growth",
+      "metaDescription": "",
+      "content": "# From Data to Impact: How to Leverage AI Insights to Improve UX and Boost Growth"
+    },
+    {
+      "url": "https://www.social.plus/events/ny-techweek-how-to-build-an-engaging-platform-that-users-love",
+      "metaTitle": "NY #TechWeek: How to Build an Engaging Platform that Users Love",
+      "metaDescription": "",
+      "content": "# NY #TechWeek: How to Build an Engaging Platform that Users Love"
+    },
+    {
+      "url": "https://www.social.plus/events/app-engagement-and-user-retention",
+      "metaTitle": "The Retention Revolution: Elevating User Engagement in Your App",
+      "metaDescription": "",
+      "content": "# The Retention Revolution: Elevating User Engagement in Your App"
+    },
+    {
+      "url": "https://www.social.plus/events/how-to-build-an-app-that-users-love",
+      "metaTitle": "How to Build An App that Users Love",
+      "metaDescription": "",
+      "content": "# How to Build An App that Users Love"
+    },
+    {
+      "url": "https://www.social.plus/events/from-engagement-to-revenues-top-app-monetization-trends",
+      "metaTitle": "From Engagement to Revenues: Top App Monetization Trends ",
+      "metaDescription": "",
+      "content": "# From Engagement to Revenues: Top App Monetization Trends "
+    },
+    {
+      "url": "https://www.social.plus/events/mastering-app-engagement-how-to-make-your-app-stand-out",
+      "metaTitle": "Mastering App Engagement: How To Make Your App Stand Out",
+      "metaDescription": "",
+      "content": "# Mastering App Engagement: How To Make Your App Stand Out"
     },
     {
       "url": "https://www.social.plus/events/how-to-build-an-engaging-app",
       "metaTitle": "How to Build an Engaging App ",
-      "metaDescription": "Schedule a time to chat with our team.",
+      "metaDescription": "",
       "content": "# How to Build an Engaging App "
+    },
+    {
+      "url": "https://www.social.plus/events/leveraging-technology-to-increase-loyalty",
+      "metaTitle": "Leveraging Technology to Increase Loyalty",
+      "metaDescription": "",
+      "content": "# Leveraging Technology to Increase Loyalty"
+    },
+    {
+      "url": "https://www.social.plus/events/the-future-of-education-is-community-led",
+      "metaTitle": "The Future of Education is Community-Led",
+      "metaDescription": "",
+      "content": "# The Future of Education is Community-Led"
+    },
+    {
+      "url": "https://www.social.plus/events/the-power-of-in-app-communities-how-to-drive-engagement-and-rol",
+      "metaTitle": "The Power of In-App Communities: How to Drive Engagement and ROl",
+      "metaDescription": "",
+      "content": "# The Power of In-App Communities: How to Drive Engagement and ROl"
+    },
+    {
+      "url": "https://www.social.plus/events/the-future-of-media-apps-why-social-features-are-key",
+      "metaTitle": "The Future of Media Apps: Why Social Features Are The Key To Long-Term Success",
+      "metaDescription": "",
+      "content": "# The Future of Media Apps: Why Social Features Are The Key To Long-Term Success"
+    },
+    {
+      "url": "https://www.social.plus/events/how-to-scale-developer-communities-worldwide",
+      "metaTitle": "How to Scale Developer Communities Worldwide",
+      "metaDescription": "",
+      "content": "# How to Scale Developer Communities Worldwide"
+    },
+    {
+      "url": "https://www.social.plus/events/implications-of-emerging-technologies-for-software-development",
+      "metaTitle": "Implications of Emerging Technologies for Software Development",
+      "metaDescription": "",
+      "content": "# Implications of Emerging Technologies for Software Development"
+    },
+    {
+      "url": "https://www.social.plus/events/how-to-ensure-scalability-while-being-compliant",
+      "metaTitle": "The Debate: How to Ensure Scalability while being Compliant",
+      "metaDescription": "",
+      "content": "# The Debate: How to Ensure Scalability while being Compliant"
+    },
+    {
+      "url": "https://www.social.plus/events/unlocking-innovation-in-financial-services",
+      "metaTitle": "Unlocking Innovation in Financial Services",
+      "metaDescription": "",
+      "content": "# Unlocking Innovation in Financial Services"
+    },
+    {
+      "url": "https://www.social.plus/events/building-software-ideal-team-technology",
+      "metaTitle": "Building Software for the Future: Scaling with the Ideal Team & Technology",
+      "metaDescription": "",
+      "content": "# Building Software for the Future: Scaling with the Ideal Team & Technology"
+    },
+    {
+      "url": "https://www.social.plus/events/unveiling-the-secrets-of-thailands-leading-fintech-app",
+      "metaTitle": "Unveiling the Secrets of Thailand’s Leading Fintech App",
+      "metaDescription": "",
+      "content": "# Unveiling the Secrets of Thailand’s Leading Fintech App"
     }
   ]
 }
