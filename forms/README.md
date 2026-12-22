@@ -2,7 +2,7 @@
 
 One block of code for every form on social.plus that posts to Basin. It holds the e-mail rules, the field checks, the spam guard, the RevenueHero hand-off and the conversion value. This folder is the master copy.
 
-Live version: **1.4.3** (on www.social.plus since 22 December 2026). To see which version a page runs, type `SPForms.version` in the browser console.
+Live version: **1.4.4** (on www.social.plus since 22 December 2026). To see which version a page runs, type `SPForms.version` in the browser console.
 
 ## Where it runs
 
@@ -28,6 +28,7 @@ Both Slater files ask `window.SPForms` for the e-mail verdict. They hold no doma
 - **Spam signs**: a filled trap field, a form sent within 2 seconds, or a mash-typed name, company or e-mail name. The entry is still sent to Basin, marked with `spam-reason` and `_gotcha`, so Basin files it under Spam. On Talk to Sales and /pricing it does not go to RevenueHero.
 - **Nothing is thrown away.** A real lead that was flagged by mistake sits in Basin's Spam folder. Moving it to the Inbox starts the normal follow-up.
 - **Flagged entries** also carry `fill-ms` and `turnstile`, which show how the form was filled in. Clean entries do not: one real lead that carried them was filed under Spam by Basin's own filter. Later clean entries with the same fields reached the Inbox, so the fields are not a proven cause; leaving them off keeps clean entries plain. On the page, `SPForms.last` holds the last reading, for checking.
+- **When Cloudflare's check gives no answer** (VPN, filtered network, blocked script), Webflow keeps the submit button off. On most forms a line "I'm not a robot" then appears above the button, and ticking it switches the button on. On Talk to Sales and the /vs/ pages the button is on whenever all fields are valid. With the kill switch below, neither applies.
 
 ## How to change it
 
