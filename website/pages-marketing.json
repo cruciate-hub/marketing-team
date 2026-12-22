@@ -1,11 +1,9 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-22T13:40:21.389Z",
-    "itemCount": 73,
+    "generatedAt": "2026-12-22T13:50:12.901Z",
+    "itemCount": 75,
     "method": "webflow-data-api",
     "errors": [
-      "/faq",
-      "/glossary",
       "/industries",
       "/use-cases"
     ]
@@ -310,6 +308,18 @@
       "metaTitle": "Developer Portal: Documentation, SDKs and APIs",
       "metaDescription": "Build, deploy, and manage social.plus from the Developer Portal, with documentation, SDKs, APIs, and resources for getting started.",
       "content": "# Developer Portal\nLearn about building, deploying, and managing social.plus\nDocumentation\nDeveloper Forum\n## Documentation\nEverything you need to get started with social.plus\nDocs\n## SDKs\nPlatform-specific SDKs for auth, real-time events, data, and core services\nSDKs\n## UIKits\nPrebuilt UI components to build in-app community and social media experiences\nUIKits\n## API Reference\nEndpoints, parameters, auth methods, and response formats\nAPI\n## MCP Server\nLet Claude, Cursor or VS Code read the social.plus docs while you code.\nMCP\n## Vise\nThe proof layer for social.plus AI-assisted SDK integration\nVise\n## Admin Portal\nManage apps, regions, billing, usage, and account settings\nPortal\n## Developer Forum\nJoin the community of social.plus developers\nForum"
+    },
+    {
+      "url": "https://www.social.plus/faq",
+      "metaTitle": "Frequently Asked Questions about social.plus",
+      "metaDescription": "Read through social.plus FAQs for commonly requested information & discover the basics of social.plus product details & implementation methods.",
+      "content": "## FAQ\nGet the answers to the most asked questions.\n## Security\nNo items found."
+    },
+    {
+      "url": "https://www.social.plus/glossary",
+      "metaTitle": "Glossary: Community Building and App Engagement Terms",
+      "metaDescription": "A comprehensive overview of key concepts and terminology in the community building space and beyond.",
+      "content": "A comprehensive overview of key concepts and terminology\n## Active User\n## Activity Feed\n## API (Application Programming Interface)\n## API Token\n## API vs SDK\n## App Engagement\n## App Monetization\n## App Personalization\n## App Retention\n## App Store Optimization\n## Brand Advocate\n## Chat API\n## Chat as a Service\n## Chat Channel\n## Chat SDK\n## Chat Widget\n## Churn Rate\n## Community App\n## Community Platform\n## Community SDK\n## Daily Active User (DAU)\n## Deep Linking\n## Engagement Rate\n## In-App Chat\n## In-App Community\n## In-App Feedback\n## In-App Notification\n## In-App Purchase\n## In-App Subscription\n## Interaction Rate\n## Live Streaming\n## Low Latency\n## Mobile Marketing\n## Monthly Active User (MAU)\n## Native Advertising\n## Omnichannel Communication\n## Online Community\n## Push Notification\n## Real-Time App\n## Real-Time Messaging\n## Retention Rate\n## SDK (Software Development Kit)\n## Session Length\n## Social as a Service\n## Social Commerce\n## Social Features\n## Social Feed\n## Social SDK\n## User Acquisition\n## User Engagement\n## User Experience\n## User Retention\n## User Stickiness\n## Vertical Social Network\n## Video SDK\n## WebSocket\n## Weekly Active User (WAU)\n## White Label Chat\n## White Label Social Features\n## White Label Social Network"
     },
     {
       "url": "https://www.social.plus/library",
