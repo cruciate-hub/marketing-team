@@ -35,3 +35,11 @@ Never leave it out. Landing pages without navigation are not part of the set (TO
 ## Webflow note
 - Checked 19 Nov 2026 (component names and instance counts, read-only).
 - Webflow component "Nav / Main". Captured from the live site; reuse its classes as built (Webflow is king). The dropdown script and the right-click logo menu were removed from source.html.
+
+## Framed variant (29 Dec 2026, Stefan)
+Webflow `Nav / Main` now runs the framed nav (`.is-fn` combos); the canvas component is `FramedNav` (board "Nav · Product mega menu open"). Both match on these points:
+- **Product menu icons:** Social, Chat and Video icons sit in a 28 px blue tile (`nav-icon_wrapper.is-tile`: 1.75 rem, radius .375 rem, blue-transparent `#2a31e91a`, icon `#6f89fc`). Product menu only; the other menus keep plain icons.
+- **Hover:** on those three links the title turns blue `#6f89fc` (`nav_content-link.is-tile`), the description stays grey. All other menu links keep the grey hover. Sub-nav panel headings (`fn_cell-head`) also hover blue.
+- **Open panel:** the framed bar and the panel share the panel grey `--secondary--menu-bg` (#181818); top border in the frame-line grey; the bottom is the same as the bar's bottom: a full-width frame line and a + marker on each corner, square corners (no radius). Desktop only (≥ 768 px on Webflow, ≥ 992 px on the canvas).
+- **Overlay:** with a mega menu or the sub-nav product switcher open, the page under the nav is dimmed and blurred: #111 at 85 %, blur 5 px, .15 s fade (`.nav-overlay` for the main menu; the sub-navbar draws its own `::before` for the switcher). The sub-navbar keeps z-index 998: raising it above the main nav cut off the main nav's + markers and changed its top line.
+- **Sub-navs:** Social V2, Chat V2, Video V2, Product V2 and Product Updates V2 share Nav / Sub / CSS and Nav / Sub / JS, where the overlay lives. Pages under the sub-nav start right under the bar, with no spacer.
