@@ -2,7 +2,7 @@
 
 One block of code for every form on social.plus that posts to Basin. It holds the e-mail rules, the field checks, the spam guard, the RevenueHero hand-off and the conversion value. This folder is the master copy.
 
-Live version: **1.4.4** (on www.social.plus since 22 December 2026). To see which version a page runs, type `SPForms.version` in the browser console.
+Live version: **1.4.5** (on www.social.plus since 29 December 2026). To see which version a page runs, type `SPForms.version` in the browser console.
 
 ## Where it runs
 
