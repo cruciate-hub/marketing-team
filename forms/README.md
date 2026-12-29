@@ -2,7 +2,7 @@
 
 One block of code for every form on social.plus that posts to Basin. It holds the e-mail rules, the field checks, the spam guard, the RevenueHero hand-off and the conversion value. This folder is the master copy.
 
-Live version: **1.4.6** (on www.social.plus since 29 December 2026). To see which version a page runs, type `SPForms.version` in the browser console.
+Live version: **1.4.7** (on www.social.plus since 29 December 2026). To see which version a page runs, type `SPForms.version` in the browser console.
 
 ## Where it runs
 
@@ -28,7 +28,7 @@ Both Slater files ask `window.SPForms` for the e-mail verdict. They hold no doma
 - **Spam signs**: a filled trap field, a form sent within 2 seconds, or a mash-typed name, company or e-mail name. The entry is still sent to Basin, marked with `spam-reason` and `_gotcha`, so Basin files it under Spam. On Talk to Sales and /pricing it does not go to RevenueHero.
 - **Nothing is thrown away.** A real lead that was flagged by mistake sits in Basin's Spam folder. Moving it to the Inbox starts the normal follow-up.
 - **Flagged entries** also carry `fill-ms` and `turnstile`, which show how the form was filled in. Clean entries do not: one real lead that carried them was filed under Spam by Basin's own filter. Later clean entries with the same fields reached the Inbox, so the fields are not a proven cause; leaving them off keeps clean entries plain. On the page, `SPForms.last` holds the last reading, for checking.
-- **A tap on the greyed-out Submit** (Talk to Sales and the /vs/ pages, from v1.4.5): the button there stays off until every field is valid, and a tap on it used to do nothing. Now it puts "Please fill in this field" in red under each empty required field and goes to the first one. With a refused e-mail it goes to the e-mail field and its red text. The hint goes away when the visitor types in the field.
+- **A tap on the greyed-out Submit** (Talk to Sales and the /vs/ pages, from v1.4.5): the button there stays off until every field is valid, and a tap on it used to do nothing. Now it puts "Please fill in this field" in red under each empty required field and goes to the first one. With a refused e-mail it goes to the e-mail field and its red text. The hint goes away when the visitor types in the field. From v1.4.7 the hint no longer pushes the field's label down: it sits outside the field's box and its room is kept by a transparent border.
 - **When Cloudflare's check gives no answer** (VPN, filtered network, blocked script), Webflow keeps the submit button off. On most forms a line "I'm not a robot" then appears above the button, and ticking it switches the button on. On Talk to Sales and the /vs/ pages the button is on whenever all fields are valid. With the kill switch below, neither applies.
 
 ## How to change it
