@@ -1,10 +1,10 @@
-/* social.plus forms.js v1.4.6
+/* social.plus forms.js v1.4.7
    One block for all shared form code, on every form that posts to Basin: e-mail rules, field checks, spam guard, RevenueHero hand-off, conversion value.
    Lives in Webflow > Site settings > Custom code > Footer. Master copy: cruciate-hub/marketing-team, forms/forms.js.
    Edit the master copy, run the tests, then paste. Plain ES2017 on purpose: a parse error switches the whole block off. */
 (function () {
   'use strict';
-  var VERSION = '1.4.6';
+  var VERSION = '1.4.7';
 
   /* ===== 1. Rules: one version of the truth for every form ===== */
 
@@ -646,21 +646,19 @@
 
     if (note) note.style.display = 'none';
     refresh();
-    /* Webflow switches the button off again whenever Cloudflare's check reports an error (about every 14 seconds for a visitor whose
-       check never answers); the fields decide here, so put it right. That also holds while an older script runs the fields: that script
-       sets the button only when a field changes, so without this the button stayed off for good, looking clickable (found 22 Dec 2026).
-       The older script's own verdict is respected: it marks a form it finds unfinished with pointer-events none. */
+    /* Webflow switches the button off again whenever Cloudflare's check reports an error (about every 14 seconds when it never answers);
+       the fields decide here, so put it right, also while an older script runs the fields (found 22 Dec 2026). That script's own
+       verdict is respected: it marks a form it finds unfinished with pointer-events none. */
     if (button && window.MutationObserver) {
       new MutationObserver(function () {
         if (!standBack()) { refresh(); return; }
         if (button.disabled && button.style.pointerEvents !== 'none' && !window.SPFormsOff && allValid()) button.disabled = false;   /* writes only on a real change, so it cannot loop */
       }).observe(button, { attributes: true, attributeFilter: ['disabled'] });
     }
-    /* A tap on the switched-off button lands on the element around it, and nothing told the visitor why (seen 29 Dec 2026).
-       Now it marks what is still missing and goes to the first such field, whichever script runs the fields. */
+    /* A tap on the switched-off button lands on the element around it: mark what is missing and go to the first such field. */
     if (button) {
       var needs = {};
-      var unmark = function (e) { var b = needs[e.target.name]; if (b && b.style.display !== 'none') { b.style.display = 'none'; e.target.style.borderColor = ''; } };
+      var unmark = function (e) { var b = needs[e.target.name]; if (b && b.style.display !== 'none') { b.style.display = 'none'; b.parentElement.style.borderBottom = e.target.style.borderColor = ''; } };
       form.addEventListener('input', unmark); form.addEventListener('change', unmark);
       button.parentElement.addEventListener('click', function (e) {
         var r = button.getBoundingClientRect(), old = standBack(), first = null;
@@ -672,6 +670,8 @@
           if (!v || (n === cfg.company && v.length < 2)) {
             bad = needs[n] = needs[n] || errorBox(input, 'sp-need-' + n, true);
             bad.textContent = 'Please fill in this field'; bad.style.display = 'block'; input.style.borderColor = '#dc3545';
+            /* out of the flow, its room kept by a border: the field's box keeps its height, so the label stays in place */
+            bad.style.position = 'absolute'; bad.parentElement.style.borderBottom = '24px solid transparent';
           } else if (c && old) { try { input.dispatchEvent(new Event('blur')); } catch (err) {} bad = input.classList.contains('invalid'); }
           else if (c) bad = run(c, true);
           if (bad && (!first || first.compareDocumentPosition(input) & 2)) first = input;
