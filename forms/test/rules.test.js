@@ -10,6 +10,11 @@ eq(a.emailProblem('jane'), 'Please enter a valid email address format', 'no @');
 eq(a.emailProblem('jane@acme'), 'Please enter a complete email address with domain', 'no dot');
 eq(a.emailProblem('acme@.com'), 'Please enter a valid email address format', 'acme@.com');
 eq(a.emailProblem(''), '', 'empty');
+/* The ending of an address is letters only (or an xn-- ending for non-Latin ones). */
+['gmail.com1', 'hotmail.com2', 'gmail.c0m', 'acme.c', 'acme.123', '192.168.1.1', 'acme.com-', 'acme.co1.uk1']
+  .forEach(d => eq(a.emailProblem('jane@' + d), 'Please enter a valid email address format', 'bad ending ' + d));
+['acme.io', 'acme.co.uk', 'acme.technology', '3m.com', 'a1.acme.com', 'acme123.dev', 'mail.4sight.ai', 'firma.xn--p1ai', 'ACME.COM', 'acme.museum']
+  .forEach(d => eq(a.emailProblem('jane@' + d), '', 'good ending ' + d));
 // names
 ['Somchai','O\'Brien','Jean-Luc','van der Berg','Nguyễn Thị','Björn','山田 太郎','Ma. Cristina','محمد'].forEach(n => eq(a.nameProblem(n, 'first name'), '', 'name ok ' + n));
 ['J0hn','<script>','john@x'].forEach(n => eq(a.nameProblem(n, 'first name'), 'Please enter a valid first name', 'name bad ' + n));

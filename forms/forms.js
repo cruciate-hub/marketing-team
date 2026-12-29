@@ -1,10 +1,10 @@
-/* social.plus forms.js v1.4.5
+/* social.plus forms.js v1.4.6
    One block for all shared form code, on every form that posts to Basin: e-mail rules, field checks, spam guard, RevenueHero hand-off, conversion value.
    Lives in Webflow > Site settings > Custom code > Footer. Master copy: cruciate-hub/marketing-team, forms/forms.js.
    Edit the master copy, run the tests, then paste. Plain ES2017 on purpose: a parse error switches the whole block off. */
 (function () {
   'use strict';
-  var VERSION = '1.4.5';
+  var VERSION = '1.4.6';
 
   /* ===== 1. Rules: one version of the truth for every form ===== */
 
@@ -15,7 +15,7 @@
   var FREE_BRANDS = /^(?:yahoo|ymail|rocketmail|hotmail|outlook|live|msn|googlemail|gmail)\.(?:com|[a-z]{2}|com?\.[a-z]{2})$/;
   /* ...but not the endings companies pick for their name: live.io, live.me and the like are not Microsoft's. */
   var OWN_NAME = /^(?:live|msn|outlook)\.(?:io|ai|me|tv|fm|ly|gg|so|to|sh)$/;
-  var EMAIL_RE = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
+  var EMAIL_RE = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*\.(?:[a-zA-Z]{2,63}|xn--[a-zA-Z0-9-]{1,59})$/;   /* ending: letters only (gmail.com1, seen 29 Dec 2026) */
   var MSG = {
     format: 'Please enter a valid email address format',
     domain: 'Please enter a complete email address with domain',
