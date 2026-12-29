@@ -1,10 +1,10 @@
-/* social.plus forms.js v1.4.4
+/* social.plus forms.js v1.4.5
    One block for all shared form code, on every form that posts to Basin: e-mail rules, field checks, spam guard, RevenueHero hand-off, conversion value.
    Lives in Webflow > Site settings > Custom code > Footer. Master copy: cruciate-hub/marketing-team, forms/forms.js.
    Edit the master copy, run the tests, then paste. Plain ES2017 on purpose: a parse error switches the whole block off. */
 (function () {
   'use strict';
-  var VERSION = '1.4.4';
+  var VERSION = '1.4.5';
 
   /* ===== 1. Rules: one version of the truth for every form ===== */
 
@@ -517,7 +517,7 @@
 
   /* ===== 5. Field checks while typing ===== */
 
-  function errorBox(input, id) {
+  function errorBox(input, id, extra) {
     var box = doc.getElementById(id);
     if (box) return box;
     box = doc.createElement('div');
@@ -526,7 +526,7 @@
     box.setAttribute('role', 'alert'); box.setAttribute('aria-live', 'polite');
     var host = input.parentElement;                    /* a field that shares its row with the button gets the message under the row */
     if (host.querySelector('input[type="submit"], button')) host.insertAdjacentElement('afterend', box); else host.appendChild(box);
-    input.setAttribute('aria-describedby', id);
+    if (!extra) input.setAttribute('aria-describedby', id);
     return box;
   }
   /* problem: '' = fine, text = show it, null = empty field (neutral) */
@@ -655,6 +655,29 @@
         if (!standBack()) { refresh(); return; }
         if (button.disabled && button.style.pointerEvents !== 'none' && !window.SPFormsOff && allValid()) button.disabled = false;   /* writes only on a real change, so it cannot loop */
       }).observe(button, { attributes: true, attributeFilter: ['disabled'] });
+    }
+    /* A tap on the switched-off button lands on the element around it, and nothing told the visitor why (seen 29 Dec 2026).
+       Now it marks what is still missing and goes to the first such field, whichever script runs the fields. */
+    if (button) {
+      var needs = {};
+      var unmark = function (e) { var b = needs[e.target.name]; if (b && b.style.display !== 'none') { b.style.display = 'none'; e.target.style.borderColor = ''; } };
+      form.addEventListener('input', unmark); form.addEventListener('change', unmark);
+      button.parentElement.addEventListener('click', function (e) {
+        var r = button.getBoundingClientRect(), old = standBack(), first = null;
+        if (!button.disabled || window.SPFormsOff || e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
+        (cfg.required || []).forEach(function (n) {
+          var input = el(form, n), c = find(input), v = input ? input.value.trim() : '', bad;
+          if (!input) return;
+          if (v && needs[n]) unmark({ target: input });
+          if (!v || (n === cfg.company && v.length < 2)) {
+            bad = needs[n] = needs[n] || errorBox(input, 'sp-need-' + n, true);
+            bad.textContent = 'Please fill in this field'; bad.style.display = 'block'; input.style.borderColor = '#dc3545';
+          } else if (c && old) { try { input.dispatchEvent(new Event('blur')); } catch (err) {} bad = input.classList.contains('invalid'); }
+          else if (c) bad = run(c, true);
+          if (bad && (!first || first.compareDocumentPosition(input) & 2)) first = input;
+        });
+        if (first) { try { first.scrollIntoView({ block: 'center' }); if (first.tagName !== 'SELECT') first.focus({ preventScroll: true }); } catch (err) {} }
+      });
     }
     /* Fields can be filled without any event (Back button, a password manager): look again once the page is shown and a moment later. */
     window.addEventListener('pageshow', function () { if (!standBack()) refresh(); });
